@@ -4,18 +4,18 @@
 
 {% block title %}Liste des espaces{% endblock %}
 
-{% block main %}
+{% block body %}
     <ul>
         {% for e in espaces %}
             <li>
                 <span>
-                    {{ e.cp_esp }},
+                    {{ e.cpEsp }},
                 </span>
                 <span>
-                    {{ e.adresse_esp }},
+                    {{ e.adresseEsp }},
                 </span>
                 <span>
-                    {{ e.ville_esp }},
+                    {{ e.villeEsp }},
                 </span>
             </li>
         {% endfor %}
