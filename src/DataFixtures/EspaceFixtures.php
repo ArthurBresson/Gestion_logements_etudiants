@@ -2,6 +2,7 @@
 
 namespace App\DataFixtures;
 
+use App\Factory\EspaceFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -11,6 +12,7 @@ class EspaceFixtures extends Fixture
     {
         // $product = new Product();
         // $manager->persist($product);
+        EspaceFactory::createMany(50);
 
         $manager->flush();
     }
