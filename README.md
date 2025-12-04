@@ -31,6 +31,34 @@ composer start
 
 Naviguez alors à partir de cette adresse : <https://127.0.0.1:8000/>
 
+
+## Style de codage
+
+Le script de vérification de code est exécuté via
+```bash
+composer test
+```
+
+Le script de reformatage de code est exécuté via
+```bash
+composer fix
+```
+
+Les scripts de test de code individuel sont exécuté via
+```bash
+composer test:phpcs
+
+composer test:twigcs
+```
+
+Les scripts de fix de code individuel sont exécuté via
+```bash
+composer fix:phpcs
+
+composer fix:twigcs
+```
+
+
 ## Accès à la BDD
 
 Copiez ".env" en ".env.local"
