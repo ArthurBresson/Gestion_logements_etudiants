@@ -1,3 +1,254 @@
 body {
-    background-color: skyblue;
+    background-color: #f7f7f7;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.page-content-background {
+    width: 100%;
+    background-color: #f4f1de;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-top: 1px solid rgba(128,128,128,0.3);
+    padding-top: 0;
+}
+
+.topPage {
+    text-align: center;
+    padding-top: 50px;
+    max-width: 800px;
+    margin-bottom: 50px;
+    background-color: transparent;
+}
+
+.topPage h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.topPage p {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 40px;
+}
+
+.recherche {
+    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: white;
+    padding: 0;
+    box-shadow: none;
+}
+
+.recherche input {
+    border: none;
+    padding: 15px 20px;
+    font-size: 1em;
+    min-height: 50px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+#ville {
+    border-right: 1px solid #ddd;
+    flex-grow: 2;
+}
+
+#budget {
+    border-right: 1px solid #ddd;
+    flex-grow: 1.2;
+}
+
+.recherche input:focus {
+    outline: none;
+}
+
+.btn-rechercher {
+    background-color: #e57373;
+    color: white;
+    padding: 15px 25px;
+    font-size: 1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    flex-shrink: 0;
+}
+
+.btn-rechercher:hover {
+    background-color: #d35a5a;
+}
+
+.btn-proposer {
+    background-color: #f7d692;
+    color: #6a4a00;
+    padding: 15px 25px;
+    font-size: 1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-left: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.btn-proposer:hover {
+    background-color: #f5c86f;
+}
+
+.annonces-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 50px 20px 0 20px;
+}
+
+.annonces-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
+
+.annonces-header h1 {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #333;
+}
+
+.annonces-header button {
+    background: none;
+    border: none;
+    color: #555;
+    font-weight: 600;
+    font-size: 1em;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 0;
+}
+
+.cards-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 50px;
+}
+
+.card {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    flex: 0 0 320px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    text-decoration: none;
+    color: inherit;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.card-image-container {
+    position: relative;
+    height: 200px;
+    width: 100%;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-price {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+.card-body {
+    padding: 15px;
+}
+
+.card-body h3 {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.card-body p {
+    font-size: 0.9em;
+    color: #777;
+    margin: 0;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.basPage {
+    border-top: 1px solid rgba(128,128,128,0.3);
+    width: 100%;
+    max-width: 2000px;
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #f7f7f7;
+}
+
+.basPage h1 {
+    font-size: 2em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.temoignages-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.temoignage-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    max-width: 350px;
+    text-align: left;
+}
+
+.temoignage-text {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.temoignage-author {
+    font-weight: 600;
+    color: #333;
 }
