@@ -1,0 +1,41 @@
+# SAE 3.01
+
+## Auteur
+
+- Ruddy Gobillard
+- Khalil El Kadiri
+- Arthur Bresson
+- Nathan Duport
+- Khalil Moughamir
+
+## Installation / Configuration
+
+### Installation par `Composer`
+
+Lancer `composer install` pour installer [PHP Coding Standards Fixer](https://cs.symfony.com/) et le configurer dans PhpStorm (le fichier `.php-cs-fixer.php` contient les règles personnalisées basées sur la recommandation [Symfony](https://symfony.com/doc/current/contributing/code/standards.html))
+
+### Configurer PhpStorm
+
+Configurer l'intégration de PHP Coding Standards Fixer dans PhpStorm en fixant le jeu de règles sur `Custom` et en désignant `.php-cs-fixer.php` comme fichier de configuration de règles de codage.
+
+## Serveur Web local
+
+### Lancement du serveur Web
+
+Lancez le serveur Web local avec cette commande :
+```bash
+composer start
+```
+
+### Accès au serveur Web
+
+Naviguez alors à partir de cette adresse : <https://127.0.0.1:8000/>
+
+## Accès à la BDD
+
+Copiez ".env" en ".env.local"
+
+Et modifiez la ligne 34, en remplacant les infos par votre login et mot de passe :
+```bash
+DATABASE_URL="mysql://LOGIN:MOTDEPASSE@mysql:3306/LOGIN_BDD?serverVersion=10.2.25-MariaDB&charset=utf8mb4"
+```
