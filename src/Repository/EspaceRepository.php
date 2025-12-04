@@ -16,6 +16,19 @@ class EspaceRepository extends ServiceEntityRepository
         parent::__construct($registry, Espace::class);
     }
 
+    public function search(string $searchText): array
+    {
+        if (empty($searchText)) {
+            return $this->createQueryBuilder('e')
+                ->select('e.id', 'e.cp_esp', 'e.adresse_esp', 'e.ville_esp')
+                ->orderBy('e.cp_esp', 'DESC')
+                ->getQuery()
+                ->getResult();
+        }
+
+        return []; // Implémentation de la recherche incomplète
+    }
+
     //    /**
     //     * @return Espace[] Returns an array of Espace objects
     //     */
