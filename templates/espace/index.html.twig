@@ -1,20 +1,23 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello EspaceController!{% endblock %}
+{% set title = '' %}
 
-{% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+{% block title %}Liste des espaces{% endblock %}
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
+{% block main %}
     <ul>
-        <li>Your controller at <code>/working/gobi0042/sae3-01/src/Controller/EspaceController.php</code></li>
-        <li>Your template at <code>/working/gobi0042/sae3-01/templates/espace/index.html.twig</code></li>
+        {% for e in espaces %}
+            <li>
+                <span>
+                    {{ e.cp_esp }},
+                </span>
+                <span>
+                    {{ e.adresse_esp }},
+                </span>
+                <span>
+                    {{ e.ville_esp }},
+                </span>
+            </li>
+        {% endfor %}
     </ul>
-</div>
 {% endblock %}
