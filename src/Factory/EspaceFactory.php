@@ -34,9 +34,9 @@ final class EspaceFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'adresseEsp' => self::faker()->text(50),
-            'cpEsp' => self::faker()->text(5),
-            'villeEsp' => self::faker()->text(50),
+            'adresseEsp' => self::faker()->streetAddress(),
+            'cpEsp' => self::faker()->postcode(),
+            'villeEsp' => self::faker()->city(),
         ];
     }
 
