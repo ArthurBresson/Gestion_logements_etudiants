@@ -20,8 +20,8 @@ class EspaceRepository extends ServiceEntityRepository
     {
         if (empty($searchText)) {
             return $this->createQueryBuilder('e')
-                ->select('e.id', 'e.cp_esp', 'e.adresse_esp', 'e.ville_esp')
-                ->orderBy('e.cp_esp', 'DESC')
+                ->select('e.id', 'e.cpEsp', 'e.adresseEsp', 'e.villeEsp')
+                ->orderBy('e.cpEsp', 'DESC')
                 ->getQuery()
                 ->getResult();
         }
