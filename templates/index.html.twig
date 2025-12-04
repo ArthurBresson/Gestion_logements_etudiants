@@ -3,11 +3,79 @@
 {% block title %}CoLive{% endblock %}
 
 {% block body %}
-    <h1>Bienvenue sur CoLive !</h1>
-    <p>
-        Dans un coin tranquille du web, une idée étrange prit forme : créer un paragraphe qui ne sert à rien,
-        mais qui fait semblant d’avoir quelque chose d’important à dire. Pourtant, au fil des mots, il finit
-        par donner l’impression d’exister vraiment, comme si chaque phrase ajoutait une petite touche de sens
-        à un ensemble qui n’en avait pas besoin. Et c’est peut-être ça, finalement, la magie d’un simple texte.
-    </p>
+    <div class="topPage">
+        <h1>Trouvez votre colocation, sans prise de tête</h1>
+        <p>
+            Étudiants en alternance ? Évitez de payer deux loyers.
+            Recherchez une chambre proche de votre entreprise/école ou proposez votre logement les semaines
+            où vous n'y êtes pas.
+        </p>
+
+        <div style="display: flex; justify-content: center;">
+            <form class="recherche">
+                <input type="text" id="ville" placeholder="Ville, code postal..." maxlength="30" required>
+                <input type="text" id="budget" placeholder="Budget € / mois" maxlength="6" required>
+                <button type="submit" class="btn-rechercher">Rechercher</button>
+            </form>
+            <button class="btn-proposer">Proposer un logement</button>
+        </div>
+    </div>
+
+    <div class="page-content-background">
+        <div class="annonces-container">
+            <div class="annonces-header">
+                <h1>Annonces récentes</h1>
+                <button>Tout voir</button>
+            </div>
+
+            <div class="cards-container">
+                <a href="#" class="card">
+                    <div class="card-image-container">
+                        <img src="{{ asset('images/centre-reims.png') }}" alt="Studio meublé - Reims centre" class="card-image">
+                        <span class="card-price">450 €/mois</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Studio meublé — Reims centre</h3>
+                        <p>Wi-Fi · Machine à laver · 18 m²</p>
+                    </div>
+                </a>
+
+                <a href="#" class="card">
+                    <div class="card-image-container">
+                        <img src="{{ asset('images/centre-tinqueux.jpg') }}" alt="Chambre en colocation - Tinqueux" class="card-image">
+                        <span class="card-price">380 €/mois</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Chambre en colocation — Tinqueux</h3>
+                        <p>Wi-Fi · Cuisine équipée · 12 m²</p>
+                    </div>
+                </a>
+
+                <a href="#" class="card">
+                    <div class="card-image-container">
+                        <img src="{{ asset('images/proche-tram.jpeg') }}" alt="T2 partagé - proche tram" class="card-image">
+                        <span class="card-price">520 €/mois</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>T2 partagé — proche tram</h3>
+                        <p>Wi-Fi · Lave-linge · Balcon</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="basPage">
+            <h1>Ils ont testé CoLive</h1>
+            <div class="temoignages-container">
+                <div class="temoignage-card">
+                    <p class="temoignage-text">« J'ai trouvé mon alternance à Paris et ma chambre en 48h. Un gain de temps fou ! »</p>
+                    <p class="temoignage-author">— Jeanne P.</p>
+                </div>
+                <div class="temoignage-card">
+                    <p class="temoignage-text">« Proposer mon logement quand je suis à l'école est une source de revenus inattendue et simple à gérer. »</p>
+                    <p class="temoignage-author">— Marc L.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}
