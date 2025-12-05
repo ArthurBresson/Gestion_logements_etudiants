@@ -16,6 +16,94 @@
         {% block importmap %}{{ importmap('app') }}{% endblock %}
     {% endblock %}
 </head>
+<main>
+    <nav class="navbar navbar-expand-lg sticky-top" style="background-color: #f8f9f1;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">CoLive</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Trouver un logement</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Gerer ses Logements
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Proposer un logement</a></li>
+                            <li><a class="dropdown-item" href="#">Modifier un logement</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Supprimer un logement</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Messagerie</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            A Propos
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Notre Histoire</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Contacts</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Rejoindre L'Aventure
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Se Connecter</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">S'identifier</a></li>
+                        </ul>
+                    </li>
+                    {# tester la connxion et afficher le profil connecté
+                    <li class="nav-item dropdown">
+                        <a
+                          data-mdb-dropdown-init
+                          class="nav-link dropdown-toggle d-flex align-items-center"
+                          href="#"
+                          id="navbarDropdownMenuLink"
+                          role="button"
+                          aria-expanded="false"
+                        >
+                          <img
+                            src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img (31).webp"
+                            class="rounded-circle"
+                            height="22"
+                            alt="Portrait of a Woman"
+                            loading="lazy"
+                          />
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                          <li>
+                            <a class="dropdown-item" href="#">My profile</a>
+                          </li>
+                          <li>
+                            <a class="dropdown-item" href="#">Settings</a>
+                          </li>
+                          <li>
+                            <a class="dropdown-item" href="#">Logout</a>
+                          </li>
+                        </ul>
+                      </li>
+                    #}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container">
+        <h1>{{ block('title') }}</h1>
+        {% block body %}{% endblock %}
+    </div>
+</main>
 
 <footer class="text-center p-3 bg-dark bg-opacity-25 text-light">
     MyContacts - © 2025
