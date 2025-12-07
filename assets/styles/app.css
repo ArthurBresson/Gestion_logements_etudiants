@@ -361,4 +361,37 @@ body {
     color: #555;
 }
 
+@media (min-width: 768px) {
+    .history-page {
+        padding: 2.5rem 4rem 4rem;
+    }
+
+    .history-hero {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .history-hero-text {
+        max-width: 800px;
+    }
+
+    .history-hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .history-section {
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .history-values-grid {
+        flex-direction: row;
+    }
+
+    .history-value {
+        flex: 1;
+    }
+}
 
