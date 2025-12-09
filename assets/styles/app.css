@@ -426,3 +426,131 @@ body {
     }
 }
 
+
+.contact-page {
+    width: 100%;
+    background-color: #f4f1de;
+    padding: 40px 16px 60px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-hero {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.contact-hero h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 10px;
+}
+
+.contact-hero p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+.contact-main {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-form-wrapper {
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.contact-field label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #264653;
+}
+
+.contact-field input,
+.contact-field textarea {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+    outline: none;
+    border-color: #e97a5f;
+}
+
+.contact-submit {
+    margin-top: 8px;
+    align-self: flex-start;
+    background-color: #e97a5f;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.contact-submit:hover {
+    background-color: #d35d49;
+}
+
+.contact-info {
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.contact-info h2 {
+    font-size: 1.3rem;
+    margin: 0 0 10px;
+    color: #264653;
+}
+
+.contact-info p {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.contact-info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.contact-info-list li + li {
+    margin-top: 4px;
+}
+
