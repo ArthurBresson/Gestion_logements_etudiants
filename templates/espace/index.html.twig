@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% set title = '' %}
+
+{% block title %}Liste des espaces{% endblock %}
+
+{% block body %}
+    <ul>
+        {% for e in espaces %}
+            <li>
+                <span>
+                    {{ e.cpEsp }},
+                </span>
+                <span>
+                    {{ e.adresseEsp }},
+                </span>
+                <span>
+                    {{ e.villeEsp }},
+                </span>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}
