@@ -1,3 +1,28 @@
+/* Enlève tout le padding automatique de Bootstrap */
+body,
+main,
+nav,
+footer {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Forcer les éléments à prendre TOUT l'écran */
+.page-content-background,
+.topPage,
+.annonces-container,
+.basPage,
+.cards-container {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Neutraliser les limitations Bootstrap */
+.container,
+.container-fluid {
+    padding: 0 !important;
+    max-width: 100% !important;
+}
 body {
     background-color: #f7f7f7;
     font-family: 'Arial', sans-serif;
@@ -6,7 +31,7 @@ body {
     padding: 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    text-align: center;
     min-height: 100vh;
 }
 
