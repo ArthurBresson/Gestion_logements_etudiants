@@ -554,3 +554,26 @@ body {
     margin-top: 4px;
 }
 
+@media (min-width: 768px) {
+    .contact-page {
+        padding: 60px 40px 80px;
+    }
+
+    .contact-hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .contact-main {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .contact-form-wrapper {
+        flex: 3;
+    }
+
+    .contact-info {
+        flex: 2;
+    }
+}
+
