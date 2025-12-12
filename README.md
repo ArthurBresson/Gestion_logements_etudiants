@@ -58,6 +58,10 @@ composer fix:phpcs
 composer fix:twigcs
 ```
 
+Le script pour faire une migration de la base de donnée est exécuté via
+```bash
+composer db:migrate
+```
 
 ## Accès à la BDD
 

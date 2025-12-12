@@ -7,20 +7,20 @@
     --colive-title: #264653;
 }
 
+
 body {
     background-color: var(--colive-bg);
     font-family: Arial, sans-serif;
     color: #333;
     margin: 0;
-    padding: 0;
     min-height: 100vh;
 }
+
 
 .page-content-background {
     width: 100%;
     background-color: var(--colive-sand);
     border-top: 1px solid rgba(128, 128, 128, 0.3);
-    padding-top: 0;
 }
 
 .topPage {
@@ -28,13 +28,11 @@ body {
     padding-top: 50px;
     max-width: 800px;
     margin: 0 auto 50px;
-    background-color: transparent;
 }
 
 .topPage h1 {
     font-size: 2.5em;
     font-weight: 700;
-    color: #333;
     margin-bottom: 10px;
 }
 
@@ -45,12 +43,12 @@ body {
     margin-bottom: 40px;
 }
 
+
 .recherche {
     display: flex;
     border: 1px solid #ddd;
     border-radius: 8px;
     background-color: white;
-    padding: 0;
 }
 
 .recherche input {
@@ -58,8 +56,6 @@ body {
     padding: 15px 20px;
     font-size: 1em;
     min-height: 50px;
-    margin: 0;
-    box-sizing: border-box;
 }
 
 #ville {
@@ -80,13 +76,11 @@ body {
     background-color: var(--colive-accent);
     color: white;
     padding: 15px 25px;
-    font-size: 1em;
     font-weight: 600;
     border: none;
     border-radius: 0 8px 8px 0;
     cursor: pointer;
     transition: background-color 0.3s;
-    flex-shrink: 0;
 }
 
 .btn-rechercher:hover {
@@ -97,26 +91,18 @@ body {
     background-color: #f7d692;
     color: #6a4a00;
     padding: 15px 25px;
-    font-size: 1em;
     font-weight: 600;
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.3s;
     margin-left: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    flex-shrink: 0;
 }
 
-.btn-proposer:hover {
-    background-color: #f5c86f;
-}
 
 .annonces-container {
-    width: 100%;
     max-width: 1200px;
-    padding: 50px 20px 0 20px;
     margin: 0 auto;
+    padding-top: 50px;
 }
 
 .annonces-header {
@@ -126,35 +112,16 @@ body {
     margin-bottom: 20px;
 }
 
-.annonces-header h1 {
-    font-size: 1.5em;
-    font-weight: 700;
-    color: #333;
-}
-
-.annonces-header button {
-    background: none;
-    border: none;
-    color: #555;
-    font-weight: 600;
-    font-size: 1em;
-    cursor: pointer;
-    padding: 0;
-}
-
 .cards-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 20px;
-    width: min(1500px, 100%);
-    padding: 0 20px 50px;
-    margin: 0 auto;
+    padding-bottom: 50px;
 }
 
 .card-image-container {
     position: relative;
     height: 200px;
-    width: 100%;
 }
 
 .card-image {
@@ -172,32 +139,13 @@ body {
     padding: 5px 10px;
     border-radius: 5px;
     font-weight: 700;
-    font-size: 1.1em;
 }
 
-.cards-container .card-body p {
-    font-size: 0.9em;
-    color: #777;
-    margin: 0;
-    line-height: 1.4;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
 
 .basPage {
     border-top: 1px solid rgba(128, 128, 128, 0.3);
-    width: 100%;
     padding: 50px 20px;
     text-align: center;
-    background-color: var(--colive-bg);
-}
-
-.basPage h1 {
-    font-size: 2em;
-    font-weight: 700;
-    color: #333;
-    margin-bottom: 40px;
 }
 
 .temoignages-container {
@@ -207,29 +155,10 @@ body {
     flex-wrap: wrap;
 }
 
-.temoignage-card {
-    background-color: white;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(1, 1, 1, 0.05);
-    max-width: 350px;
-    text-align: left;
-}
-
-.temoignage-text {
-    font-style: italic;
-    color: #555;
-    margin-bottom: 15px;
-}
-
-.temoignage-author {
-    font-weight: 600;
-    color: #333;
-}
 
 .history-eyebrow {
     letter-spacing: 0.08em;
-    color: #e97a5f;
+    color: var(--colive-accent);
 }
 
 .history-page-title,
