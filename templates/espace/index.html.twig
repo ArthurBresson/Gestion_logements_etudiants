@@ -5,19 +5,17 @@
 {% block title %}Liste des espaces{% endblock %}
 
 {% block body %}
-    <ul>
+    <div>
         {% for e in espaces %}
-            <li>
-                <span>
-                    {{ e.cpEsp }},
-                </span>
-                <span>
-                    {{ e.adresseEsp }},
-                </span>
-                <span>
-                    {{ e.villeEsp }},
-                </span>
-            </li>
+            <img src="#" alt="photo de l'espace">
+            <div>
+                <p>
+                    Place holder tarif...
+                </p>
+                <p>
+                    {{ e.adresseEsp }}
+                </p>
+            </div>
         {% endfor %}
-    </ul>
+    </div>
 {% endblock %}
