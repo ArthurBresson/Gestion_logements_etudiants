@@ -2,11 +2,24 @@
 
 {% set title = '' %}
 
-{% block title %}Liste des espaces{% endblock %}
+{% block title %}Trouver un logement{% endblock %}
 
 {% block body %}
-    <div>
-        {% for e in espaces %}
+    <form>
+        <label>
+            <input type="text" placeholder="Rechercher un espace">
+        </label>
+    </form>
+    <a href="#">
+        Proposer un espace
+    </a>
+
+    <h3>
+        Liste des logements
+    </h3>
+
+    {% for e in espaces %}
+        <div>
             <img src="#" alt="photo de l'espace">
             <div>
                 <p>
@@ -16,6 +29,6 @@
                     {{ e.adresseEsp }}
                 </p>
             </div>
-        {% endfor %}
-    </div>
+        </div>
+    {% endfor %}
 {% endblock %}
