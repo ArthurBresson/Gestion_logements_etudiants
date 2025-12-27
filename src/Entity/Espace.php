@@ -34,6 +34,10 @@ class Espace
     #[ORM\ManyToMany(targetEntity: Commodite::class, inversedBy: 'espaces')]
     private Collection $commodites;
 
+    #[ORM\ManyToOne(inversedBy: 'espaces')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Tarif $tarif = null;
+
     public function __construct()
     {
         $this->commodites = new ArrayCollection();
@@ -112,6 +116,18 @@ class Espace
     public function removeCommodite(Commodite $commodite): static
     {
         $this->commodites->removeElement($commodite);
+
+        return $this;
+    }
+
+    public function getTarif(): ?Tarif
+    {
+        return $this->tarif;
+    }
+
+    public function setTarif(?Tarif $tarif): static
+    {
+        $this->tarif = $tarif;
 
         return $this;
     }
