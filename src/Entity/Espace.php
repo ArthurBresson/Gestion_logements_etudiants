@@ -22,6 +22,10 @@ class Espace
     #[ORM\Column(length: 50)]
     private ?string $villeEsp = null;
 
+    #[ORM\ManyToOne(inversedBy: 'espaces')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?TypeEspace $typeEspace = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -59,6 +63,18 @@ class Espace
     public function setVilleEsp(string $villeEsp): static
     {
         $this->villeEsp = $villeEsp;
+
+        return $this;
+    }
+
+    public function getTypeEspace(): ?TypeEspace
+    {
+        return $this->typeEspace;
+    }
+
+    public function setTypeEspace(?TypeEspace $typeEspace): static
+    {
+        $this->typeEspace = $typeEspace;
 
         return $this;
     }
