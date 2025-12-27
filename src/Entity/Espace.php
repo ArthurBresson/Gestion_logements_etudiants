@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\EspaceRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: EspaceRepository::class)]
@@ -25,6 +27,17 @@ class Espace
     #[ORM\ManyToOne(inversedBy: 'espaces')]
     #[ORM\JoinColumn(nullable: false)]
     private ?TypeEspace $typeEspace = null;
+
+    /**
+     * @var Collection<int, Commodite>
+     */
+    #[ORM\ManyToMany(targetEntity: Commodite::class, inversedBy: 'espaces')]
+    private Collection $commodites;
+
+    public function __construct()
+    {
+        $this->commodites = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -75,6 +88,30 @@ class Espace
     public function setTypeEspace(?TypeEspace $typeEspace): static
     {
         $this->typeEspace = $typeEspace;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Commodite>
+     */
+    public function getCommodites(): Collection
+    {
+        return $this->commodites;
+    }
+
+    public function addCommodite(Commodite $commodite): static
+    {
+        if (!$this->commodites->contains($commodite)) {
+            $this->commodites->add($commodite);
+        }
+
+        return $this;
+    }
+
+    public function removeCommodite(Commodite $commodite): static
+    {
+        $this->commodites->removeElement($commodite);
 
         return $this;
     }
