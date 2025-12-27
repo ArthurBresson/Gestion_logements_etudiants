@@ -24,6 +24,10 @@ class Tarif
     #[ORM\OneToMany(targetEntity: Espace::class, mappedBy: 'tarif')]
     private Collection $espaces;
 
+    #[ORM\ManyToOne(inversedBy: 'tarif')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Utilisateur $utilisateur = null;
+
     public function __construct()
     {
         $this->espaces = new ArrayCollection();
@@ -79,6 +83,18 @@ class Tarif
                 $espace->setTarif(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getUtilisateur(): ?Utilisateur
+    {
+        return $this->utilisateur;
+    }
+
+    public function setUtilisateur(?Utilisateur $utilisateur): static
+    {
+        $this->utilisateur = $utilisateur;
 
         return $this;
     }

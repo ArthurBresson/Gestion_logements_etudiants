@@ -38,9 +38,16 @@ class Espace
     #[ORM\JoinColumn(nullable: false)]
     private ?Tarif $tarif = null;
 
+    /**
+     * @var Collection<int, Utilisateur>
+     */
+    #[ORM\ManyToMany(targetEntity: Utilisateur::class, mappedBy: 'espaces')]
+    private Collection $utilisateurs;
+
     public function __construct()
     {
         $this->commodites = new ArrayCollection();
+        $this->utilisateurs = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -128,6 +135,33 @@ class Espace
     public function setTarif(?Tarif $tarif): static
     {
         $this->tarif = $tarif;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Utilisateur>
+     */
+    public function getUtilisateurs(): Collection
+    {
+        return $this->utilisateurs;
+    }
+
+    public function addUtilisateur(Utilisateur $utilisateur): static
+    {
+        if (!$this->utilisateurs->contains($utilisateur)) {
+            $this->utilisateurs->add($utilisateur);
+            $utilisateur->addEspace($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUtilisateur(Utilisateur $utilisateur): static
+    {
+        if ($this->utilisateurs->removeElement($utilisateur)) {
+            $utilisateur->removeEspace($this);
+        }
 
         return $this;
     }
