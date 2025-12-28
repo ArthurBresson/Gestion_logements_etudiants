@@ -2,22 +2,48 @@
 
 {% set title = '' %}
 
-{% block title %}Liste des espaces{% endblock %}
+{% block title %}Trouver un logement{% endblock %}
 
 {% block body %}
-    <ul>
+    <div class="d-flex gap-2 mb-4">
+        <form action="#" method="get" class="d-flex gap-2">
+            <input type="search" class="form-control" placeholder="Rechercher un logement">
+            <button type="submit" class="btn btn-outline-secondary">
+                Rechercher
+            </button>
+        </form>
+
+        <a href="#" class="btn btn-outline-primary">
+            Proposer un logement
+        </a>
+    </div>
+
+
+    <h3 class="mb-4">
+        Liste des logements
+    </h3>
+
+    <div class="container">
+        <div class="row g-5">
+
         {% for e in espaces %}
-            <li>
-                <span>
-                    {{ e.cpEsp }},
-                </span>
-                <span>
-                    {{ e.adresseEsp }},
-                </span>
-                <span>
-                    {{ e.villeEsp }},
-                </span>
-            </li>
+            <div class="col-lg-4">
+                <a href="#">
+                    <div class="card">
+                        <img src="{{ asset('images/img-unfound-logement.jpg') }}" alt="photo du logement" class="card-img-top">
+                        <div class="card-body">
+                            <p>
+                                Place holder tarif...
+                            </p>
+                            <p class="card-text">
+                                {{ e.adresseEsp }}
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
         {% endfor %}
-    </ul>
+
+        </div>
+    </div>
 {% endblock %}
