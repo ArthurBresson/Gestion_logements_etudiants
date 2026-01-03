@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\EspaceRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: EspaceRepository::class)]
@@ -21,6 +23,32 @@ class Espace
 
     #[ORM\Column(length: 50)]
     private ?string $villeEsp = null;
+
+    #[ORM\ManyToOne(inversedBy: 'espaces')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?TypeEspace $typeEspace = null;
+
+    /**
+     * @var Collection<int, Commodite>
+     */
+    #[ORM\ManyToMany(targetEntity: Commodite::class, inversedBy: 'espaces')]
+    private Collection $commodites;
+
+    #[ORM\ManyToOne(inversedBy: 'espaces')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Tarif $tarif = null;
+
+    /**
+     * @var Collection<int, Utilisateur>
+     */
+    #[ORM\ManyToMany(targetEntity: Utilisateur::class, mappedBy: 'espaces')]
+    private Collection $utilisateurs;
+
+    public function __construct()
+    {
+        $this->commodites = new ArrayCollection();
+        $this->utilisateurs = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -59,6 +87,81 @@ class Espace
     public function setVilleEsp(string $villeEsp): static
     {
         $this->villeEsp = $villeEsp;
+
+        return $this;
+    }
+
+    public function getTypeEspace(): ?TypeEspace
+    {
+        return $this->typeEspace;
+    }
+
+    public function setTypeEspace(?TypeEspace $typeEspace): static
+    {
+        $this->typeEspace = $typeEspace;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Commodite>
+     */
+    public function getCommodites(): Collection
+    {
+        return $this->commodites;
+    }
+
+    public function addCommodite(Commodite $commodite): static
+    {
+        if (!$this->commodites->contains($commodite)) {
+            $this->commodites->add($commodite);
+        }
+
+        return $this;
+    }
+
+    public function removeCommodite(Commodite $commodite): static
+    {
+        $this->commodites->removeElement($commodite);
+
+        return $this;
+    }
+
+    public function getTarif(): ?Tarif
+    {
+        return $this->tarif;
+    }
+
+    public function setTarif(?Tarif $tarif): static
+    {
+        $this->tarif = $tarif;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Utilisateur>
+     */
+    public function getUtilisateurs(): Collection
+    {
+        return $this->utilisateurs;
+    }
+
+    public function addUtilisateur(Utilisateur $utilisateur): static
+    {
+        if (!$this->utilisateurs->contains($utilisateur)) {
+            $this->utilisateurs->add($utilisateur);
+            $utilisateur->addEspace($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUtilisateur(Utilisateur $utilisateur): static
+    {
+        if ($this->utilisateurs->removeElement($utilisateur)) {
+            $utilisateur->removeEspace($this);
+        }
 
         return $this;
     }
