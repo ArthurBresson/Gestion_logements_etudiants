@@ -97,17 +97,12 @@
             </div>
         </div>
     </nav>
-
-
-    <div class="container">
-        <h1>{{ block('title') }}</h1>
-        {% block body %}{% endblock %}
-    </div>
+    {% block body %}{% endblock %}
 </main>
+
 
 <footer class="text-center p-3 bg-dark bg-opacity-25 text-light">
     MyContacts - © 2025
 
 </footer>
 </html>
-
