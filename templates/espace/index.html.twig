@@ -1,13 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% set title = '' %}
+{% set searchwords = '' %}
+
+{% if app.request.query.get('search') %}
+    {% set searchwords = 'contenant ' ~ app.request.query.get('search') %}
+{% endif %}
 
 {% block title %}Trouver un logement{% endblock %}
 
 {% block body %}
     <div class="d-flex gap-2 mb-4">
-        <form action="#" method="get" class="d-flex gap-2">
-            <input type="search" class="form-control" placeholder="Rechercher un logement">
+        <form action="{{ path('app_espace') }}" role="search" method="get" class="d-flex gap-2">
+            <input type="search" class="form-control" placeholder="Rechercher un logement" name="search" aria-label="Search" value="{{ app.request.query.get('search')|default('') }}" />
             <button type="submit" class="btn btn-outline-secondary">
                 Rechercher
             </button>
@@ -20,7 +24,7 @@
 
 
     <h3 class="mb-4">
-        Liste des logements
+        Liste des logements <em class="text-secondary">{{ searchwords }}</em>
     </h3>
 
     <div class="container">
