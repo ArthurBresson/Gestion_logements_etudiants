@@ -36,11 +36,11 @@ final class UtilisateurFactory extends PersistentProxyObjectFactory
         return [
             'adresseUtil' => self::faker()->streetAddress(),
             'cpUtil' => self::faker()->postcode(),
-            'mailUtil' => self::faker()->email(),
+            'email' => self::faker()->email(),
             'nomUtil' => self::faker()->lastName(),
             'prenomUtil' => self::faker()->name(),
             'villeUtil' => self::faker()->city(),
-            'mdpUtil' => 'test',
+            'password' => 'test',
         ];
     }
 
