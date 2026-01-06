@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UtilisateurRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -45,6 +47,31 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 50)]
     private ?string $villeUtil = null;
+
+    /**
+     * @var Collection<int, Tarif>
+     */
+    #[ORM\OneToMany(targetEntity: Tarif::class, mappedBy: 'utilisateur')]
+    private Collection $tarifs;
+
+    /**
+     * @var Collection<int, Espace>
+     */
+    #[ORM\ManyToMany(targetEntity: Espace::class, inversedBy: 'utilisateurs')]
+    private Collection $espaces;
+
+    /**
+     * @var Collection<int, self>
+     */
+    #[ORM\ManyToMany(targetEntity: self::class, inversedBy: 'utilisateurs')]
+    private Collection $utilisateurs;
+
+    public function __construct()
+    {
+        $this->tarifs = new ArrayCollection();
+        $this->espaces = new ArrayCollection();
+        $this->utilisateurs = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -183,6 +210,84 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     public function setVilleUtil(string $villeUtil): static
     {
         $this->villeUtil = $villeUtil;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Tarif>
+     */
+    public function getTarifs(): Collection
+    {
+        return $this->tarifs;
+    }
+
+    public function addTarif(Tarif $tarif): static
+    {
+        if (!$this->tarifs->contains($tarif)) {
+            $this->tarifs->add($tarif);
+            $tarif->setUtilisateur($this);
+        }
+
+        return $this;
+    }
+
+    public function removeTarif(Tarif $tarif): static
+    {
+        if ($this->tarifs->removeElement($tarif)) {
+            // set the owning side to null (unless already changed)
+            if ($tarif->getUtilisateur() === $this) {
+                $tarif->setUtilisateur(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Espace>
+     */
+    public function getEspaces(): Collection
+    {
+        return $this->espaces;
+    }
+
+    public function addEspace(Espace $espace): static
+    {
+        if (!$this->espaces->contains($espace)) {
+            $this->espaces->add($espace);
+        }
+
+        return $this;
+    }
+
+    public function removeEspace(Espace $espace): static
+    {
+        $this->espaces->removeElement($espace);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, self>
+     */
+    public function getUtilisateurs(): Collection
+    {
+        return $this->utilisateurs;
+    }
+
+    public function addUtilisateur(self $utilisateur): static
+    {
+        if (!$this->utilisateurs->contains($utilisateur)) {
+            $this->utilisateurs->add($utilisateur);
+        }
+
+        return $this;
+    }
+
+    public function removeUtilisateur(self $utilisateur): static
+    {
+        $this->utilisateurs->removeElement($utilisateur);
 
         return $this;
     }
