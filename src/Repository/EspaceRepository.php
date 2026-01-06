@@ -18,15 +18,18 @@ class EspaceRepository extends ServiceEntityRepository
 
     public function search(string $searchText): array
     {
-        if (empty($searchText)) {
-            return $this->createQueryBuilder('e')
-                ->select('e.id', 'e.cpEsp', 'e.adresseEsp', 'e.villeEsp')
-                ->orderBy('e.cpEsp', 'DESC')
-                ->getQuery()
-                ->getResult();
+        $qb = $this->createQueryBuilder('e')
+            ->select('e.id', 'e.cpEsp', 'e.adresseEsp', 'e.villeEsp')
+            ->orderBy('e.cpEsp', 'DESC');
+
+        if (!(empty($searchText))) {
+            $qb->andWhere('e.adresseEsp LIKE :txt OR e.villeEsp LIKE :txt')
+                ->setParameter('txt', '%'.$searchText.'%');
         }
 
-        return []; // Implémentation de la recherche incomplète
+        return $qb->orderBy('e.cpEsp', 'DESC')
+            ->getQuery()
+            ->getResult();
     }
 
     //    /**
