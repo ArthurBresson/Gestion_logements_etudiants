@@ -1,6 +1,7 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}CoLive{% endblock %}
+{% block title %}{% endblock %}
+
 {% block stylesheets %}
     {{ parent() }}
     <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
@@ -8,34 +9,36 @@
 
 {% block body %}
     <div class="topPage">
-        <h1>Trouvez votre colocation, sans prise de tête</h1>
-        <p>
-            Étudiants en alternance ? Évitez de payer deux loyers.
-            Recherchez une chambre proche de votre entreprise/école ou proposez votre logement les semaines
-            où vous n'y êtes pas.
-        </p>
+        <div class="container-inner">
+            <h1>Trouvez votre colocation, sans prise de tête</h1>
+            <p>
+                Étudiants en alternance ? Évitez de payer deux loyers.
+                Recherchez une chambre proche de votre entreprise/école ou proposez votre logement les semaines
+                où vous n'y êtes pas.
+            </p>
 
-        <div style="display: flex; justify-content: center;">
-            <form class="recherche">
-                <input type="text" id="ville" placeholder="Ville, code postal..." maxlength="30" required>
-                <input type="text" id="budget" placeholder="Budget € / mois" maxlength="6" required>
-                <button type="submit" class="btn-rechercher">Rechercher</button>
-            </form>
-            <button class="btn-proposer">Proposer un logement</button>
+            <div class="search-actions">
+                <form class="recherche">
+                    <input type="text" id="ville" placeholder="Ville, code postal..." maxlength="30" required>
+                    <input type="text" id="budget" placeholder="Budget € / mois" maxlength="6" required>
+                    <button type="submit" class="btn-rechercher">Rechercher</button>
+                </form>
+                <button class="btn-proposer">Proposer un logement</button>
+            </div>
         </div>
     </div>
 
-    <div class="page-content-background">
-        <div class="annonces-container">
+    <div class="annonces-container">
+        <div class="container-inner">
             <div class="annonces-header">
                 <h1>Annonces récentes</h1>
-                <button>Tout voir</button>
+                <button class="btn-link">Tout voir</button>
             </div>
 
             <div class="cards-container">
                 <a href="#" class="card">
                     <div class="card-image-container">
-                        <img src="{{ asset('images/centre-reims.png') }}" alt="Studio meublé - Reims centre" class="card-image">
+                        <img src="{{ asset('images/centre-reims.png') }}" alt="Studio meublé" class="card-image">
                         <span class="card-price">450 €/mois</span>
                     </div>
                     <div class="card-body">
@@ -46,7 +49,7 @@
 
                 <a href="#" class="card">
                     <div class="card-image-container">
-                        <img src="{{ asset('images/centre-tinqueux.jpg') }}" alt="Chambre en colocation - Tinqueux" class="card-image">
+                        <img src="{{ asset('images/centre-tinqueux.jpg') }}" alt="Chambre en colocation" class="card-image">
                         <span class="card-price">380 €/mois</span>
                     </div>
                     <div class="card-body">
@@ -57,7 +60,7 @@
 
                 <a href="#" class="card">
                     <div class="card-image-container">
-                        <img src="{{ asset('images/proche-tram.jpeg') }}" alt="T2 partagé - proche tram" class="card-image">
+                        <img src="{{ asset('images/proche-tram.jpeg') }}" alt="T2 partagé" class="card-image">
                         <span class="card-price">520 €/mois</span>
                     </div>
                     <div class="card-body">
@@ -67,8 +70,10 @@
                 </a>
             </div>
         </div>
+    </div>
 
-        <div class="basPage">
+    <div class="basPage">
+        <div class="container-inner">
             <h1>Ils ont testé CoLive</h1>
             <div class="temoignages-container">
                 <div class="temoignage-card">
@@ -76,7 +81,7 @@
                     <p class="temoignage-author">— Jeanne P.</p>
                 </div>
                 <div class="temoignage-card">
-                    <p class="temoignage-text">« Proposer mon logement quand je suis à l'école est une source de revenus inattendue et simple à gérer. »</p>
+                    <p class="temoignage-text">« Proposer mon logement quand je suis à l'école est une source de revenus inattendue. »</p>
                     <p class="temoignage-author">— Marc L.</p>
                 </div>
             </div>
