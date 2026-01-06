@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20260106202055 extends AbstractMigration
+final class Version20260106214046 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -23,9 +23,9 @@ final class Version20260106202055 extends AbstractMigration
         $this->addSql('CREATE TABLE commodite (id INT AUTO_INCREMENT NOT NULL, nom_com VARCHAR(25) NOT NULL, PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4');
         $this->addSql('CREATE TABLE espace (id INT AUTO_INCREMENT NOT NULL, cp_esp VARCHAR(5) NOT NULL, adresse_esp VARCHAR(50) NOT NULL, ville_esp VARCHAR(50) NOT NULL, type_espace_id INT NOT NULL, tarif_id INT NOT NULL, INDEX IDX_6AB096D24E1D7C (type_espace_id), INDEX IDX_6AB096D357C0A59 (tarif_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4');
         $this->addSql('CREATE TABLE espace_commodite (espace_id INT NOT NULL, commodite_id INT NOT NULL, INDEX IDX_1B5D255DB6885C6C (espace_id), INDEX IDX_1B5D255DAE632A35 (commodite_id), PRIMARY KEY (espace_id, commodite_id)) DEFAULT CHARACTER SET utf8mb4');
-        $this->addSql('CREATE TABLE tarif (id INT AUTO_INCREMENT NOT NULL, tarif DOUBLE PRECISION NOT NULL, utilisateur_id INT NOT NULL, INDEX IDX_E7189C9FB88E14F (utilisateur_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4');
+        $this->addSql('CREATE TABLE tarif (id INT AUTO_INCREMENT NOT NULL, tarif DOUBLE PRECISION NOT NULL, utilisateur_id INT DEFAULT NULL, INDEX IDX_E7189C9FB88E14F (utilisateur_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4');
         $this->addSql('CREATE TABLE type_espace (id INT AUTO_INCREMENT NOT NULL, cd_tp_espace INT NOT NULL, tp_esp_lib VARCHAR(25) NOT NULL, PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4');
-        $this->addSql('CREATE TABLE utilisateur (id INT AUTO_INCREMENT NOT NULL, nom_util VARCHAR(25) NOT NULL, prenom_util VARCHAR(25) NOT NULL, cp_util VARCHAR(5) NOT NULL, adresse_util VARCHAR(50) NOT NULL, ville_util VARCHAR(50) NOT NULL, mail_util VARCHAR(50) NOT NULL, PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4');
+        $this->addSql('CREATE TABLE utilisateur (id INT AUTO_INCREMENT NOT NULL, email VARCHAR(180) NOT NULL, roles JSON NOT NULL, password VARCHAR(255) NOT NULL, nom_util VARCHAR(50) NOT NULL, prenom_util VARCHAR(50) NOT NULL, cp_util VARCHAR(5) NOT NULL, adresse_util VARCHAR(50) NOT NULL, ville_util VARCHAR(50) NOT NULL, UNIQUE INDEX UNIQ_IDENTIFIER_EMAIL (email), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4');
         $this->addSql('CREATE TABLE utilisateur_espace (utilisateur_id INT NOT NULL, espace_id INT NOT NULL, INDEX IDX_670633E6FB88E14F (utilisateur_id), INDEX IDX_670633E6B6885C6C (espace_id), PRIMARY KEY (utilisateur_id, espace_id)) DEFAULT CHARACTER SET utf8mb4');
         $this->addSql('CREATE TABLE utilisateur_utilisateur (utilisateur_source INT NOT NULL, utilisateur_target INT NOT NULL, INDEX IDX_E9FA6E203E2745F8 (utilisateur_source), INDEX IDX_E9FA6E2027C21577 (utilisateur_target), PRIMARY KEY (utilisateur_source, utilisateur_target)) DEFAULT CHARACTER SET utf8mb4');
         $this->addSql('CREATE TABLE messenger_messages (id BIGINT AUTO_INCREMENT NOT NULL, body LONGTEXT NOT NULL, headers LONGTEXT NOT NULL, queue_name VARCHAR(190) NOT NULL, created_at DATETIME NOT NULL, available_at DATETIME NOT NULL, delivered_at DATETIME DEFAULT NULL, INDEX IDX_75EA56E0FB7336F0 (queue_name), INDEX IDX_75EA56E0E3BD61CE (available_at), INDEX IDX_75EA56E016BA31DB (delivered_at), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4');
