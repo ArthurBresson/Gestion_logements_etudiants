@@ -37,6 +37,7 @@ final class EspaceFactory extends PersistentProxyObjectFactory
             'adresseEsp' => self::faker()->streetAddress(),
             'cpEsp' => self::faker()->postcode(),
             'villeEsp' => self::faker()->city(),
+            'typeEspace' => TypeEspaceFactory::createOne(),
         ];
     }
 
