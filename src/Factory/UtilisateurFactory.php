@@ -34,13 +34,13 @@ final class UtilisateurFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'adresseUtil' => self::faker()->text(50),
-            'cpUtil' => self::faker()->text(5),
-            'mailUtil' => self::faker()->text(50),
-            'nomUtil' => self::faker()->text(25),
-            'prenomUtil' => self::faker()->text(25),
-            'villeUtil' => self::faker()->text(50),
-            'mdpUtil' => self::faker()->text(100),
+            'adresseUtil' => self::faker()->streetAddress(),
+            'cpUtil' => self::faker()->postcode(),
+            'mailUtil' => self::faker()->email(),
+            'nomUtil' => self::faker()->lastName(),
+            'prenomUtil' => self::faker()->name(),
+            'villeUtil' => self::faker()->city(),
+            'mdpUtil' => 'test',
         ];
     }
 
