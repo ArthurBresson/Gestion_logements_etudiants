@@ -51,6 +51,9 @@ class Utilisateur
     #[ORM\ManyToMany(targetEntity: self::class)]
     private Collection $utilisateurs;
 
+    #[ORM\Column(length: 100)]
+    private ?string $mdpUtil = null;
+
     public function __construct()
     {
         $this->tarif = new ArrayCollection();
@@ -216,6 +219,18 @@ class Utilisateur
     public function removeUtilisateur(self $utilisateur): static
     {
         $this->utilisateurs->removeElement($utilisateur);
+
+        return $this;
+    }
+
+    public function getMdpUtil(): ?string
+    {
+        return $this->mdpUtil;
+    }
+
+    public function setMdpUtil(string $mdpUtil): static
+    {
+        $this->mdpUtil = $mdpUtil;
 
         return $this;
     }

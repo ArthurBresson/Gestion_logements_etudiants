@@ -40,6 +40,7 @@ final class UtilisateurFactory extends PersistentProxyObjectFactory
             'nomUtil' => self::faker()->text(25),
             'prenomUtil' => self::faker()->text(25),
             'villeUtil' => self::faker()->text(50),
+            'mdpUtil' => self::faker()->text(100),
         ];
     }
 
