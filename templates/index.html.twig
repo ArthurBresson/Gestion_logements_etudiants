@@ -1,90 +1,158 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{% endblock %}
+{% block title %}CoLive - Accueil{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    <style>
+        :root {
+            --colive-cream: #f4f1de;
+            --colive-blue: #1d3557;
+            --colive-coral: #e76f51;
+            --colive-yellow: #e9c46a;
+            --colive-light-blue: #f8f8fb;
+        }
+
+        .colive-input {
+            transition: all 0.3s ease;
+            border: 2px solid transparent !important;
+        }
+        .colive-input:focus {
+            border-color: var(--colive-yellow) !important;
+            box-shadow: 0 0 0 0.25rem rgba(233, 196, 106, 0.25) !important;
+            transform: translateY(-2px);
+        }
+
+        .colive-btn-search { background-color: var(--colive-coral); color: white; transition: all 0.3s ease; }
+        .colive-btn-propose { background-color: var(--colive-yellow); color: var(--colive-blue); transition: all 0.3s ease; }
+
+        .colive-btn-search:hover, .colive-btn-propose:hover {
+            transform: translateY(-3px) scale(1.03);
+            filter: brightness(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .colive-card {
+            transition: all 0.4s ease;
+            border: none !important;
+            border-radius: 20px !important;
+            overflow: hidden;
+        }
+        .colive-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12) !important;
+        }
+        .colive-card-img {
+            transition: transform 0.5s ease;
+            height: 220px;
+            object-fit: cover;
+        }
+        .colive-card:hover .colive-card-img { transform: scale(1.1); }
+
+        .colive-price-badge {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background-color: var(--colive-yellow);
+            color: var(--colive-blue);
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 8px;
+            z-index: 2;
+        }
+
+        .bg-colive-cream { background-color: var(--colive-cream); }
+        .bg-colive-light { background-color: var(--colive-light-blue); }
+        .text-colive-blue { color: var(--colive-blue); }
+    </style>
 {% endblock %}
 
 {% block body %}
-    <div class="topPage">
-        <div class="container-inner">
-            <h1>Trouvez votre colocation, sans prise de tête</h1>
-            <p>
-                Étudiants en alternance ? Évitez de payer deux loyers.
-                Recherchez une chambre proche de votre entreprise/école ou proposez votre logement les semaines
-                où vous n'y êtes pas.
+    <section class="bg-colive-light py-5">
+        <div class="container text-center py-4">
+            <h1 class="display-4 fw-bold text-colive-blue mb-3">Trouvez votre colocation, sans prise de tête</h1>
+            <p class="lead text-secondary mx-auto mb-5" style="max-width: 800px;">
+                Étudiants en alternance ? Évitez de payer deux loyers. Recherchez une chambre proche de votre entreprise/école ou proposez votre logement les semaines où vous n'y êtes pas.
             </p>
 
-            <div class="search-actions">
-                <form class="recherche">
-                    <input type="text" id="ville" placeholder="Ville, code postal..." maxlength="30" required>
-                    <input type="text" id="budget" placeholder="Budget € / mois" maxlength="6" required>
-                    <button type="submit" class="btn-rechercher">Rechercher</button>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <form class="d-flex gap-2 flex-wrap flex-md-nowrap">
+                    <input type="text" class="form-control form-control-lg colive-input shadow-sm" placeholder="Ville, code postal..." style="min-width: 250px;">
+                    <input type="text" class="form-control form-control-lg colive-input shadow-sm" placeholder="Budget € / mois" style="min-width: 150px;">
+                    <button type="submit" class="btn btn-lg colive-btn-search px-4 fw-bold">Rechercher</button>
                 </form>
-                <button class="btn-proposer">Proposer un logement</button>
+                <button class="btn btn-lg colive-btn-propose px-4 fw-bold shadow-sm">Proposer un logement</button>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div class="annonces-container">
-        <div class="container-inner">
-            <div class="annonces-header">
-                <h1>Annonces récentes</h1>
-                <button class="btn-link">Tout voir</button>
+    <section class="bg-colive-cream py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h1 fw-bold text-colive-blue m-0">Annonces récentes</h2>
+                <a href="#" class="text-colive-blue fw-bold text-decoration-underline">Tout voir</a>
             </div>
 
-            <div class="cards-container">
-                <a href="#" class="card">
-                    <div class="card-image-container">
-                        <img src="{{ asset('images/centre-reims.png') }}" alt="Studio meublé" class="card-image">
-                        <span class="card-price">450 €/mois</span>
-                    </div>
-                    <div class="card-body">
-                        <h3>Studio meublé — Reims centre</h3>
-                        <p>Wi-Fi · Machine à laver · 18 m²</p>
-                    </div>
-                </a>
-
-                <a href="#" class="card">
-                    <div class="card-image-container">
-                        <img src="{{ asset('images/centre-tinqueux.jpg') }}" alt="Chambre en colocation" class="card-image">
-                        <span class="card-price">380 €/mois</span>
-                    </div>
-                    <div class="card-body">
-                        <h3>Chambre en colocation — Tinqueux</h3>
-                        <p>Wi-Fi · Cuisine équipée · 12 m²</p>
-                    </div>
-                </a>
-
-                <a href="#" class="card">
-                    <div class="card-image-container">
-                        <img src="{{ asset('images/proche-tram.jpeg') }}" alt="T2 partagé" class="card-image">
-                        <span class="card-price">520 €/mois</span>
-                    </div>
-                    <div class="card-body">
-                        <h3>T2 partagé — proche tram</h3>
-                        <p>Wi-Fi · Lave-linge · Balcon</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="basPage">
-        <div class="container-inner">
-            <h1>Ils ont testé CoLive</h1>
-            <div class="temoignages-container">
-                <div class="temoignage-card">
-                    <p class="temoignage-text">« J'ai trouvé mon alternance à Paris et ma chambre en 48h. Un gain de temps fou ! »</p>
-                    <p class="temoignage-author">— Jeanne P.</p>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <a href="#" class="card h-100 colive-card shadow-sm text-decoration-none text-dark">
+                        <div class="position-relative">
+                            <img src="{{ asset('images/centre-reims.png') }}" class="card-img-top colive-card-img" alt="Reims">
+                            <span class="colive-price-badge">450 €/mois</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-colive-blue">Studio meublé — Reims centre</h5>
+                            <p class="card-text text-muted mb-0">Wi-Fi · Machine à laver · 18 m²</p>
+                        </div>
+                    </a>
                 </div>
-                <div class="temoignage-card">
-                    <p class="temoignage-text">« Proposer mon logement quand je suis à l'école est une source de revenus inattendue. »</p>
-                    <p class="temoignage-author">— Marc L.</p>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <a href="#" class="card h-100 colive-card shadow-sm text-decoration-none text-dark">
+                        <div class="position-relative">
+                            <img src="{{ asset('images/centre-tinqueux.jpg') }}" class="card-img-top colive-card-img" alt="Tinqueux">
+                            <span class="colive-price-badge">380 €/mois</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-colive-blue">Chambre en colocation — Tinqueux</h5>
+                            <p class="card-text text-muted mb-0">Wi-Fi · Cuisine équipée · 12 m²</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <a href="#" class="card h-100 colive-card shadow-sm text-decoration-none text-dark">
+                        <div class="position-relative">
+                            <img src="{{ asset('images/proche-tram.jpeg') }}" class="card-img-top colive-card-img" alt="Tram">
+                            <span class="colive-price-badge">520 €/mois</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-colive-blue">T2 partagé — proche tram</h5>
+                            <p class="card-text text-muted mb-0">Wi-Fi · Lave-linge · Balcon</p>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
+
+    <section class="bg-colive-light py-5">
+        <div class="container">
+            <h2 class="h1 fw-bold text-colive-blue mb-4">Ils ont testé CoLive</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm p-4 h-100 rounded-4" style="background: rgba(255,255,255,0.7);">
+                        <p class="fst-italic fs-5 text-colive-blue mb-3">« J'ai trouvé mon alternance à Paris et ma chambre en 48h. Un gain de temps fou ! »</p>
+                        <p class="fw-bold text-secondary mb-0">— Jeanne P.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm p-4 h-100 rounded-4" style="background: rgba(255,255,255,0.7);">
+                        <p class="fst-italic fs-5 text-colive-blue mb-3">« Proposer mon logement quand je suis à l'école est une source de revenus inattendue. »</p>
+                        <p class="fw-bold text-secondary mb-0">— Marc L.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 {% endblock %}
