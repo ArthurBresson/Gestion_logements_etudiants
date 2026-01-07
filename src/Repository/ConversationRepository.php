@@ -3,7 +3,6 @@
 namespace App\Repository;
 
 use App\Entity\Conversation;
-use App\Entity\Utilisateur;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -16,15 +15,16 @@ class ConversationRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Conversation::class);
     }
+
     public function findUserConversations($user)
     {
-    return $this->createQueryBuilder('c')
-        ->innerJoin('c.participants', 'p')
-        ->where('p = :user')
-        ->setParameter('user', $user)
-        ->orderBy('c.id', 'DESC')
-        ->getQuery()
-        ->getResult();
+        return $this->createQueryBuilder('c')
+            ->innerJoin('c.participants', 'p')
+            ->where('p = :user')
+            ->setParameter('user', $user)
+            ->orderBy('c.id', 'DESC')
+            ->getQuery()
+            ->getResult();
     }
 
     //    /**
