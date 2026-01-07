@@ -90,12 +90,21 @@
             </div>
         </div>
     </nav>
-    {% block body %}{% endblock %}
-</main>
 
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="container mt-3">
+                <div class="alert alert-{{ label }} mb-0" role="alert">
+                    {{ message }}
+                </div>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    {% block body %}{% endblock %}
+
+</main>
 
 <footer class="text-center p-3 bg-dark bg-opacity-25 text-light">
     MyContacts - © 2025
-
 </footer>
-</html>
