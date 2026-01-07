@@ -4,6 +4,7 @@ namespace App\Controller;
 use App\Entity\Conversation;
 use App\Entity\Message;
 use App\Form\MessageType;
+use App\Entity\Utilisateur;
 use App\Repository\ConversationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -14,7 +15,6 @@ use Symfony\Component\Routing\Annotation\Route;
 #[Route('/messages')]
 class MessageController extends AbstractController
 {
-    // 1. Liste des conversations
     #[Route('/', name: 'app_messages_list')]
     public function index(): Response
     {
@@ -26,11 +26,9 @@ class MessageController extends AbstractController
         ]);
     }
 
-    // 2. Détail d'une conversation + Envoi de message
     #[Route('/{id}', name: 'app_message_show')]
     public function show(Conversation $conversation, Request $request, EntityManagerInterface $em): Response
     {
-        // Sécurité : vérifier si l'utilisateur fait partie de la conversation
         if (!$conversation->getParticipants()->contains($this->getUser())) {
             throw $this->createAccessDeniedException("Vous n'avez pas accès à cette discussion.");
         }
@@ -54,5 +52,32 @@ class MessageController extends AbstractController
             'conversation' => $conversation,
             'form' => $form->createView(),
         ]);
+    }
+    #[Route('/start/{id}', name: 'app_message_start')]
+    public function start(Utilisateur $targetUser, EntityManagerInterface $em): Response
+    {
+        $currentUser = $this->getUser();
+
+        if (!$currentUser || $currentUser === $targetUser) {
+            return $this->redirectToRoute('app_messages_list');
+        }
+
+        $existingConversation = null;
+        foreach ($currentUser->getConversations() as $conv) {
+            if ($conv->getParticipants()->contains($targetUser)) {
+                $existingConversation = $conv;
+                break;
+            }
+        }
+        if (!$existingConversation) {
+            $existingConversation = new Conversation();
+            $existingConversation->addParticipant($currentUser);
+            $existingConversation->addParticipant($targetUser);
+
+            $em->persist($existingConversation);
+            $em->flush();
+        }
+
+        return $this->redirectToRoute('app_message_show', ['id' => $existingConversation->getId()]);
     }
 }
