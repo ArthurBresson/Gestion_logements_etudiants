@@ -2,10 +2,7 @@
 
 namespace App\Form;
 
-use App\Entity\Conversation;
 use App\Entity\Message;
-use App\Entity\Utilisateur;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -19,8 +16,8 @@ class MessageType extends AbstractType
                 'label' => false,
                 'attr' => [
                     'placeholder' => 'Écrivez votre message...',
-                    'rows' => 3
-                ]
+                    'rows' => 3,
+                ],
             ])
         ;
     }
