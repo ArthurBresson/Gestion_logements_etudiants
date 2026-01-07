@@ -1,6 +1,6 @@
 # SAE 3.01
 
-## Auteur
+## Auteurs
 
 - Ruddy Gobillard
 - Khalil El Kadiri
