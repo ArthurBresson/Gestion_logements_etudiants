@@ -1,0 +1,138 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Proposer un espace - CoLive{% endblock %}
+
+{% block body %}
+    <main class="bg-light py-5">
+        <div class="container">
+
+            <section class="text-center mb-5">
+                <h1 class="fw-bold mb-3">Proposer un espace</h1>
+                <p class="text-secondary mx-auto" style="max-width: 720px;">
+                    Mettez votre logement à disposition des étudiants en alternance.
+                    Remplissez les informations ci-dessous pour publier une annonce sur CoLive.
+                </p>
+            </section>
+
+            <section class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <form method="post" class="row g-3">
+
+                                <div class="col-12 col-md-6">
+                                    <label for="space_title" class="form-label">Titre de l’annonce</label>
+                                    <input type="text" id="space_title" name="title" class="form-control"
+                                           placeholder="Chambre en colocation à Reims">
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label for="space_city" class="form-label">Ville</label>
+                                    <input type="text" id="space_city" name="city" class="form-control"
+                                           placeholder="Reims, Tinqueux…">
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="space_address" class="form-label">Adresse</label>
+                                    <input type="text" id="space_address" name="address" class="form-control"
+                                           placeholder="19 rue du Dev, 51100 Reims">
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label for="space_rent" class="form-label">Loyer mensuel (€)</label>
+                                    <input type="number" id="space_rent" name="rent" class="form-control" min="0" step="10">
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label for="space_type" class="form-label">Type de logement</label>
+                                    <select id="space_type" name="type" class="form-select">
+                                        <option value="">Choisir…</option>
+                                        <option>Chambre en colocation</option>
+                                        <option>Studio</option>
+                                        <option>T2 / T3 partagé</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label for="space_max_coloc" class="form-label">Nombre de colocataires max</label>
+                                    <input type="number" id="space_max_coloc" name="max_coloc" class="form-control" min="1">
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label for="space_available_from" class="form-label">Disponible à partir du</label>
+                                    <input type="date" id="space_available_from" name="available_from" class="form-control">
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label for="space_available_to" class="form-label">Jusqu’à</label>
+                                    <input type="date" id="space_available_to" name="available_to" class="form-control">
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="space_description" class="form-label">Description</label>
+                                    <textarea id="space_description" name="description" rows="4"
+                                              class="form-control"
+                                              placeholder="Décrivez le logement, l’ambiance de la colocation, les transports à proximité…"></textarea>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">Commodités</label>
+                                    <div class="row">
+                                        <div class="col-12 col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Wifi" id="amenity_wifi">
+                                                <label class="form-check-label" for="amenity_wifi">Wi-Fi</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Machine à laver" id="amenity_washer">
+                                                <label class="form-check-label" for="amenity_washer">Machine à laver</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Cuisine équipée" id="amenity_kitchen">
+                                                <label class="form-check-label" for="amenity_kitchen">Cuisine équipée</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Parking" id="amenity_parking">
+                                                <label class="form-check-label" for="amenity_parking">Parking</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Balcon" id="amenity_balcony">
+                                                <label class="form-check-label" for="amenity_balcony">Balcon</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Ascenseur" id="amenity_elevator">
+                                                <label class="form-check-label" for="amenity_elevator">Ascenseur</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Proche transports" id="amenity_transport">
+                                                <label class="form-check-label" for="amenity_transport">Proche transports</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Meublé" id="amenity_furnished">
+                                                <label class="form-check-label" for="amenity_furnished">Meublé</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 d-flex justify-content-end mt-3">
+                                    <button type="submit" class="btn btn-primary">
+                                        Publier l’annonce
+                                    </button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+{% endblock %}
