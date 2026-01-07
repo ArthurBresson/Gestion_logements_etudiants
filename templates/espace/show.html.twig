@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Trouver un logement{% endblock %}
+
+{% block body %}
+
+    <div>
+        Adresse : {{ espace.adresseEsp }}
+        Ville : {{ espace.villeEsp }}, {{ espace.cpEsp }}
+        Type espace : {{ espace.typeEspace }}
+        Tarif : {{ espace.tarif }}
+    </div>
+
+{% endblock %}
