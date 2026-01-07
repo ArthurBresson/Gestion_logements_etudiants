@@ -2,7 +2,6 @@
 
 namespace App\DataFixtures;
 
-
 use App\Factory\TypeEspaceFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
