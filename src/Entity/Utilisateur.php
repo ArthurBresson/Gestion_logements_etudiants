@@ -63,14 +63,24 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @var Collection<int, self>
      */
-    #[ORM\ManyToMany(targetEntity: self::class, inversedBy: 'utilisateurs')]
-    private Collection $utilisateurs;
+    #[ORM\ManyToMany(targetEntity: self::class, inversedBy: 'followers')]
+    #[ORM\JoinTable(name: 'utilisateur_utilisateur')]
+    #[ORM\JoinColumn(name: 'utilisateur_source', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\InverseJoinColumn(name: 'utilisateur_target', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    private Collection $following;
+
+    /**
+     * @var Collection<int, self>
+     */
+    #[ORM\ManyToMany(targetEntity: self::class, mappedBy: 'following')]
+    private Collection $followers;
 
     public function __construct()
     {
         $this->tarifs = new ArrayCollection();
         $this->espaces = new ArrayCollection();
-        $this->utilisateurs = new ArrayCollection();
+        $this->following = new ArrayCollection();
+        $this->followers = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -271,24 +281,32 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @return Collection<int, self>
      */
-    public function getUtilisateurs(): Collection
+    public function getFollowing(): Collection
     {
-        return $this->utilisateurs;
+        return $this->following;
     }
 
-    public function addUtilisateur(self $utilisateur): static
+    public function addFollowing(self $user): static
     {
-        if (!$this->utilisateurs->contains($utilisateur)) {
-            $this->utilisateurs->add($utilisateur);
+        if (!$this->following->contains($user)) {
+            $this->following->add($user);
         }
 
         return $this;
     }
 
-    public function removeUtilisateur(self $utilisateur): static
+    public function removeFollowing(self $user): static
     {
-        $this->utilisateurs->removeElement($utilisateur);
+        $this->following->removeElement($user);
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, self>
+     */
+    public function getFollowers(): Collection
+    {
+        return $this->followers;
     }
 }
