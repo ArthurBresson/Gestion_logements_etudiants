@@ -6,19 +6,37 @@ use App\Repository\UtilisateurRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
-class Utilisateur
+#[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
+class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 25)]
+    #[ORM\Column(length: 180)]
+    private ?string $email = null;
+
+    /**
+     * @var list<string> The user roles
+     */
+    #[ORM\Column]
+    private array $roles = [];
+
+    /**
+     * @var string The hashed password
+     */
+    #[ORM\Column]
+    private ?string $password = null;
+
+    #[ORM\Column(length: 50)]
     private ?string $nomUtil = null;
 
-    #[ORM\Column(length: 25)]
+    #[ORM\Column(length: 50)]
     private ?string $prenomUtil = null;
 
     #[ORM\Column(length: 5)]
@@ -30,14 +48,11 @@ class Utilisateur
     #[ORM\Column(length: 50)]
     private ?string $villeUtil = null;
 
-    #[ORM\Column(length: 50)]
-    private ?string $mailUtil = null;
-
     /**
      * @var Collection<int, Tarif>
      */
     #[ORM\OneToMany(targetEntity: Tarif::class, mappedBy: 'utilisateur')]
-    private Collection $tarif;
+    private Collection $tarifs;
 
     /**
      * @var Collection<int, Espace>
@@ -48,12 +63,12 @@ class Utilisateur
     /**
      * @var Collection<int, self>
      */
-    #[ORM\ManyToMany(targetEntity: self::class)]
+    #[ORM\ManyToMany(targetEntity: self::class, inversedBy: 'utilisateurs')]
     private Collection $utilisateurs;
 
     public function __construct()
     {
-        $this->tarif = new ArrayCollection();
+        $this->tarifs = new ArrayCollection();
         $this->espaces = new ArrayCollection();
         $this->utilisateurs = new ArrayCollection();
     }
@@ -63,11 +78,80 @@ class Utilisateur
         return $this->id;
     }
 
-    public function setId(int $id): static
+    public function getEmail(): ?string
     {
-        $this->id = $id;
+        return $this->email;
+    }
+
+    public function setEmail(string $email): static
+    {
+        $this->email = $email;
 
         return $this;
+    }
+
+    /**
+     * A visual identifier that represents this user.
+     *
+     * @see UserInterface
+     */
+    public function getUserIdentifier(): string
+    {
+        return (string) $this->email;
+    }
+
+    /**
+     * @see UserInterface
+     */
+    public function getRoles(): array
+    {
+        $roles = $this->roles;
+        // guarantee every user at least has ROLE_USER
+        $roles[] = 'ROLE_USER';
+
+        return array_unique($roles);
+    }
+
+    /**
+     * @param list<string> $roles
+     */
+    public function setRoles(array $roles): static
+    {
+        $this->roles = $roles;
+
+        return $this;
+    }
+
+    /**
+     * @see PasswordAuthenticatedUserInterface
+     */
+    public function getPassword(): ?string
+    {
+        return $this->password;
+    }
+
+    public function setPassword(string $password): static
+    {
+        $this->password = $password;
+
+        return $this;
+    }
+
+    /**
+     * Ensure the session doesn't contain actual password hashes by CRC32C-hashing them, as supported since Symfony 7.3.
+     */
+    public function __serialize(): array
+    {
+        $data = (array) $this;
+        $data["\0".self::class."\0password"] = hash('crc32c', $this->password);
+
+        return $data;
+    }
+
+    #[\Deprecated]
+    public function eraseCredentials(): void
+    {
+        // @deprecated, to be removed when upgrading to Symfony 8
     }
 
     public function getNomUtil(): ?string
@@ -130,30 +214,18 @@ class Utilisateur
         return $this;
     }
 
-    public function getMailUtil(): ?string
-    {
-        return $this->mailUtil;
-    }
-
-    public function setMailUtil(string $mailUtil): static
-    {
-        $this->mailUtil = $mailUtil;
-
-        return $this;
-    }
-
     /**
      * @return Collection<int, Tarif>
      */
-    public function getTarif(): Collection
+    public function getTarifs(): Collection
     {
-        return $this->tarif;
+        return $this->tarifs;
     }
 
     public function addTarif(Tarif $tarif): static
     {
-        if (!$this->tarif->contains($tarif)) {
-            $this->tarif->add($tarif);
+        if (!$this->tarifs->contains($tarif)) {
+            $this->tarifs->add($tarif);
             $tarif->setUtilisateur($this);
         }
 
@@ -162,7 +234,7 @@ class Utilisateur
 
     public function removeTarif(Tarif $tarif): static
     {
-        if ($this->tarif->removeElement($tarif)) {
+        if ($this->tarifs->removeElement($tarif)) {
             // set the owning side to null (unless already changed)
             if ($tarif->getUtilisateur() === $this) {
                 $tarif->setUtilisateur(null);

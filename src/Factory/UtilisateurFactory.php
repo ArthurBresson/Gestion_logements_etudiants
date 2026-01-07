@@ -3,6 +3,7 @@
 namespace App\Factory;
 
 use App\Entity\Utilisateur;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Zenstruck\Foundry\Persistence\PersistentProxyObjectFactory;
 
 /**
@@ -15,8 +16,10 @@ final class UtilisateurFactory extends PersistentProxyObjectFactory
      *
      * @todo inject services if required
      */
-    public function __construct()
-    {
+    public function __construct(
+        private ?UserPasswordHasherInterface $passwordHasher = null
+    ) {
+        parent::__construct();
     }
 
     #[\Override]
@@ -34,12 +37,13 @@ final class UtilisateurFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'adresseUtil' => self::faker()->text(50),
-            'cpUtil' => self::faker()->text(5),
-            'mailUtil' => self::faker()->text(50),
-            'nomUtil' => self::faker()->text(25),
-            'prenomUtil' => self::faker()->text(25),
-            'villeUtil' => self::faker()->text(50),
+            'adresseUtil' => self::faker()->streetAddress(),
+            'cpUtil' => self::faker()->postcode(),
+            'email' => strtolower(self::faker()->userName().'@'.self::faker()->domainName()),
+            'nomUtil' => self::faker()->unique()->name(),
+            'prenomUtil' => self::faker()->unique()->lastName(),
+            'villeUtil' => self::faker()->city(),
+            'password' => 'test',
         ];
     }
 
@@ -50,7 +54,11 @@ final class UtilisateurFactory extends PersistentProxyObjectFactory
     protected function initialize(): static
     {
         return $this
-            // ->afterInstantiate(function(Utilisateur $utilisateur): void {})
-        ;
+            ->afterInstantiate(function(Utilisateur $user) {
+                if ($this->passwordHasher !== null) {
+                    $user->setPassword($this->passwordHasher->hashPassword($user, $user->getPassword()));
+                }
+            })
+            ;
     }
 }
