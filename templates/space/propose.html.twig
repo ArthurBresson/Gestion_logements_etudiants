@@ -77,47 +77,35 @@
 
                                 <div class="col-12">
                                     <label class="form-label">Commodités</label>
-                                    <div class="row">
-                                        <div class="col-12 col-md-4">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Wifi" id="amenity_wifi">
-                                                <label class="form-check-label" for="amenity_wifi">Wi-Fi</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Machine à laver" id="amenity_washer">
-                                                <label class="form-check-label" for="amenity_washer">Machine à laver</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Cuisine équipée" id="amenity_kitchen">
-                                                <label class="form-check-label" for="amenity_kitchen">Cuisine équipée</label>
-                                            </div>
-                                        </div>
 
-                                        <div class="col-12 col-md-4">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Parking" id="amenity_parking">
-                                                <label class="form-check-label" for="amenity_parking">Parking</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Balcon" id="amenity_balcony">
-                                                <label class="form-check-label" for="amenity_balcony">Balcon</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Ascenseur" id="amenity_elevator">
-                                                <label class="form-check-label" for="amenity_elevator">Ascenseur</label>
-                                            </div>
-                                        </div>
+                                    <div class="row g-2">
+                                        {% set amenities_list = [
+                                            'Wifi',
+                                            'Parking',
+                                            'Lave-linge',
+                                            'Cuisine équipée',
+                                            'Balcon',
+                                            'Ascenseur',
+                                            'Non-fumeur',
+                                            'Animaux acceptés'
+                                        ] %}
 
-                                        <div class="col-12 col-md-4">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Proche transports" id="amenity_transport">
-                                                <label class="form-check-label" for="amenity_transport">Proche transports</label>
+                                        {% for amenity in amenities_list %}
+                                            <div class="col-12 col-md-6">
+                                                <div class="form-check">
+                                                    <input
+                                                        class="form-check-input"
+                                                        type="checkbox"
+                                                        id="amenity_{{ loop.index }}"
+                                                        name="amenities[]"
+                                                        value="{{ amenity }}"
+                                                    >
+                                                    <label class="form-check-label" for="amenity_{{ loop.index }}">
+                                                        {{ amenity }}
+                                                    </label>
+                                                </div>
                                             </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="amenities[]" value="Meublé" id="amenity_furnished">
-                                                <label class="form-check-label" for="amenity_furnished">Meublé</label>
-                                            </div>
-                                        </div>
+                                        {% endfor %}
                                     </div>
                                 </div>
 
