@@ -26,10 +26,12 @@ class SpaceController extends AbstractController
             $fromRaw     = (string) $request->request->get('available_from', '');
             $toRaw       = (string) $request->request->get('available_to', '');
             $description = trim((string) $request->request->get('description', ''));
-
-            // amenities : si vous mettez des checkbox name="amenities[]"
+            
             $amenities = $request->request->all('amenities');
-            if (!is_array($amenities) || count($amenities) === 0) {
+            if (is_array($amenities)) {
+                $amenities = array_values(array_filter(array_map('trim', $amenities)));
+                $amenities = count($amenities) > 0 ? $amenities : null;
+            } else {
                 $amenities = null;
             }
 
