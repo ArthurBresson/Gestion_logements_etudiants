@@ -34,7 +34,7 @@ final class TarifFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'tarif' => self::faker()->randomFloat(),
+            'tarif' => self::faker()->randomNumber(),
             'utilisateur' => UtilisateurFactory::new(),
         ];
     }
