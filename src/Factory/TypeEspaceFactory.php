@@ -33,10 +33,7 @@ final class TypeEspaceFactory extends PersistentProxyObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
-        return [
-            'tpEspLib' => self::faker()->text(25),
-            'cdTpEspace' => self::faker()->unique()->randomNumber(),
-        ];
+        return [];
     }
 
     /**
