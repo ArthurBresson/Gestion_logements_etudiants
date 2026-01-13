@@ -19,7 +19,7 @@ class EspaceRepository extends ServiceEntityRepository
     public function search(string $searchText): array
     {
         $qb = $this->createQueryBuilder('e')
-            ->select('e.id', 'e.cpEsp', 'e.adresseEsp', 'e.villeEsp')
+            ->select('e')
             ->orderBy('e.cpEsp', 'DESC');
 
         if (!(empty($searchText))) {
