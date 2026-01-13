@@ -17,7 +17,7 @@ final class UtilisateurFactory extends PersistentProxyObjectFactory
      * @todo inject services if required
      */
     public function __construct(
-        private ?UserPasswordHasherInterface $passwordHasher = null
+        private ?UserPasswordHasherInterface $passwordHasher = null,
     ) {
         parent::__construct();
     }
@@ -54,11 +54,11 @@ final class UtilisateurFactory extends PersistentProxyObjectFactory
     protected function initialize(): static
     {
         return $this
-            ->afterInstantiate(function(Utilisateur $user) {
-                if ($this->passwordHasher !== null) {
+            ->afterInstantiate(function (Utilisateur $user) {
+                if (null !== $this->passwordHasher) {
                     $user->setPassword($this->passwordHasher->hashPassword($user, $user->getPassword()));
                 }
             })
-            ;
+        ;
     }
 }

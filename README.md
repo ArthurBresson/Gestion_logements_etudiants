@@ -1,6 +1,6 @@
 # SAE 3.01
 
-## Auteur
+## Auteurs
 
 - Ruddy Gobillard
 - Khalil El Kadiri
@@ -70,4 +70,20 @@ Copiez ".env" en ".env.local"
 Et modifiez la ligne 34, en remplacant les infos par votre login et mot de passe :
 ```bash
 DATABASE_URL="mysql://LOGIN:MOTDEPASSE@mysql:3306/LOGIN_BDD?serverVersion=10.2.25-MariaDB&charset=utf8mb4"
+```
+
+## Compte tests
+
+Vous pouvez vous connecter avec un compte utilisateur lambda, et un compte utilisateur admin.
+
+Pour le rôle admin :
+```bash
+email : root@example.com
+password : test
+```
+
+Pour le rôle utilisateur :
+```bash
+email : user@example.com
+password : test
 ```
