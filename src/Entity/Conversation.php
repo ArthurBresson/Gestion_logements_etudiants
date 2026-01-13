@@ -91,4 +91,11 @@ class Conversation
 
         return $this;
     }
+
+    public function getLastMessage(): ?Message
+    {
+        $last = $this->messages->last();
+
+        return $last instanceof Message ? $last : null;
+    }
 }
