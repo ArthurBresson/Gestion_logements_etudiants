@@ -117,6 +117,9 @@
         ],
         "db:migrate": [
             "@php bin/console make:migration"
+        ],
+        "show:routes": [
+            "@php bin/console debug:router"
         ]
     },
     "conflict": {

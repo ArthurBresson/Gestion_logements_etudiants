@@ -10,9 +10,13 @@ class TypeEspaceFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        // $product = new Product();
-        // $manager->persist($product);
-        TypeEspaceFactory::createMany(50);
+        $w = json_decode(file_get_contents(__DIR__.'/TypeEspace.json'), true);
+        foreach ($w as $i => $v) {
+            TypeEspaceFactory::createOne([
+                'cdTpEspace' => $i + 1,
+                'tpEspLib' => $v['name'],
+            ]);
+        }
 
         $manager->flush();
     }
