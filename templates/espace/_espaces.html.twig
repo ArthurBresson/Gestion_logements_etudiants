@@ -3,7 +3,7 @@
 
         {% for e in espaces %}
             <div class="col-lg-4">
-                <a href="{{ path('app_espace', {'id' => e.id}) }}" class="text-decoration-none">
+                <a href="{{ path('app_espace', {'id':e.id}) }}" class="text-decoration-none">
                     <div class="card">
                         {% if e.photoEspaces is not empty %}
                             <img src="{{ e.photoEspaces[0].getBase64Img }}" alt="photo du logement" class="card-img-top">
