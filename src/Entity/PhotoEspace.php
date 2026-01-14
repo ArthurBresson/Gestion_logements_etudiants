@@ -23,6 +23,9 @@ class PhotoEspace
     #[ORM\Column(type: Types::BINARY)]
     private ?string $img = null;
 
+    #[ORM\Column(length: 10)]
+    private ?string $imgType = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -60,6 +63,18 @@ class PhotoEspace
     public function setImg(string $img): static
     {
         $this->img = $img;
+
+        return $this;
+    }
+
+    public function getImgType(): ?string
+    {
+        return $this->imgType;
+    }
+
+    public function setImgType(string $imgType): static
+    {
+        $this->imgType = $imgType;
 
         return $this;
     }
