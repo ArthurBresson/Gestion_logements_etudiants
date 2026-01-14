@@ -50,6 +50,9 @@ class Espace
     #[ORM\Column]
     private ?\DateTime $datePubliEsp = null;
 
+    #[ORM\Column]
+    private ?float $surface = null;
+
     public function __construct()
     {
         $this->commodites = new ArrayCollection();
@@ -192,6 +195,18 @@ class Espace
     public function setDatePubliEsp(\DateTime $datePubliEsp): static
     {
         $this->datePubliEsp = $datePubliEsp;
+
+        return $this;
+    }
+
+    public function getSurface(): ?float
+    {
+        return $this->surface;
+    }
+
+    public function setSurface(float $surface): static
+    {
+        $this->surface = $surface;
 
         return $this;
     }
