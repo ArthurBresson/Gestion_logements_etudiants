@@ -14,7 +14,7 @@ final class EspaceController extends AbstractController
     #[Route('/espace', name: 'app_espace')]
     public function index(EspaceRepository $espaceRepo, #[MapQueryParameter] string $search = '', #[MapQueryParameter] int $page = 1): Response
     {
-        $limit = 9;
+        $limit = 18;
         $offset = ($page - 1) * $limit;
 
         $listEspace = $espaceRepo->search($search, $limit, $offset);
