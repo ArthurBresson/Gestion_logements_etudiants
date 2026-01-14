@@ -43,6 +43,7 @@ final class EspaceFactory extends PersistentProxyObjectFactory
             'datePubliEsp' => self::faker()->dateTime(),
             'commodites' => CommoditeFactory::randomRange(2, 5),
             'surface' => self::faker()->numberBetween(9, 500),
+            'descEsp' => self::faker()->text(),
         ];
     }
 
