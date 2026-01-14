@@ -26,7 +26,7 @@ class SpaceController extends AbstractController
             $fromRaw     = (string) $request->request->get('available_from', '');
             $toRaw       = (string) $request->request->get('available_to', '');
             $description = trim((string) $request->request->get('description', ''));
-            
+
             $amenities = $request->request->all('amenities');
             if (is_array($amenities)) {
                 $amenities = array_values(array_filter(array_map('trim', $amenities)));
@@ -51,6 +51,12 @@ class SpaceController extends AbstractController
             $housing->setAvailableTo($toDate ?: null);
             $housing->setDescription($description !== '' ? $description : null);
             $housing->setAmenities($amenities);
+
+
+            $user = $this->getUser();
+            if ($user instanceof \App\Entity\Utilisateur) {
+                $housing->setOwner($user);
+            }
 
             $em->persist($housing);
             $em->flush();
