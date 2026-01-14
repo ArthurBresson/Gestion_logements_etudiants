@@ -20,7 +20,7 @@ class PhotoEspace
     #[ORM\ManyToOne(inversedBy: 'photoEspaces')]
     private ?Espace $espace = null;
 
-    #[ORM\Column(type: Types::BINARY)]
+    #[ORM\Column(type: Types::BLOB)]
     private ?string $img = null;
 
     #[ORM\Column(length: 10)]
