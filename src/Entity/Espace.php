@@ -53,6 +53,9 @@ class Espace
     #[ORM\Column]
     private ?float $surface = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $descEsp = null;
+
     public function __construct()
     {
         $this->commodites = new ArrayCollection();
@@ -207,6 +210,18 @@ class Espace
     public function setSurface(float $surface): static
     {
         $this->surface = $surface;
+
+        return $this;
+    }
+
+    public function getDescEsp(): ?string
+    {
+        return $this->descEsp;
+    }
+
+    public function setDescEsp(string $descEsp): static
+    {
+        $this->descEsp = $descEsp;
 
         return $this;
     }
