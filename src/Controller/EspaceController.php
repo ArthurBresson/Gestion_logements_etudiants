@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Espace;
 use App\Repository\EspaceRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,5 +17,11 @@ final class EspaceController extends AbstractController
         $listEspace = $espaceRepo->search($search);
 
         return $this->render('espace/index.html.twig', ['espaces' => $listEspace]);
+    }
+
+    #[Route('/espace/{id}', name: 'espace')]
+    public function show(Espace $espace): Response
+    {
+        return $this->render('espace/show.html.twig', ['espace' => $espace]);
     }
 }

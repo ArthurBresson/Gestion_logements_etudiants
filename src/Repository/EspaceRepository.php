@@ -19,7 +19,7 @@ class EspaceRepository extends ServiceEntityRepository
     public function search(string $searchText): array
     {
         $qb = $this->createQueryBuilder('e')
-            ->select('e.id', 'e.cpEsp', 'e.adresseEsp', 'e.villeEsp')
+            ->select('e')
             ->orderBy('e.cpEsp', 'DESC');
 
         if (!(empty($searchText))) {
@@ -32,6 +32,15 @@ class EspaceRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function findLatest3(): array
+    {
+        return $this->createQueryBuilder('e')
+            ->select('e')
+            ->orderBy('e.datePubliEsp', 'DESC') // Les derniers ID créés en premier
+            ->setMaxResults(3)        // On en prend seulement 3
+            ->getQuery()
+            ->getResult();
+    }
     //    /**
     //     * @return Espace[] Returns an array of Espace objects
     //     */

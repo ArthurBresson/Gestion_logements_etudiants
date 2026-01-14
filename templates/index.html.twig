@@ -67,7 +67,7 @@
     </style>
 {% endblock %}
 
-{% block body %}
+{% block main %}
     <section class="bg-colive-light py-5">
         <div class="container text-center py-4">
             <h1 class="display-4 fw-bold text-colive-blue mb-3">Trouvez votre colocation, sans prise de tête</h1>
@@ -94,44 +94,25 @@
             </div>
 
             <div class="row g-4">
+                {% for e in latestEspaces %}
                 <div class="col-12 col-md-6 col-lg-4">
-                    <a href="#" class="card h-100 colive-card shadow-sm text-decoration-none text-dark">
+                    <a href="espace/{{ e.id }}" class="card h-100 colive-card shadow-sm text-decoration-none text-dark">
                         <div class="position-relative">
                             <img src="{{ asset('images/centre-reims.png') }}" class="card-img-top colive-card-img" alt="Reims">
-                            <span class="colive-price-badge">450 €/mois</span>
+                            <span class="colive-price-badge">{{ e.tarif.tarif}} €/mois</span>
                         </div>
                         <div class="card-body p-4">
-                            <h5 class="card-title fw-bold text-colive-blue">Studio meublé — Reims centre</h5>
-                            <p class="card-text text-muted mb-0">Wi-Fi · Machine à laver · 18 m²</p>
+                            <h5 class="card-title fw-bold text-colive-blue">{{ e.titreEsp }} — {{ e.villeEsp }}</h5>
+                            <p class="card-text text-muted mb-0">
+                                {% for c in e.commodites|slice(0, 2) %}
+                                    {{ c.nomCom }} ·
+                                {% endfor %}
+                                {{ e.surface }} m²
+                            </p>
                         </div>
                     </a>
                 </div>
-
-                <div class="col-12 col-md-6 col-lg-4">
-                    <a href="#" class="card h-100 colive-card shadow-sm text-decoration-none text-dark">
-                        <div class="position-relative">
-                            <img src="{{ asset('images/centre-tinqueux.jpg') }}" class="card-img-top colive-card-img" alt="Tinqueux">
-                            <span class="colive-price-badge">380 €/mois</span>
-                        </div>
-                        <div class="card-body p-4">
-                            <h5 class="card-title fw-bold text-colive-blue">Chambre en colocation — Tinqueux</h5>
-                            <p class="card-text text-muted mb-0">Wi-Fi · Cuisine équipée · 12 m²</p>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="col-12 col-md-6 col-lg-4">
-                    <a href="#" class="card h-100 colive-card shadow-sm text-decoration-none text-dark">
-                        <div class="position-relative">
-                            <img src="{{ asset('images/proche-tram.jpeg') }}" class="card-img-top colive-card-img" alt="Tram">
-                            <span class="colive-price-badge">520 €/mois</span>
-                        </div>
-                        <div class="card-body p-4">
-                            <h5 class="card-title fw-bold text-colive-blue">T2 partagé — proche tram</h5>
-                            <p class="card-text text-muted mb-0">Wi-Fi · Lave-linge · Balcon</p>
-                        </div>
-                    </a>
-                </div>
+                {% endfor %}
             </div>
         </div>
     </section>
