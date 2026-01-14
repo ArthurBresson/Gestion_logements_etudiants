@@ -6,7 +6,7 @@
                 <a href="espace/{{ e.id }}" class="text-decoration-none">
                     <div class="card">
                         {% if e.photoEspaces is not empty %}
-                            <img src="{{ path('app_photo', {'id': e.photoEspaces|first.id}) }}" alt="photo du logement" class="card-img-top">
+                            <img src="{{ e.photoEspaces[0].getBase64Img }}" alt="photo du logement" class="card-img-top">
                         {% else %}
                             <img src="{{ asset('images/espace-no-photo.jpg') }}" alt="photo du logement" class="card-img-top">
                         {% endif %}
