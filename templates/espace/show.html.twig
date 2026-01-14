@@ -26,6 +26,13 @@
                     <span class="h2 fw-bold text-dark">{{ espace.tarif.tarif }} €</span>
                 </div>
             </div>
+            <div class="row mt-4 border-top">
+                <div class="col-12">
+                    <p class="lh-lg mb-0" style="text-align: justify; font-size: 0.95rem; white-space: pre-line;">
+                        {{ espace.descEsp }}
+                    </p>
+                </div>
+            </div>
         </div>
         <p class="text-muted">Annonce publiée le : {{ espace.datePubliEsp|date("d/m/Y") }}</p>
 
