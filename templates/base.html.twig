@@ -26,22 +26,32 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Trouver un logement</a>
+                        <a class="nav-link" href="{{ path('app_espace') }}">Trouver un logement</a>
                     </li>
+                    {% if is_granted('IS_AUTHENTICATED_FULLY') %}
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Gerer ses Logements
                         </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Proposer un logement</a></li>
+                                <li><a class="dropdown-item" href="#">Modifier un logement</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#">Supprimer un logement</a></li>
+                            </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Messagerie
+                        </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Proposer un logement</a></li>
-                            <li><a class="dropdown-item" href="#">Modifier un logement</a></li>
+                            <li><a class="dropdown-item" href="{{ path('app_utilisateurs_list') }}">Les utilisateurs</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="#">Supprimer un logement</a></li>
+                            <li><a class="dropdown-item" href="{{ path('app_messages_list') }}">Mes messages</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ path('app_utilisateurs_list') }}">Messagerie</a>
-                    </li>
+                    {% endif %}
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             A Propos
@@ -52,9 +62,19 @@
                             <li><a class="dropdown-item" href="{{ path('app_contact') }}">Contact</a></li>
                         </ul>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ path('app_login') }}">Rejoindre L'Aventure</a>
+                            <a class="nav-link" href="{{ path('app_login') }}">
+                                {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+                                    Se déconnecter
+                                {% else %}
+                                    Rejoindre L'Aventure
+                                {% endif %}
+                            </a>
                     </li>
+
+
+
                     {# tester la connxion et afficher le profil connecté
                     <li class="nav-item dropdown">
                         <a
@@ -91,10 +111,9 @@
         </div>
     </nav>
     {% block main %}{% endblock %}
+    <footer class="text-center p-3 bg-dark bg-opacity-25 text-light">
+        Colive - © 2025
+
+    </footer>
 </body>
-
-<footer class="text-center p-3 bg-dark bg-opacity-25 text-light">
-    Colive - © 2025
-
-</footer>
 </html>
