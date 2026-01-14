@@ -45,7 +45,7 @@
                 <div class="row g-4">
                     {% for photo in espace.photoEspaces %}
                         <div class="card col-lg-4 border-0">
-                            <img src="{{ path('app_photo', {'id': photo.id}) }}" alt="{{ photo.nom }}">
+                            <img src="{{ photo.getBase64Img }}" alt="{{ photo.nom }}">
                         </div>
                     {% else %}
                         <div class="text-center">
