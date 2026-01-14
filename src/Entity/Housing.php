@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Entity\Utilisateur;
 use App\Repository\HousingRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -43,6 +44,10 @@ class Housing
 
     #[ORM\Column(nullable: true)]
     private ?array $amenities = null;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?Utilisateur $owner = null;
 
     public function getId(): ?int
     {
@@ -165,6 +170,18 @@ class Housing
     public function setAmenities(?array $amenities): static
     {
         $this->amenities = $amenities;
+
+        return $this;
+    }
+
+    public function getOwner(): ?Utilisateur
+    {
+        return $this->owner;
+    }
+
+    public function setOwner(?Utilisateur $owner): static
+    {
+        $this->owner = $owner;
 
         return $this;
     }
