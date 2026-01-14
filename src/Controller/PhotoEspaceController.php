@@ -8,10 +8,10 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class PhotoEspaceController extends AbstractController
 {
-    #[Route('/photo/espace', name: 'app_photo_espace')]
-    public function index(): Response
+    #[Route('/espace/{id}/ajouter-photo', name: 'app_photo_add')]
+    public function add(): Response
     {
-        return $this->render('photo_espace/index.html.twig', [
+        return $this->render('photo_espace/add.html.twig', [
             'controller_name' => 'PhotoEspaceController',
         ]);
     }
