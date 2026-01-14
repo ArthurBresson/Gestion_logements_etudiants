@@ -19,7 +19,9 @@ class EspaceRepository extends ServiceEntityRepository
     public function search(string $searchText): array
     {
         $qb = $this->createQueryBuilder('e')
-            ->select('e')
+            ->addSelect('t', 'partial p.{id}')
+            ->leftJoin('e.photoEspaces', 'p')
+            ->leftJoin('e.tarif', 't')
             ->orderBy('e.cpEsp', 'DESC');
 
         if (!(empty($searchText))) {
@@ -27,8 +29,7 @@ class EspaceRepository extends ServiceEntityRepository
                 ->setParameter('txt', '%'.$searchText.'%');
         }
 
-        return $qb->orderBy('e.cpEsp', 'DESC')
-            ->getQuery()
+        return $qb->getQuery()
             ->getResult();
     }
 
