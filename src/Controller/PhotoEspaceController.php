@@ -19,7 +19,7 @@ final class PhotoEspaceController extends AbstractController
         $photo = new PhotoEspace();
         $form = $this->createForm(PhotoEspaceType::class, $photo);
         $form->handleRequest($request);
-        dump($form);
+
 
         if ($form->isSubmitted() && $form->isValid()) {
             $file = $form->get('img')->getData();
