@@ -101,9 +101,16 @@
         "fix:twigcs": [
             "twig-cs-fixer fix templates/"
         ],
+        "test:codeception" : [
+            "codecept clean",
+            "@php bin/console doctrine:database:drop --force --quiet --env=test",
+            "@php bin/console doctrine:database:create --quiet --env=test",
+            "@php bin/console doctrine:schema:create --quiet --env=test",
+            "codecept run"],
         "test": [
             "@test:phpcs",
-            "@test:twigcs"
+            "@test:twigcs",
+            "@test:codeception"
         ],
         "fix": [
             "@fix:phpcs",
