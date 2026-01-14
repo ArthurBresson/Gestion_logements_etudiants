@@ -23,89 +23,75 @@
                                 <div class="col-12 col-md-6">
                                     <label for="space_title" class="form-label">Titre de l’annonce</label>
                                     <input type="text" id="space_title" name="title" class="form-control"
-                                           placeholder="Chambre en colocation à Reims">
+                                           placeholder="Chambre en colocation à Reims" required>
                                 </div>
 
                                 <div class="col-12 col-md-6">
                                     <label for="space_city" class="form-label">Ville</label>
                                     <input type="text" id="space_city" name="city" class="form-control"
-                                           placeholder="Reims, Tinqueux…">
+                                           placeholder="Reims, Tinqueux…" required>
                                 </div>
 
-                                <div class="col-12">
+                                <div class="col-12 col-md-8">
                                     <label for="space_address" class="form-label">Adresse</label>
                                     <input type="text" id="space_address" name="address" class="form-control"
-                                           placeholder="19 rue du Dev, 51100 Reims">
+                                           placeholder="19 rue du Dev, 51100 Reims" required>
                                 </div>
 
                                 <div class="col-12 col-md-4">
-                                    <label for="space_rent" class="form-label">Loyer mensuel (€)</label>
-                                    <input type="number" id="space_rent" name="rent" class="form-control" min="0" step="10">
+                                    <label for="space_cp" class="form-label">Code postal</label>
+                                    <input type="text" id="space_cp" name="cp" class="form-control"
+                                           placeholder="51100" maxlength="5" required>
                                 </div>
 
-                                <div class="col-12 col-md-4">
-                                    <label for="space_type" class="form-label">Type de logement</label>
-                                    <select id="space_type" name="type" class="form-select">
+                                <div class="col-12 col-md-6">
+                                    <label for="space_type_espace" class="form-label">Type d’espace</label>
+                                    <select id="space_type_espace" name="type_espace_id" class="form-select" required>
                                         <option value="">Choisir…</option>
-                                        <option>Chambre en colocation</option>
-                                        <option>Studio</option>
-                                        <option>T2 / T3 partagé</option>
+                                        {% if typeEspaces is defined %}
+                                            {% for t in typeEspaces %}
+                                                <option value="{{ t.id }}">{{ t.tpEspLib }}</option>
+                                            {% endfor %}
+                                        {% endif %}
                                     </select>
                                 </div>
 
-                                <div class="col-12 col-md-4">
-                                    <label for="space_max_coloc" class="form-label">Nombre de colocataires max</label>
-                                    <input type="number" id="space_max_coloc" name="max_coloc" class="form-control" min="1">
-                                </div>
-
                                 <div class="col-12 col-md-6">
-                                    <label for="space_available_from" class="form-label">Disponible à partir du</label>
-                                    <input type="date" id="space_available_from" name="available_from" class="form-control">
-                                </div>
-
-                                <div class="col-12 col-md-6">
-                                    <label for="space_available_to" class="form-label">Jusqu’à</label>
-                                    <input type="date" id="space_available_to" name="available_to" class="form-control">
-                                </div>
-
-                                <div class="col-12">
-                                    <label for="space_description" class="form-label">Description</label>
-                                    <textarea id="space_description" name="description" rows="4"
-                                              class="form-control"
-                                              placeholder="Décrivez le logement, l’ambiance de la colocation, les transports à proximité…"></textarea>
+                                    <label for="space_tarif" class="form-label">Tarif</label>
+                                    <select id="space_tarif" name="tarif_id" class="form-select" required>
+                                        <option value="">Choisir…</option>
+                                        {% if tarifs is defined %}
+                                            {% for t in tarifs %}
+                                                <option value="{{ t.id }}">{{ t.tarif }}</option>
+                                            {% endfor %}
+                                        {% endif %}
+                                    </select>
                                 </div>
 
                                 <div class="col-12">
                                     <label class="form-label">Commodités</label>
 
                                     <div class="row g-2">
-                                        {% set amenities_list = [
-                                            'Wifi',
-                                            'Parking',
-                                            'Lave-linge',
-                                            'Cuisine équipée',
-                                            'Balcon',
-                                            'Ascenseur',
-                                            'Non-fumeur',
-                                            'Animaux acceptés'
-                                        ] %}
-
-                                        {% for amenity in amenities_list %}
-                                            <div class="col-12 col-md-6">
-                                                <div class="form-check">
-                                                    <input
-                                                        class="form-check-input"
-                                                        type="checkbox"
-                                                        id="amenity_{{ loop.index }}"
-                                                        name="amenities[]"
-                                                        value="{{ amenity }}"
-                                                    >
-                                                    <label class="form-check-label" for="amenity_{{ loop.index }}">
-                                                        {{ amenity }}
-                                                    </label>
+                                        {% if commodites is defined %}
+                                            {% for c in commodites %}
+                                                <div class="col-12 col-md-6">
+                                                    <div class="form-check">
+                                                        <input
+                                                            class="form-check-input"
+                                                            type="checkbox"
+                                                            id="commodite_{{ c.id }}"
+                                                            name="commodites[]"
+                                                            value="{{ c.id }}"
+                                                        >
+                                                        <label class="form-check-label" for="commodite_{{ c.id }}">
+                                                            {{ c.nomCom }}
+                                                        </label>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        {% endfor %}
+                                            {% endfor %}
+                                        {% else %}
+                                            <p class="text-secondary mb-0">Aucune commodité disponible pour le moment.</p>
+                                        {% endif %}
                                     </div>
                                 </div>
 
