@@ -1,31 +1,31 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Logement : {{ espace.adresseEsp }}{% endblock %}
-
+{% dump %}
 {% block main %}
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
-        <h1 class="fw-bold m-0">{{ espace.adresseEsp }}</h1>
-        <a href="{{ path('app_espace') }}" class="btn btn-outline-secondary btn-sm">Retour</a>
-    </div>
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+            <h1 class="fw-bold m-0">{{ espace.titreEsp }}</h1>
+            <a href="{{ path('app_espace') }}" class="btn btn-outline-secondary btn-sm">Retour</a>
+        </div>
 
-    <div class="bg-light p-4 rounded shadow-sm mb-4">
-        <div class="row align-items-center">
-            <div class="col">
-                <p class="h5 mb-1">{{ espace.villeEsp }} ({{ espace.cpEsp }})</p>
-                <span class="badge bg-white text-primary border border-primary rounded-pill px-3">
-                {{ espace.typeEspace.tpEspLib }}
-            </span>
-            </div>
-            <div class="col-auto">
-                <span class="h2 fw-bold text-dark">{{ espace.tarif.tarif }} €</span>
+        <div class="bg-light p-4 rounded shadow-sm mb-4">
+            <div class="row align-items-center">
+                <div class="col">
+                    <p class="h5 mb-1">{{ espace.adresseEsp }}, {{ espace.villeEsp }} ({{ espace.cpEsp }})</p>
+                    <span class="badge bg-white text-primary border border-primary rounded-pill px-3">
+                    {{ espace.typeEspace.tpEspLib }}
+                </span>
+                </div>
+                <div class="col-auto">
+                    <span class="h2 fw-bold text-dark">{{ espace.tarif.tarif }} €</span>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="text-center">
-        <button class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">Proposer une réservation</button>
+        <div class="text-center">
+            <button class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">Proposer une réservation</button>
+        </div>
     </div>
-</div>
-<br>
+    <br>
 {% endblock %}

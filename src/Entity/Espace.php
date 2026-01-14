@@ -44,6 +44,9 @@ class Espace
     #[ORM\ManyToMany(targetEntity: Utilisateur::class, mappedBy: 'espaces')]
     private Collection $utilisateurs;
 
+    #[ORM\Column(length: 255)]
+    private ?string $titreEsp = null;
+
     public function __construct()
     {
         $this->commodites = new ArrayCollection();
@@ -162,6 +165,18 @@ class Espace
         if ($this->utilisateurs->removeElement($utilisateur)) {
             $utilisateur->removeEspace($this);
         }
+
+        return $this;
+    }
+
+    public function getTitreEsp(): ?string
+    {
+        return $this->titreEsp;
+    }
+
+    public function setTitreEsp(string $titreEsp): static
+    {
+        $this->titreEsp = $titreEsp;
 
         return $this;
     }
