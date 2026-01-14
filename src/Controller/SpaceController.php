@@ -1,0 +1,80 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Housing;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+class SpaceController extends AbstractController
+{
+    #[Route('/espace/proposer', name: 'app_space_create')]
+    public function propose(Request $request, EntityManagerInterface $em): Response
+    {
+        if ($request->isMethod('POST')) {
+
+            $user = $this->getUser();
+
+            if (!$user instanceof \App\Entity\Utilisateur) {
+                $this->addFlash('danger', 'Vous devez être connecté pour publier une annonce.');
+                return $this->redirectToRoute('app_login');
+            }
+
+            $housing = new Housing();
+            $housing->setOwner($user);
+
+            $title       = trim((string) $request->request->get('title', ''));
+            $city        = trim((string) $request->request->get('city', ''));
+            $address     = trim((string) $request->request->get('address', ''));
+            $rent        = (int) $request->request->get('rent', 0);
+            $type        = trim((string) $request->request->get('type', ''));
+            $maxColoc    = (int) $request->request->get('max_coloc', 1);
+            $fromRaw     = (string) $request->request->get('available_from', '');
+            $toRaw       = (string) $request->request->get('available_to', '');
+            $description = trim((string) $request->request->get('description', ''));
+
+            $amenities = $request->request->all('amenities');
+            if (is_array($amenities)) {
+                $amenities = array_values(array_filter(array_map('trim', $amenities)));
+                $amenities = count($amenities) > 0 ? $amenities : null;
+            } else {
+                $amenities = null;
+            }
+
+            $fromDate = $fromRaw !== '' ? \DateTime::createFromFormat('Y-m-d', $fromRaw) : null;
+            $toDate   = $toRaw !== '' ? \DateTime::createFromFormat('Y-m-d', $toRaw) : null;
+
+            $housing->setTitle($title);
+            $housing->setCity($city);
+            $housing->setAddress($address);
+            $housing->setRent($rent);
+            $housing->setType($type);
+            $housing->setMaxColoc($maxColoc);
+
+            // NOT NULL en BDD
+            $housing->setAvailableFrom($fromDate ?: new \DateTime());
+
+            $housing->setAvailableTo($toDate ?: null);
+            $housing->setDescription($description !== '' ? $description : null);
+            $housing->setAmenities($amenities);
+
+
+            $user = $this->getUser();
+            if ($user instanceof \App\Entity\Utilisateur) {
+                $housing->setOwner($user);
+            }
+
+            $em->persist($housing);
+            $em->flush();
+
+            $this->addFlash('success', 'Annonce publiée avec succès.');
+            return $this->redirectToRoute('app_space_create');
+        }
+
+        return $this->render('space/propose.html.twig');
+    }
+}
+
