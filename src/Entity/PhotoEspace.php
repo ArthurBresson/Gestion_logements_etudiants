@@ -21,7 +21,7 @@ class PhotoEspace
     private ?Espace $espace = null;
 
     #[ORM\Column(type: Types::BLOB)]
-    private ?string $img = null;
+    private mixed $img = null;
 
     #[ORM\Column(length: 10)]
     private ?string $imgType = null;
@@ -55,8 +55,11 @@ class PhotoEspace
         return $this;
     }
 
-    public function getImg(): ?string
+    public function getImg(): mixed
     {
+        if (is_resource($this->img)) {
+            return stream_get_contents($this->img);
+        }
         return $this->img;
     }
 
