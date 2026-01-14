@@ -2,17 +2,45 @@
 
 namespace App\Controller;
 
+use App\Entity\Espace;
+use App\Entity\PhotoEspace;
+use App\Form\PhotoEspaceType;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class PhotoEspaceController extends AbstractController
 {
     #[Route('/espace/{id}/ajouter-photo', name: 'app_photo_add')]
-    public function add(): Response
+    public function add(Espace $espace, Request $request, EntityManagerInterface $em): Response
     {
+        $photo = new PhotoEspace();
+        $form = $this->createForm(PhotoEspaceType::class, $photo);
+        $form->handleRequest($request);
+        dump($form);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $file = $form->get('img')->getData();
+
+            if ($file) {
+                $photo->setImg(file_get_contents($file->getPathname()));
+                $photo->setImgType($file->getClientMimeType());
+                $photo->setNom($file->getClientOriginalName());
+                $photo->setEspace($espace);
+
+                $em->persist($photo);
+                $em->flush();
+
+                $this->addFlash('success', 'La photo a été ajoutée avec succès !');
+                return $this->redirectToRoute('app_espace');
+            }
+        }
+
         return $this->render('photo_espace/add.html.twig', [
-            'controller_name' => 'PhotoEspaceController',
+            'form' => $form->createView(),
+            'espace' => $espace,
         ]);
     }
 }
