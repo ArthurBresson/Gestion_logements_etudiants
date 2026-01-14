@@ -81,4 +81,9 @@ class PhotoEspace
 
         return $this;
     }
+
+    public function getBase64Img(): string
+    {
+        return 'data:' . $this->getImgType() . ';base64,' . base64_encode($this->getImg());
+    }
 }
