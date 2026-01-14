@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\PhotoEspaceRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: PhotoEspaceRepository::class)]
@@ -18,6 +19,9 @@ class PhotoEspace
 
     #[ORM\ManyToOne(inversedBy: 'photoEspaces')]
     private ?Espace $espace = null;
+
+    #[ORM\Column(type: Types::BINARY)]
+    private ?string $img = null;
 
     public function getId(): ?int
     {
@@ -44,6 +48,18 @@ class PhotoEspace
     public function setEspace(?Espace $espace): static
     {
         $this->espace = $espace;
+
+        return $this;
+    }
+
+    public function getImg(): ?string
+    {
+        return $this->img;
+    }
+
+    public function setImg(string $img): static
+    {
+        $this->img = $img;
 
         return $this;
     }
