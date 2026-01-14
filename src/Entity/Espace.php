@@ -47,6 +47,9 @@ class Espace
     #[ORM\Column(length: 255)]
     private ?string $titreEsp = null;
 
+    #[ORM\Column]
+    private ?\DateTime $datePubliEsp = null;
+
     public function __construct()
     {
         $this->commodites = new ArrayCollection();
@@ -177,6 +180,18 @@ class Espace
     public function setTitreEsp(string $titreEsp): static
     {
         $this->titreEsp = $titreEsp;
+
+        return $this;
+    }
+
+    public function getDatePubliEsp(): ?\DateTime
+    {
+        return $this->datePubliEsp;
+    }
+
+    public function setDatePubliEsp(\DateTime $datePubliEsp): static
+    {
+        $this->datePubliEsp = $datePubliEsp;
 
         return $this;
     }
