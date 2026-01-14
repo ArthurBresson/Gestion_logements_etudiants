@@ -32,6 +32,15 @@ class EspaceRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function findLatest3(): array
+    {
+        return $this->createQueryBuilder('e')
+            ->select('e')
+            ->orderBy('e.datePubliEsp', 'DESC') // Les derniers ID créés en premier
+            ->setMaxResults(3)        // On en prend seulement 3
+            ->getQuery()
+            ->getResult();
+    }
     //    /**
     //     * @return Espace[] Returns an array of Espace objects
     //     */

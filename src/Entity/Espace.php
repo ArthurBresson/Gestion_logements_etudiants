@@ -47,6 +47,15 @@ class Espace
     #[ORM\Column(length: 255)]
     private ?string $titreEsp = null;
 
+    #[ORM\Column]
+    private ?\DateTime $datePubliEsp = null;
+
+    #[ORM\Column]
+    private ?float $surface = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $descEsp = null;
+
     public function __construct()
     {
         $this->commodites = new ArrayCollection();
@@ -177,6 +186,42 @@ class Espace
     public function setTitreEsp(string $titreEsp): static
     {
         $this->titreEsp = $titreEsp;
+
+        return $this;
+    }
+
+    public function getDatePubliEsp(): ?\DateTime
+    {
+        return $this->datePubliEsp;
+    }
+
+    public function setDatePubliEsp(\DateTime $datePubliEsp): static
+    {
+        $this->datePubliEsp = $datePubliEsp;
+
+        return $this;
+    }
+
+    public function getSurface(): ?float
+    {
+        return $this->surface;
+    }
+
+    public function setSurface(float $surface): static
+    {
+        $this->surface = $surface;
+
+        return $this;
+    }
+
+    public function getDescEsp(): ?string
+    {
+        return $this->descEsp;
+    }
+
+    public function setDescEsp(string $descEsp): static
+    {
+        $this->descEsp = $descEsp;
 
         return $this;
     }
