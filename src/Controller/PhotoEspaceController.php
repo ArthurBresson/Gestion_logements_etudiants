@@ -43,4 +43,19 @@ final class PhotoEspaceController extends AbstractController
             'espace' => $espace,
         ]);
     }
+
+    #[Route('/photo/{id}', name: 'app_photo')]
+    public function show(PhotoEspace $photo): Response
+    {
+        $data = $photo->getImg();
+
+        if (is_resource($data)) {
+            $data = stream_get_contents($data);
+        }
+
+        return new Response($data, 200, [
+            'Content-Type' => $photo->getImgType(),
+            'Content-Disposition' => 'inline',
+        ]);
+    }
 }
