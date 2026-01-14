@@ -1,11 +1,15 @@
 <div class="container">
     <div class="row g-5">
-
+{% dump %}
         {% for e in espaces %}
             <div class="col-lg-4">
                 <a href="espace/{{ e.id }}" class="text-decoration-none">
                     <div class="card">
-                        <img src="{{ asset('images/img-unfound-logement.jpg') }}" alt="photo du logement" class="card-img-top">
+                        {% if e.photoEspaces is not empty %}
+                            <img src="{{ path('app_photo', {'id': e.photoEspaces|first.id}) }}" alt="photo du logement" class="card-img-top">
+                        {% else %}
+                            <img src="{{ asset('images/img-unfound-logement.jpg') }}" alt="photo du logement" class="card-img-top">
+                        {% endif %}
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h5 class="card-titre">
