@@ -40,6 +40,7 @@ final class EspaceFactory extends PersistentProxyObjectFactory
             'villeEsp' => self::faker()->city(),
             'typeEspace' => TypeEspaceFactory::random(),
             'tarif' => TarifFactory::createOne(),
+            'datePubliEsp' => self::faker()->dateTime(),
         ];
     }
 
