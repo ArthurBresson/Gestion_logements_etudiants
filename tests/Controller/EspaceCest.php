@@ -10,9 +10,8 @@ use App\Tests\Support\ControllerTester;
 
 final class EspaceCest
 {
-    public function testIndexPage(ControllerTester $I): void
+    public function ListeDesLogements(ControllerTester $I): void
     {
-        $factory = EspaceFactory::createMany(20);
         $I->amOnPage('/espace');
         $I->seeResponseCodeIsSuccessful();
 
@@ -31,4 +30,5 @@ final class EspaceCest
         $I->seeCurrentRouteIs('app_espace');
         $I->seeInCurrentUrl('search=foo');
     }
+
 }
