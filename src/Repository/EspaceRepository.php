@@ -20,7 +20,7 @@ class EspaceRepository extends ServiceEntityRepository
     public function search(string $searchText, int $limit = 9, int $offset = 0): Paginator
     {
         $qb = $this->createQueryBuilder('e')
-            ->addSelect('t', 'partial p.{id}')
+            ->addSelect('t', 'p')
             ->leftJoin('e.photoEspaces', 'p')
             ->leftJoin('e.tarif', 't')
             ->setMaxResults($limit)
@@ -32,7 +32,7 @@ class EspaceRepository extends ServiceEntityRepository
                 ->setParameter('txt', '%'.$searchText.'%');
         }
 
-        return new Paginator($qb->getQuery());
+        return new Paginator($qb->getQuery(), true);
     }
 
     public function findLatest3(): array
