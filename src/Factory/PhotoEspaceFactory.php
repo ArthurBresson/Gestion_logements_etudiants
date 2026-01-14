@@ -33,10 +33,14 @@ final class PhotoEspaceFactory extends PersistentProxyObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
+        $path = __DIR__ . '/../../assets/images/espace_default_images';
+        $files = glob($path . '/*.{jpg,jpeg,png}', GLOB_BRACE);
+        $image = file_get_contents($files[array_rand($files)]);
+
         return [
-            'img' => self::faker()->text(),
-            'imgType' => self::faker()->text(10),
-            'nom' => self::faker()->text(50),
+            'nom' => 'a',
+            'img' => $image,
+            'imgType' => 'image/jpeg',
         ];
     }
 
