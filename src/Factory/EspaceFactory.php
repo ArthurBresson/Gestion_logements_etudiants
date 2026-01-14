@@ -41,6 +41,7 @@ final class EspaceFactory extends PersistentProxyObjectFactory
             'typeEspace' => TypeEspaceFactory::random(),
             'tarif' => TarifFactory::createOne(),
             'datePubliEsp' => self::faker()->dateTime(),
+            'commodites' => CommoditeFactory::randomRange(2, 5),
         ];
     }
 
