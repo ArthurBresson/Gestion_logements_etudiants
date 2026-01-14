@@ -15,7 +15,16 @@ class SpaceController extends AbstractController
     public function propose(Request $request, EntityManagerInterface $em): Response
     {
         if ($request->isMethod('POST')) {
+
+            $user = $this->getUser();
+
+            if (!$user instanceof \App\Entity\Utilisateur) {
+                $this->addFlash('danger', 'Vous devez être connecté pour publier une annonce.');
+                return $this->redirectToRoute('app_login');
+            }
+
             $housing = new Housing();
+            $housing->setOwner($user);
 
             $title       = trim((string) $request->request->get('title', ''));
             $city        = trim((string) $request->request->get('city', ''));
