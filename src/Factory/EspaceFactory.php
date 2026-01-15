@@ -34,12 +34,16 @@ final class EspaceFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'titreEsp' => self::faker()->sentence(5),
+            'titreEsp' => self::faker()->sentence(3),
             'adresseEsp' => self::faker()->streetAddress(),
             'cpEsp' => self::faker()->postcode(),
             'villeEsp' => self::faker()->city(),
             'typeEspace' => TypeEspaceFactory::random(),
             'tarif' => TarifFactory::createOne(),
+            'datePubliEsp' => self::faker()->dateTime(),
+            'commodites' => CommoditeFactory::randomRange(2, 5),
+            'surface' => self::faker()->numberBetween(9, 500),
+            'descEsp' => self::faker()->text(),
         ];
     }
 

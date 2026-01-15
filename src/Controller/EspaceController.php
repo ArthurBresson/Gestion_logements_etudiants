@@ -12,14 +12,20 @@ use Symfony\Component\Routing\Attribute\Route;
 final class EspaceController extends AbstractController
 {
     #[Route('/espace', name: 'app_espace')]
-    public function index(EspaceRepository $espaceRepo, #[MapQueryParameter] string $search = ''): Response
+    public function index(EspaceRepository $espaceRepo, #[MapQueryParameter] string $search = '', #[MapQueryParameter] int $page = 1): Response
     {
-        $listEspace = $espaceRepo->search($search);
+        $limit = 18;
+        $offset = ($page - 1) * $limit;
 
-        return $this->render('espace/index.html.twig', ['espaces' => $listEspace]);
+        $listEspace = $espaceRepo->search($search, $limit, $offset);
+
+        return $this->render('espace/index.html.twig', [
+            'espaces' => $listEspace,
+            'page' => $page
+        ]);
     }
 
-    #[Route('/espace/{id}', name: 'espace')]
+    #[Route('/espace/{id}', name: 'espace', requirements: ['id' => '\d+'])]
     public function show(Espace $espace): Response
     {
         return $this->render('espace/show.html.twig', ['espace' => $espace]);

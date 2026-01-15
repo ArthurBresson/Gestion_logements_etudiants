@@ -1,12 +1,17 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Logement : {{ espace.adresseEsp }}{% endblock %}
-{% dump %}
+
 {% block main %}
     <div class="container mt-4">
         <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
             <h1 class="fw-bold m-0">{{ espace.titreEsp }}</h1>
-            <a href="{{ path('app_espace') }}" class="btn btn-outline-secondary btn-sm">Retour</a>
+            <div>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('app_photo_add', {id: espace.id}) }}" class="btn btn-success btn-sm">Ajouter une photo</a>
+                {% endif %}
+                <a href="{{ path('app_espace') }}" class="btn btn-outline-secondary btn-sm">Retour</a>
+            </div>
         </div>
 
         <div class="bg-light p-4 rounded shadow-sm mb-4">
@@ -14,14 +19,43 @@
                 <div class="col">
                     <p class="h5 mb-1">{{ espace.adresseEsp }}, {{ espace.villeEsp }} ({{ espace.cpEsp }})</p>
                     <span class="badge bg-white text-primary border border-primary rounded-pill px-3">
-                    {{ espace.typeEspace.tpEspLib }}
+                    {{ espace.typeEspace.tpEspLib }} - {{ espace.surface }} m²
                 </span>
+                    {% for c in espace.commodites %}
+                    <span class="badge bg-white text-success border border-success rounded-pill px-3">
+                        {{ c.nomCom }}
+                        </span>
+                    {% endfor %}
                 </div>
                 <div class="col-auto">
                     <span class="h2 fw-bold text-dark">{{ espace.tarif.tarif }} €</span>
                 </div>
             </div>
+            <div class="row mt-4 border-top">
+                <div class="col-12">
+                    <p class="lh-lg mb-0" style="text-align: justify; font-size: 0.95rem; white-space: pre-line;">
+                        {{ espace.descEsp }}
+                    </p>
+                </div>
+            </div>
+            <div class="fw-bold m-2">
+                Galerie photo :
+            </div>
+            <div class="container">
+                <div class="row g-4">
+                    {% for photo in espace.photoEspaces %}
+                        <div class="card col-lg-4 border-0">
+                            <img src="{{ photo.getBase64Img }}" alt="{{ photo.nom }}">
+                        </div>
+                    {% else %}
+                        <div class="text-center">
+                            <p class="alert alert-light">Aucune photo pour cet espace.</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
         </div>
+        <p class="text-muted">Annonce publiée le : {{ espace.datePubliEsp|date("d/m/Y") }}</p>
 
         <div class="text-center">
             <button class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">Proposer une réservation</button>

@@ -34,7 +34,7 @@ final class CommoditeFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'nomCom' => self::faker()->text(25),
+            'nomCom' => self::faker()->unique()->word(),
         ];
     }
 

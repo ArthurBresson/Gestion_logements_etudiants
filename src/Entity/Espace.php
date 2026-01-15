@@ -47,10 +47,26 @@ class Espace
     #[ORM\Column(length: 255)]
     private ?string $titreEsp = null;
 
+    #[ORM\Column]
+    private ?\DateTime $datePubliEsp = null;
+
+    #[ORM\Column]
+    private ?float $surface = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $descEsp = null;
+
+    /**
+     * @var Collection<int, PhotoEspace>
+     */
+    #[ORM\OneToMany(targetEntity: PhotoEspace::class, mappedBy: 'espace')]
+    private Collection $photoEspaces;
+
     public function __construct()
     {
         $this->commodites = new ArrayCollection();
         $this->utilisateurs = new ArrayCollection();
+        $this->photoEspaces = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -177,6 +193,72 @@ class Espace
     public function setTitreEsp(string $titreEsp): static
     {
         $this->titreEsp = $titreEsp;
+
+        return $this;
+    }
+
+    public function getDatePubliEsp(): ?\DateTime
+    {
+        return $this->datePubliEsp;
+    }
+
+    public function setDatePubliEsp(\DateTime $datePubliEsp): static
+    {
+        $this->datePubliEsp = $datePubliEsp;
+
+        return $this;
+    }
+
+    public function getSurface(): ?float
+    {
+        return $this->surface;
+    }
+
+    public function setSurface(float $surface): static
+    {
+        $this->surface = $surface;
+
+        return $this;
+    }
+
+    public function getDescEsp(): ?string
+    {
+        return $this->descEsp;
+    }
+
+    public function setDescEsp(string $descEsp): static
+    {
+        $this->descEsp = $descEsp;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PhotoEspace>
+     */
+    public function getPhotoEspaces(): Collection
+    {
+        return $this->photoEspaces;
+    }
+
+    public function addPhotoEspace(PhotoEspace $photoEspace): static
+    {
+        if (!$this->photoEspaces->contains($photoEspace)) {
+            $this->photoEspaces->add($photoEspace);
+            $photoEspace->setEspace($this);
+        }
+
+        return $this;
+    }
+
+    public function removePhotoEspace(PhotoEspace $photoEspace): static
+    {
+        if ($this->photoEspaces->removeElement($photoEspace)) {
+            // set the owning side to null (unless already changed)
+            if ($photoEspace->getEspace() === $this) {
+                $photoEspace->setEspace(null);
+            }
+        }
 
         return $this;
     }

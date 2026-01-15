@@ -10,6 +10,15 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: CommoditeRepository::class)]
 class Commodite
 {
+    public const LISTE = [
+        'Wifi',
+        'Parking',
+        'Lave-linge',
+        'Cuisine équipée',
+        'Balcon',
+        'Ascenseur',
+    ];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
