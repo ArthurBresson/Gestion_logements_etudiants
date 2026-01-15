@@ -13,7 +13,6 @@
                         Modifier
                     </a>
 
-
                     <a href="{{ path('app_housing_photo_add', {id: housing.id}) }}"
                        class="btn btn-success btn-sm">
                         Ajouter une photo
@@ -66,9 +65,22 @@
             {% endif %}
 
             <div class="fw-bold m-2">Galerie photo :</div>
-            <div class="alert alert-light text-center mb-0">
-                Aucune photo pour ce logement.
-            </div>
+
+            {% if housing.photos|length > 0 %}
+                <div class="row g-4">
+                    {% for photo in housing.photos %}
+                        <div class="col-lg-4">
+                            <img src="{{ photo.base64Img }}"
+                                 class="img-fluid rounded"
+                                 alt="Photo du logement">
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-light text-center">
+                    Aucune photo pour ce logement.
+                </div>
+            {% endif %}
         </div>
 
         <div class="text-center">
