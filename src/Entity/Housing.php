@@ -52,6 +52,9 @@ class Housing
     #[ORM\JoinColumn(nullable: true)]
     private ?Utilisateur $owner = null;
 
+    #[ORM\OneToMany(mappedBy: 'housing', targetEntity: HousingPhoto::class, cascade: ['persist', 'remove'])]
+    private Collection $photos;
+
     public function getId(): ?int
     {
         return $this->id;
