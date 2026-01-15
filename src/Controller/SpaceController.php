@@ -89,6 +89,23 @@ class SpaceController extends AbstractController
             'commoditesFixed' => Commodite::LISTE,
         ]);
     }
+
+    #[Route('/espace/mes-logements', name: 'app_space_manage')]
+    public function manage(HousingRepository $housingRepo): Response
+    {
+        $user = $this->getUser();
+
+        if (!$user instanceof \App\Entity\Utilisateur) {
+            $this->addFlash('danger', 'Vous devez être connecté pour accéder à cette page.');
+            return $this->redirectToRoute('app_login');
+        }
+
+        $housings = $housingRepo->findBy(['owner' => $user], ['id' => 'DESC']);
+
+        return $this->render('space/manage.html.twig', [
+            'housings' => $housings,
+        ]);
+    }
 }
 
 
