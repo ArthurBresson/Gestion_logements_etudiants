@@ -17,7 +17,7 @@
             </button>
         </form>
 
-        <a href="#" class="btn btn-outline-primary">
+        <a href="{{ path('app_space_create') }}" class="btn btn-outline-primary">
             Proposer un logement
         </a>
     </div>
@@ -25,6 +25,33 @@
     <h3 class="mb-4">
         Liste des logements <em class="text-secondary">{{ searchwords }}</em>
     </h3>
+
+    {% if housings is defined and housings is not empty %}
+        <div class="row g-3 mb-4">
+            {% for h in housings %}
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">{{ h.title }}</h5>
+                            <p class="card-text text-secondary mb-2">
+                                {{ h.city }}{% if h.cp %} ({{ h.cp }}){% endif %}
+                            </p>
+
+                            <p class="fw-semibold mb-2">{{ h.rent }} €</p>
+
+                            <p class="card-text small text-secondary mb-0">
+                                {% if h.amenities is iterable and h.amenities|length > 0 %}
+                                    {{ h.amenities|join(', ') }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
 
     {{ include('espace/_espaces.html.twig') }}
 

@@ -16,6 +16,29 @@ class HousingRepository extends ServiceEntityRepository
         parent::__construct($registry, Housing::class);
     }
 
+
+    public function search(string $search = '', int $limit = 18, int $offset = 0): array
+    {
+        $qb = $this->createQueryBuilder('h')
+            ->orderBy('h.id', 'DESC')
+            ->setMaxResults($limit)
+            ->setFirstResult($offset);
+
+        $search = trim($search);
+
+        if ($search !== '') {
+            $qb->andWhere('
+            LOWER(h.title) LIKE :q
+            OR LOWER(h.city) LIKE :q
+            OR LOWER(h.address) LIKE :q
+            OR LOWER(h.type) LIKE :q
+        ')
+                ->setParameter('q', '%' . mb_strtolower($search) . '%');
+        }
+
+        return $qb->getQuery()->getResult();
+    }
+
     //    /**
     //     * @return Housing[] Returns an array of Housing objects
     //     */
