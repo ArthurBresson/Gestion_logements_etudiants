@@ -210,4 +210,30 @@ class Housing
     {
         $this->photos = new ArrayCollection();
     }
+
+    public function getPhotos(): Collection
+    {
+        return $this->photos;
+    }
+
+    public function addPhoto(HousingPhoto $photo): static
+    {
+        if (!$this->photos->contains($photo)) {
+            $this->photos->add($photo);
+            $photo->setHousing($this);
+        }
+
+        return $this;
+    }
+
+    public function removePhoto(HousingPhoto $photo): static
+    {
+        if ($this->photos->removeElement($photo)) {
+            if ($photo->getHousing() === $this) {
+                $photo->setHousing(null);
+            }
+        }
+
+        return $this;
+    }
 }
