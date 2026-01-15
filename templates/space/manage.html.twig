@@ -49,12 +49,24 @@
                                             {% endif %}
                                         </td>
                                         <td class="text-end pe-3">
-                                            <a href="{{ path('app_space_edit', { id: h.id }) }}" class="btn btn-sm btn-outline-secondary">
+                                            <a href="{{ path('app_space_edit', { id: h.id }) }}"
+                                               class="btn btn-sm btn-outline-secondary">
                                                 Modifier
                                             </a>
-                                            <a href="#" class="btn btn-sm btn-outline-danger ms-2 disabled">
-                                                Supprimer
-                                            </a>
+
+                                            <form
+                                                method="post"
+                                                action="{{ path('app_space_delete', { id: h.id }) }}"
+                                                class="d-inline ms-2"
+                                                onsubmit="return confirm('Confirmer la suppression de cette annonce ?');"
+                                            >
+                                                <input type="hidden" name="_token"
+                                                       value="{{ csrf_token('delete_housing_' ~ h.id) }}">
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger">
+                                                    Supprimer
+                                                </button>
+                                            </form>
                                         </td>
                                     </tr>
                                 {% endfor %}

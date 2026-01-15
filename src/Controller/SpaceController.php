@@ -191,6 +191,37 @@ class SpaceController extends AbstractController
             'commoditesFixed' => Commodite::LISTE,
         ]);
     }
+
+    #[Route('/espace/supprimer/{id}', name: 'app_space_delete', methods: ['POST'])]
+    public function delete(
+        Request $request,
+        EntityManagerInterface $em,
+        Housing $housing
+    ): Response
+    {
+        $user = $this->getUser();
+
+        if (!$user instanceof \App\Entity\Utilisateur) {
+            $this->addFlash('danger', 'Vous devez être connecté.');
+            return $this->redirectToRoute('app_login');
+        }
+
+        if ($housing->getOwner() !== $user) {
+            throw $this->createAccessDeniedException('Accès interdit.');
+        }
+
+        $token = (string) $request->request->get('_token', '');
+        if (!$this->isCsrfTokenValid('delete_housing_' . $housing->getId(), $token)) {
+            $this->addFlash('danger', 'Token CSRF invalide.');
+            return $this->redirectToRoute('app_space_manage');
+        }
+
+        $em->remove($housing);
+        $em->flush();
+
+        $this->addFlash('success', 'Annonce supprimée avec succès.');
+        return $this->redirectToRoute('app_space_manage');
+    }
 }
 
 
