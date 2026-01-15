@@ -6,6 +6,7 @@ use App\Entity\Commodite;
 use App\Entity\Housing;
 use App\Repository\CommoditeRepository;
 use App\Repository\TarifRepository;
+use App\Repository\HousingRepository;
 use App\Repository\TypeEspaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -39,12 +40,24 @@ class SpaceController extends AbstractController
             $title       = trim((string) $request->request->get('title', ''));
             $city        = trim((string) $request->request->get('city', ''));
             $address     = trim((string) $request->request->get('address', ''));
+            $cp          = trim((string) $request->request->get('cp', ''));
             $rent        = (int) $request->request->get('rent', 0);
             $type        = trim((string) $request->request->get('type', ''));
             $maxColoc    = (int) $request->request->get('max_coloc', 1);
             $fromRaw     = (string) $request->request->get('available_from', '');
             $toRaw       = (string) $request->request->get('available_to', '');
             $description = trim((string) $request->request->get('description', ''));
+
+
+            if ($type === '') {
+                $typeId = (int) $request->request->get('type_espace_id', 0);
+                if ($typeId > 0) {
+                    $typeEntity = $typeEspaceRepo->find($typeId);
+                    if ($typeEntity) {
+                        $type = (string) $typeEntity->getTpEspLib();
+                    }
+                }
+            }
 
             $amenities = $request->request->all('amenities');
 
@@ -65,6 +78,7 @@ class SpaceController extends AbstractController
             $housing->setTitle($title);
             $housing->setCity($city);
             $housing->setAddress($address);
+            $housing->setCp($cp !== '' ? $cp : null);
             $housing->setRent($rent);
             $housing->setType($type);
             $housing->setMaxColoc($maxColoc);
@@ -85,6 +99,95 @@ class SpaceController extends AbstractController
             'typeEspaces' => $typeEspaceRepo->findAll(),
             'tarifs' => $tarifRepo->findAll(),
             'commodites' => $commoditeRepo->findAll(),
+            'commoditesFixed' => Commodite::LISTE,
+        ]);
+    }
+
+    #[Route('/espace/mes-logements', name: 'app_space_manage')]
+    public function manage(HousingRepository $housingRepo): Response
+    {
+        $user = $this->getUser();
+
+        if (!$user instanceof \App\Entity\Utilisateur) {
+            $this->addFlash('danger', 'Vous devez être connecté pour accéder à cette page.');
+            return $this->redirectToRoute('app_login');
+        }
+
+        $housings = $housingRepo->findBy(['owner' => $user], ['id' => 'DESC']);
+
+        return $this->render('space/manage.html.twig', [
+            'housings' => $housings,
+        ]);
+    }
+
+    #[Route('/espace/modifier/{id}', name: 'app_space_edit', methods: ['GET', 'POST'])]
+    public function edit(
+        Request $request,
+        EntityManagerInterface $em,
+        Housing $housing,
+        TypeEspaceRepository $typeEspaceRepo
+    ): Response
+    {
+        $user = $this->getUser();
+
+        if (!$user instanceof \App\Entity\Utilisateur) {
+            $this->addFlash('danger', 'Vous devez être connecté.');
+            return $this->redirectToRoute('app_login');
+        }
+
+        if ($housing->getOwner() !== $user) {
+            throw $this->createAccessDeniedException('Accès interdit.');
+        }
+
+        if ($request->isMethod('POST')) {
+
+            $title   = trim((string) $request->request->get('title', ''));
+            $city    = trim((string) $request->request->get('city', ''));
+            $address = trim((string) $request->request->get('address', ''));
+            $cp      = trim((string) $request->request->get('cp', ''));
+            $rent    = (int) $request->request->get('rent', 0);
+
+            // Type: on accepte soit "type" (string), soit "type_espace_id" (select)
+            $type = trim((string) $request->request->get('type', ''));
+            if ($type === '') {
+                $typeId = (int) $request->request->get('type_espace_id', 0);
+                if ($typeId > 0) {
+                    $typeEntity = $typeEspaceRepo->find($typeId);
+                    if ($typeEntity) {
+                        $type = (string) $typeEntity->getTpEspLib();
+                    }
+                }
+            }
+
+            $amenities = $request->request->all('amenities');
+            if (!is_array($amenities) || count($amenities) === 0) {
+                $amenities = $request->request->all('commodites');
+            }
+
+            if (is_array($amenities)) {
+                $amenities = array_values(array_filter(array_map('trim', $amenities)));
+                $amenities = count($amenities) > 0 ? $amenities : null;
+            } else {
+                $amenities = null;
+            }
+
+            $housing->setTitle($title);
+            $housing->setCity($city);
+            $housing->setAddress($address);
+            $housing->setCp($cp !== '' ? $cp : null);
+            $housing->setRent($rent);
+            $housing->setType($type);
+            $housing->setAmenities($amenities);
+
+            $em->flush();
+
+            $this->addFlash('success', 'Annonce modifiée avec succès.');
+            return $this->redirectToRoute('app_space_manage');
+        }
+
+        return $this->render('space/propose.html.twig', [
+            'housing' => $housing,
+            'typeEspaces' => $typeEspaceRepo->findAll(),
             'commoditesFixed' => Commodite::LISTE,
         ]);
     }

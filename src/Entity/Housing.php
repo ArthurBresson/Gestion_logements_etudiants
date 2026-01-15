@@ -24,6 +24,9 @@ class Housing
     #[ORM\Column(length: 255)]
     private ?string $address = null;
 
+    #[ORM\Column(length: 5, nullable: true)]
+    private ?string $cp = null;
+
     #[ORM\Column]
     private ?int $rent = null;
 
@@ -86,6 +89,18 @@ class Housing
     public function setAddress(string $address): static
     {
         $this->address = $address;
+
+        return $this;
+    }
+
+    public function getCp(): ?string
+    {
+        return $this->cp;
+    }
+
+    public function setCp(?string $cp): static
+    {
+        $this->cp = $cp;
 
         return $this;
     }
