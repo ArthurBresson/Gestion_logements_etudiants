@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes logements - CoLive{% endblock %}
+
+{% block body %}
+    <main class="bg-light py-5">
+        <div class="container">
+
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div>
+                    <h1 class="fw-bold mb-1">Mes logements</h1>
+                    <p class="text-secondary mb-0">Gérez vos annonces (modifier / supprimer).</p>
+                </div>
+
+                <a class="btn btn-primary" href="{{ path('app_space_create') }}">
+                    + Proposer un logement
+                </a>
+            </div>
+
+            {% if housings is empty %}
+                <div class="alert alert-info">
+                    Vous n’avez encore publié aucune annonce.
+                </div>
+            {% else %}
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table mb-0 align-middle">
+                                <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3">Titre</th>
+                                    <th>Ville</th>
+                                    <th>Loyer</th>
+                                    <th>Commodités</th>
+                                    <th class="text-end pe-3">Actions</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for h in housings %}
+                                    <tr>
+                                        <td class="ps-3 fw-semibold">{{ h.title }}</td>
+                                        <td>{{ h.city }}</td>
+                                        <td>{{ h.rent }} €</td>
+                                        <td class="text-secondary">
+                                            {% if h.amenities is iterable and h.amenities|length > 0 %}
+                                                {{ h.amenities|join(', ') }}
+                                            {% else %}
+                                                —
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-end pe-3">
+                                            <a href="#" class="btn btn-sm btn-outline-secondary disabled">
+                                                Modifier
+                                            </a>
+                                            <a href="#" class="btn btn-sm btn-outline-danger disabled ms-2">
+                                                Supprimer
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+        </div>
+    </main>
+{% endblock %}
