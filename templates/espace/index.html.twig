@@ -60,6 +60,8 @@
             <a href="{{ path('app_espace', {page: page - 1, search: app.request.query.get('search')}) }}" class="btn btn-outline-primary me-2">Précédent</a>
         {% endif %}
 
-        <a href="{{ path('app_espace', {page: page + 1, search: app.request.query.get('search')}) }}" class="btn btn-outline-primary">Suivant</a>
+        {% if items|length == 18 %}
+            <a href="{{ path('app_espace', {page: page + 1, search: app.request.query.get('search')}) }}" class="btn btn-outline-primary">Suivant</a>
+        {% endif %}
     </div>
 {% endblock %}
