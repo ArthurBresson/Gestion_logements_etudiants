@@ -40,12 +40,24 @@ class SpaceController extends AbstractController
             $title       = trim((string) $request->request->get('title', ''));
             $city        = trim((string) $request->request->get('city', ''));
             $address     = trim((string) $request->request->get('address', ''));
+            $cp          = trim((string) $request->request->get('cp', ''));
             $rent        = (int) $request->request->get('rent', 0);
             $type        = trim((string) $request->request->get('type', ''));
             $maxColoc    = (int) $request->request->get('max_coloc', 1);
             $fromRaw     = (string) $request->request->get('available_from', '');
             $toRaw       = (string) $request->request->get('available_to', '');
             $description = trim((string) $request->request->get('description', ''));
+
+
+            if ($type === '') {
+                $typeId = (int) $request->request->get('type_espace_id', 0);
+                if ($typeId > 0) {
+                    $typeEntity = $typeEspaceRepo->find($typeId);
+                    if ($typeEntity) {
+                        $type = (string) $typeEntity->getTpEspLib();
+                    }
+                }
+            }
 
             $amenities = $request->request->all('amenities');
 
@@ -66,6 +78,7 @@ class SpaceController extends AbstractController
             $housing->setTitle($title);
             $housing->setCity($city);
             $housing->setAddress($address);
+            $housing->setCp($cp !== '' ? $cp : null);
             $housing->setRent($rent);
             $housing->setType($type);
             $housing->setMaxColoc($maxColoc);
@@ -131,6 +144,7 @@ class SpaceController extends AbstractController
             $title   = trim((string) $request->request->get('title', ''));
             $city    = trim((string) $request->request->get('city', ''));
             $address = trim((string) $request->request->get('address', ''));
+            $cp      = trim((string) $request->request->get('cp', ''));
             $rent    = (int) $request->request->get('rent', 0);
 
             // Type: on accepte soit "type" (string), soit "type_espace_id" (select)
@@ -160,6 +174,7 @@ class SpaceController extends AbstractController
             $housing->setTitle($title);
             $housing->setCity($city);
             $housing->setAddress($address);
+            $housing->setCp($cp !== '' ? $cp : null);
             $housing->setRent($rent);
             $housing->setType($type);
             $housing->setAmenities($amenities);
