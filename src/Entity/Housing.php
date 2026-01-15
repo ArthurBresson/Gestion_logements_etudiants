@@ -6,6 +6,8 @@ use App\Entity\Utilisateur;
 use App\Repository\HousingRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 #[ORM\Entity(repositoryClass: HousingRepository::class)]
 class Housing
@@ -202,5 +204,10 @@ class Housing
         $this->owner = $owner;
 
         return $this;
+    }
+
+    public function __construct()
+    {
+        $this->photos = new ArrayCollection();
     }
 }
