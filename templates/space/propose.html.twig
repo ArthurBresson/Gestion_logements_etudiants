@@ -7,10 +7,20 @@
         <div class="container">
 
             <section class="text-center mb-5">
-                <h1 class="fw-bold mb-3">Proposer un espace</h1>
+                <h1 class="fw-bold mb-3">
+                    {% if housing is defined and housing.id is not null %}
+                        Modifier un espace
+                    {% else %}
+                        Proposer un espace
+                    {% endif %}
+                </h1>
                 <p class="text-secondary mx-auto" style="max-width: 720px;">
-                    Mettez votre logement à disposition des étudiants en alternance.
-                    Remplissez les informations ci-dessous pour publier une annonce sur CoLive.
+                    {% if housing is defined and housing.id is not null %}
+                        Modifiez les informations ci-dessous pour mettre à jour votre annonce sur CoLive.
+                    {% else %}
+                        Mettez votre logement à disposition des étudiants en alternance.
+                        Remplissez les informations ci-dessous pour publier une annonce sur CoLive.
+                    {% endif %}
                 </p>
             </section>
 
@@ -22,26 +32,55 @@
 
                                 <div class="col-12 col-md-6">
                                     <label for="space_title" class="form-label">Titre de l’annonce</label>
-                                    <input type="text" id="space_title" name="title" class="form-control"
-                                           placeholder="Chambre en colocation à Reims" value="{{ housing.title ?? '' }}" required>
+                                    <input
+                                            type="text"
+                                            id="space_title"
+                                            name="title"
+                                            class="form-control"
+                                            placeholder="Chambre en colocation à Reims"
+                                            value="{{ housing.title ?? '' }}"
+                                            required
+                                    >
                                 </div>
 
                                 <div class="col-12 col-md-6">
                                     <label for="space_city" class="form-label">Ville</label>
-                                    <input type="text" id="space_city" name="city" class="form-control"
-                                           placeholder="Reims, Tinqueux…" value="{{ housing.city ?? '' }}" required>
+                                    <input
+                                            type="text"
+                                            id="space_city"
+                                            name="city"
+                                            class="form-control"
+                                            placeholder="Reims, Tinqueux…"
+                                            value="{{ housing.city ?? '' }}"
+                                            required
+                                    >
                                 </div>
 
                                 <div class="col-12 col-md-8">
                                     <label for="space_address" class="form-label">Adresse</label>
-                                    <input type="text" id="space_address" name="address" class="form-control"
-                                           placeholder="19 rue du Dev, 51100 Reims" value="{{ housing.address ?? '' }}" required>
+                                    <input
+                                            type="text"
+                                            id="space_address"
+                                            name="address"
+                                            class="form-control"
+                                            placeholder="19 rue du Dev, 51100 Reims"
+                                            value="{{ housing.address ?? '' }}"
+                                            required
+                                    >
                                 </div>
 
                                 <div class="col-12 col-md-4">
                                     <label for="space_cp" class="form-label">Code postal</label>
-                                    <input type="text" id="space_cp" name="cp" class="form-control"
-                                           placeholder="51100" maxlength="5" required>
+                                    <input
+                                            type="text"
+                                            id="space_cp"
+                                            name="cp"
+                                            class="form-control"
+                                            placeholder="51100"
+                                            maxlength="5"
+                                            value="{{ housing.cp ?? '' }}"
+                                            required
+                                    >
                                 </div>
 
                                 <div class="col-12 col-md-6">
@@ -50,7 +89,12 @@
                                         <option value="">Choisir…</option>
                                         {% if typeEspaces is defined %}
                                             {% for t in typeEspaces %}
-                                                <option value="{{ t.id }}" {% if housing is defined and housing.type == t.tpEspLib %}selected{% endif %}>{{ t.tpEspLib }}</option>
+                                                <option
+                                                        value="{{ t.id }}"
+                                                        {% if housing is defined and housing.type == t.tpEspLib %}selected{% endif %}
+                                                >
+                                                    {{ t.tpEspLib }}
+                                                </option>
                                             {% endfor %}
                                         {% endif %}
                                     </select>
@@ -75,7 +119,8 @@
                                     <label class="form-label">Commodités</label>
 
                                     <div class="row g-2">
-                                        {% set currentAmenities = housing is defined ? (housing.amenities ?? []) : [] %}
+                                        {% set currentAmenities = (housing is defined and housing.amenities is iterable) ? housing.amenities : [] %}
+
                                         {% if commoditesFixed is defined %}
                                             {% for c in commoditesFixed %}
                                                 <div class="col-12 col-md-6">
@@ -102,7 +147,11 @@
 
                                 <div class="col-12 d-flex justify-content-end mt-3">
                                     <button type="submit" class="btn btn-primary">
-                                        Publier l’annonce
+                                        {% if housing is defined and housing.id is not null %}
+                                            Enregistrer les modifications
+                                        {% else %}
+                                            Publier l’annonce
+                                        {% endif %}
                                     </button>
                                 </div>
 
