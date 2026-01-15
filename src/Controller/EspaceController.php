@@ -23,12 +23,9 @@ final class EspaceController extends AbstractController
         $limit = 18;
         $offset = ($page - 1) * $limit;
 
-
         $listEspace = $espaceRepo->search($search, $limit, $offset);
 
-
         $housings = $housingRepo->search($search, $limit, $offset);
-
 
         $items = [];
 
@@ -39,7 +36,7 @@ final class EspaceController extends AbstractController
                 'city'  => $h->getCity(),
                 'cp'    => $h->getCp() ?? '',
                 'img'   => null,
-                'url'   => '#',
+                'url'   => $this->generateUrl('app_space_edit', ['id' => $h->getId()]),
             ];
         }
 
@@ -59,7 +56,7 @@ final class EspaceController extends AbstractController
                 'city'  => $e->getVilleEsp(),
                 'cp'    => $e->getCpEsp(),
                 'img'   => $img,
-                'url'   => '#',
+                'url'   => $this->generateUrl('espace', ['id' => $e->getId()]),
             ];
         }
 
