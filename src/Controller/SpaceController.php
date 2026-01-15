@@ -47,6 +47,11 @@ class SpaceController extends AbstractController
             $description = trim((string) $request->request->get('description', ''));
 
             $amenities = $request->request->all('amenities');
+
+            if (!is_array($amenities) || count($amenities) === 0) {
+                $amenities = $request->request->all('commodites');
+            }
+
             if (is_array($amenities)) {
                 $amenities = array_values(array_filter(array_map('trim', $amenities)));
                 $amenities = count($amenities) > 0 ? $amenities : null;
