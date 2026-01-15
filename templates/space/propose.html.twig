@@ -57,15 +57,17 @@
                                 </div>
 
                                 <div class="col-12 col-md-6">
-                                    <label for="space_tarif" class="form-label">Tarif</label>
-                                    <select id="space_tarif" name="tarif_id" class="form-select" required>
-                                        <option value="">Choisir…</option>
-                                        {% if tarifs is defined %}
-                                            {% for t in tarifs %}
-                                                <option value="{{ t.id }}">{{ t.tarif }}</option>
-                                            {% endfor %}
-                                        {% endif %}
-                                    </select>
+                                    <label for="space_rent" class="form-label">Loyer mensuel (€)</label>
+                                    <input
+                                            type="number"
+                                            id="space_rent"
+                                            name="rent"
+                                            class="form-control"
+                                            min="0"
+                                            step="1"
+                                            placeholder="Ex : 450"
+                                            required
+                                    >
                                 </div>
 
                                 <div class="col-12">
@@ -77,11 +79,11 @@
                                                 <div class="col-12 col-md-6">
                                                     <div class="form-check">
                                                         <input
-                                                            class="form-check-input"
-                                                            type="checkbox"
-                                                            id="commodite_{{ c.id }}"
-                                                            name="commodites[]"
-                                                            value="{{ c.id }}"
+                                                                class="form-check-input"
+                                                                type="checkbox"
+                                                                id="commodite_{{ c.id }}"
+                                                                name="commodites[]"
+                                                                value="{{ c.id }}"
                                                         >
                                                         <label class="form-check-label" for="commodite_{{ c.id }}">
                                                             {{ c.nomCom }}
