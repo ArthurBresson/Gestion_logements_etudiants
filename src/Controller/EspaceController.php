@@ -36,7 +36,7 @@ final class EspaceController extends AbstractController
                 'city'  => $h->getCity(),
                 'cp'    => $h->getCp() ?? '',
                 'img'   => null,
-                'url'   => $this->generateUrl('app_space_edit', ['id' => $h->getId()]),
+                'url'   => $this->generateUrl('app_housing_show', ['id' => $h->getId()]),
             ];
         }
 
