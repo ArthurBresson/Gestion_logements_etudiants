@@ -6,6 +6,7 @@ use App\Entity\Commodite;
 use App\Entity\Housing;
 use App\Repository\CommoditeRepository;
 use App\Repository\TarifRepository;
+use App\Repository\HousingRepository;
 use App\Repository\TypeEspaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
