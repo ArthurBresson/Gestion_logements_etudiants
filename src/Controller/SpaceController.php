@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Commodite;
 use App\Entity\Housing;
 use App\Repository\CommoditeRepository;
 use App\Repository\TarifRepository;
@@ -79,6 +80,7 @@ class SpaceController extends AbstractController
             'typeEspaces' => $typeEspaceRepo->findAll(),
             'tarifs' => $tarifRepo->findAll(),
             'commodites' => $commoditeRepo->findAll(),
+            'commoditesFixed' => Commodite::LISTE,
         ]);
     }
 }
