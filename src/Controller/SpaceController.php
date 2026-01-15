@@ -120,15 +120,15 @@ class SpaceController extends AbstractController
         ]);
     }
 
-    #[Route('/espace/{id}', name: 'app_housing_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    #[Route('/logement/{id}', name: 'app_housing_show', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function showHousing(Housing $housing): Response
     {
-        return $this->render('espace/show.html.twig', [
-            'espace' => $housing,
+        return $this->render('housing/show.html.twig', [
+            'housing' => $housing,
         ]);
     }
 
-    #[Route('/espace/modifier/{id}', name: 'app_space_edit', methods: ['GET', 'POST'])]
+        #[Route('/espace/modifier/{id}', name: 'app_space_edit', methods: ['GET', 'POST'])]
     public function edit(
         Request $request,
         EntityManagerInterface $em,
