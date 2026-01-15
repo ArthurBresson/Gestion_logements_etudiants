@@ -6,13 +6,24 @@
     <div class="container mt-4">
         <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
             <h1 class="fw-bold m-0">{{ housing.title }}</h1>
-            <div>
+            <div class="d-flex gap-2">
                 {% if app.user and housing.owner is not null and app.user == housing.owner %}
-                    <a href="{{ path('app_space_edit', {id: housing.id}) }}" class="btn btn-outline-primary btn-sm">
+                    <a href="{{ path('app_space_edit', {id: housing.id}) }}"
+                       class="btn btn-outline-primary btn-sm">
                         Modifier
                     </a>
+
+
+                    <a href="{{ path('app_housing_photo_add', {id: housing.id}) }}"
+                       class="btn btn-success btn-sm">
+                        Ajouter une photo
+                    </a>
                 {% endif %}
-                <a href="{{ path('app_espace') }}" class="btn btn-outline-secondary btn-sm">Retour</a>
+
+                <a href="{{ path('app_espace') }}"
+                   class="btn btn-outline-secondary btn-sm">
+                    Retour
+                </a>
             </div>
         </div>
 
@@ -46,7 +57,8 @@
             {% if housing.description %}
                 <div class="row mt-4 border-top">
                     <div class="col-12">
-                        <p class="lh-lg mb-0" style="text-align: justify; font-size: 0.95rem; white-space: pre-line;">
+                        <p class="lh-lg mb-0"
+                           style="text-align: justify; font-size: 0.95rem; white-space: pre-line;">
                             {{ housing.description }}
                         </p>
                     </div>
@@ -55,7 +67,7 @@
 
             <div class="fw-bold m-2">Galerie photo :</div>
             <div class="alert alert-light text-center mb-0">
-                Aucune photo pour cet espace.
+                Aucune photo pour ce logement.
             </div>
         </div>
 
