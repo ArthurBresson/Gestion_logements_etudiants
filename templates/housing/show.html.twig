@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Logement : {{ housing.title }}{% endblock %}
+
+{% block main %}
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+            <h1 class="fw-bold m-0">{{ housing.title }}</h1>
+            <div>
+                {% if app.user and housing.owner is not null and app.user == housing.owner %}
+                    <a href="{{ path('app_space_edit', {id: housing.id}) }}" class="btn btn-outline-primary btn-sm">
+                        Modifier
+                    </a>
+                {% endif %}
+                <a href="{{ path('app_espace') }}" class="btn btn-outline-secondary btn-sm">Retour</a>
+            </div>
+        </div>
+
+        <div class="bg-light p-4 rounded shadow-sm mb-4">
+            <div class="row align-items-center">
+                <div class="col">
+                    <p class="h5 mb-1">
+                        {{ housing.address }}, {{ housing.city }}{% if housing.cp %} ({{ housing.cp }}){% endif %}
+                    </p>
+
+                    {% if housing.type %}
+                        <span class="badge bg-white text-primary border border-primary rounded-pill px-3">
+                            {{ housing.type }}
+                        </span>
+                    {% endif %}
+
+                    {% if housing.amenities is iterable and housing.amenities|length > 0 %}
+                        {% for a in housing.amenities %}
+                            <span class="badge bg-white text-success border border-success rounded-pill px-3">
+                                {{ a }}
+                            </span>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <div class="col-auto">
+                    <span class="h2 fw-bold text-dark">{{ housing.rent }} €</span>
+                </div>
+            </div>
+
+            {% if housing.description %}
+                <div class="row mt-4 border-top">
+                    <div class="col-12">
+                        <p class="lh-lg mb-0" style="text-align: justify; font-size: 0.95rem; white-space: pre-line;">
+                            {{ housing.description }}
+                        </p>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="fw-bold m-2">Galerie photo :</div>
+            <div class="alert alert-light text-center mb-0">
+                Aucune photo pour cet espace.
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">
+                Proposer une réservation
+            </button>
+        </div>
+    </div>
+    <br>
+{% endblock %}
