@@ -9,7 +9,7 @@
 {% block title %}Trouver un logement{% endblock %}
 
 {% block main %}
-    <div class="d-flex gap-2 mb-4">
+    <div class="d-flex justify-content-center gap-3 mb-4 mt-4">
         <form action="{{ path('app_espace') }}" role="search" method="get" class="d-flex gap-2">
             <input type="search" class="form-control" placeholder="Rechercher un logement" name="search" aria-label="Search" value="{{ app.request.query.get('search')|default('') }}" />
             <button type="submit" class="btn btn-outline-secondary">
@@ -22,7 +22,7 @@
         </a>
     </div>
 
-    <h3 class="mb-4">
+    <h3 class="mb-4 text-center">
         Liste des logements <em class="text-secondary">{{ searchwords }}</em>
     </h3>
 
@@ -60,6 +60,8 @@
             <a href="{{ path('app_espace', {page: page - 1, search: app.request.query.get('search')}) }}" class="btn btn-outline-primary me-2">Précédent</a>
         {% endif %}
 
-        <a href="{{ path('app_espace', {page: page + 1, search: app.request.query.get('search')}) }}" class="btn btn-outline-primary">Suivant</a>
+        {% if items|length == 18 %}
+            <a href="{{ path('app_espace', {page: page + 1, search: app.request.query.get('search')}) }}" class="btn btn-outline-primary">Suivant</a>
+        {% endif %}
     </div>
 {% endblock %}
