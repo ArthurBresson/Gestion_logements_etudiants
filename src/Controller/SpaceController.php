@@ -2,8 +2,9 @@
 
 namespace App\Controller;
 
-use App\Entity\Espace;
-use App\Entity\Utilisateur;
+use App\Entity\Commodite;
+use App\Entity\Housing;
+use App\Repository\CommoditeRepository;
 use App\Repository\TarifRepository;
 use App\Repository\TypeEspaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -18,52 +19,75 @@ class SpaceController extends AbstractController
     public function propose(
         Request $request,
         EntityManagerInterface $em,
-        TypeEspaceRepository $typeEspaceRepository,
-        TarifRepository $tarifRepository
-    ): Response {
+        TypeEspaceRepository $typeEspaceRepo,
+        TarifRepository $tarifRepo,
+        CommoditeRepository $commoditeRepo
+    ): Response
+    {
         if ($request->isMethod('POST')) {
 
             $user = $this->getUser();
-            if (!$user instanceof Utilisateur) {
+
+            if (!$user instanceof \App\Entity\Utilisateur) {
                 $this->addFlash('danger', 'Vous devez être connecté pour publier une annonce.');
                 return $this->redirectToRoute('app_login');
             }
 
-            $titre   = trim((string) $request->request->get('title', ''));
-            $ville   = trim((string) $request->request->get('city', ''));
-            $adresse = trim((string) $request->request->get('address', ''));
-            $cp      = trim((string) $request->request->get('cp', ''));
+            $housing = new Housing();
+            $housing->setOwner($user);
 
-            $typeEspaceId = (int) $request->request->get('type_espace_id', 0);
-            $tarifId      = (int) $request->request->get('tarif_id', 0);
+            $title       = trim((string) $request->request->get('title', ''));
+            $city        = trim((string) $request->request->get('city', ''));
+            $address     = trim((string) $request->request->get('address', ''));
+            $rent        = (int) $request->request->get('rent', 0);
+            $type        = trim((string) $request->request->get('type', ''));
+            $maxColoc    = (int) $request->request->get('max_coloc', 1);
+            $fromRaw     = (string) $request->request->get('available_from', '');
+            $toRaw       = (string) $request->request->get('available_to', '');
+            $description = trim((string) $request->request->get('description', ''));
 
-            $typeEspace = $typeEspaceId > 0 ? $typeEspaceRepository->find($typeEspaceId) : null;
-            $tarif      = $tarifId > 0 ? $tarifRepository->find($tarifId) : null;
+            $amenities = $request->request->all('amenities');
 
-            if ($titre === '' || $ville === '' || $adresse === '' || $cp === '' || !$typeEspace || !$tarif) {
-                $this->addFlash('danger', 'Veuillez remplir tous les champs obligatoires (dont Type et Tarif).');
-                return $this->redirectToRoute('app_space_create');
+            if (!is_array($amenities) || count($amenities) === 0) {
+                $amenities = $request->request->all('commodites');
             }
 
-            $espace = new Espace();
-            $espace->setTitreEsp($titre);
-            $espace->setVilleEsp($ville);
-            $espace->setAdresseEsp($adresse);
-            $espace->setCpEsp($cp);
-            $espace->setTypeEspace($typeEspace);
-            $espace->setTarif($tarif);
+            if (is_array($amenities)) {
+                $amenities = array_values(array_filter(array_map('trim', $amenities)));
+                $amenities = count($amenities) > 0 ? $amenities : null;
+            } else {
+                $amenities = null;
+            }
 
-            $user->addEspace($espace);
+            $fromDate = $fromRaw !== '' ? \DateTime::createFromFormat('Y-m-d', $fromRaw) : null;
+            $toDate   = $toRaw !== '' ? \DateTime::createFromFormat('Y-m-d', $toRaw) : null;
 
-            $em->persist($espace);
-            $em->persist($user);
+            $housing->setTitle($title);
+            $housing->setCity($city);
+            $housing->setAddress($address);
+            $housing->setRent($rent);
+            $housing->setType($type);
+            $housing->setMaxColoc($maxColoc);
+
+            $housing->setAvailableFrom($fromDate ?: new \DateTime());
+            $housing->setAvailableTo($toDate ?: null);
+            $housing->setDescription($description !== '' ? $description : null);
+            $housing->setAmenities($amenities);
+
+            $em->persist($housing);
             $em->flush();
 
             $this->addFlash('success', 'Annonce publiée avec succès.');
             return $this->redirectToRoute('app_space_create');
         }
 
-        return $this->render('space/propose.html.twig');
+        return $this->render('space/propose.html.twig', [
+            'typeEspaces' => $typeEspaceRepo->findAll(),
+            'tarifs' => $tarifRepo->findAll(),
+            'commodites' => $commoditeRepo->findAll(),
+            'commoditesFixed' => Commodite::LISTE,
+        ]);
     }
 }
+
 

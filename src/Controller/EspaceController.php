@@ -25,7 +25,7 @@ final class EspaceController extends AbstractController
         ]);
     }
 
-    #[Route('/espace/{id}', name: 'espace')]
+    #[Route('/espace/{id}', name: 'espace', requirements: ['id' => '\d+'])]
     public function show(Espace $espace): Response
     {
         return $this->render('espace/show.html.twig', ['espace' => $espace]);
