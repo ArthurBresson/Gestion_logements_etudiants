@@ -106,6 +106,25 @@ class SpaceController extends AbstractController
             'housings' => $housings,
         ]);
     }
+
+    #[Route('/espace/modifier/{id}', name: 'app_space_edit', methods: ['GET'])]
+    public function edit(Housing $housing): Response
+    {
+        $user = $this->getUser();
+
+        if (!$user instanceof \App\Entity\Utilisateur) {
+            $this->addFlash('danger', 'Vous devez être connecté.');
+            return $this->redirectToRoute('app_login');
+        }
+
+        if ($housing->getOwner() !== $user) {
+            throw $this->createAccessDeniedException('Accès interdit.');
+        }
+
+        return $this->render('space/propose.html.twig', [
+            'housing' => $housing,
+        ]);
+    }
 }
 
 
