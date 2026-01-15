@@ -111,7 +111,8 @@ class SpaceController extends AbstractController
     public function edit(
         Request $request,
         EntityManagerInterface $em,
-        Housing $housing
+        Housing $housing,
+        TypeEspaceRepository $typeEspaceRepo
     ): Response
     {
         $user = $this->getUser();
@@ -127,22 +128,22 @@ class SpaceController extends AbstractController
 
         if ($request->isMethod('POST')) {
 
-            $user = $this->getUser();
-
-            if (!$user instanceof \App\Entity\Utilisateur) {
-                $this->addFlash('danger', 'Vous devez être connecté pour modifier une annonce.');
-                return $this->redirectToRoute('app_login');
-            }
-
-            if ($housing->getOwner() !== $user) {
-                $this->addFlash('danger', 'Accès refusé.');
-                return $this->redirectToRoute('app_space_manage');
-            }
-
             $title   = trim((string) $request->request->get('title', ''));
             $city    = trim((string) $request->request->get('city', ''));
             $address = trim((string) $request->request->get('address', ''));
             $rent    = (int) $request->request->get('rent', 0);
+
+            // Type: on accepte soit "type" (string), soit "type_espace_id" (select)
+            $type = trim((string) $request->request->get('type', ''));
+            if ($type === '') {
+                $typeId = (int) $request->request->get('type_espace_id', 0);
+                if ($typeId > 0) {
+                    $typeEntity = $typeEspaceRepo->find($typeId);
+                    if ($typeEntity) {
+                        $type = (string) $typeEntity->getTpEspLib();
+                    }
+                }
+            }
 
             $amenities = $request->request->all('amenities');
             if (!is_array($amenities) || count($amenities) === 0) {
@@ -160,6 +161,7 @@ class SpaceController extends AbstractController
             $housing->setCity($city);
             $housing->setAddress($address);
             $housing->setRent($rent);
+            $housing->setType($type);
             $housing->setAmenities($amenities);
 
             $em->flush();
@@ -170,6 +172,8 @@ class SpaceController extends AbstractController
 
         return $this->render('space/propose.html.twig', [
             'housing' => $housing,
+            'typeEspaces' => $typeEspaceRepo->findAll(),
+            'commoditesFixed' => Commodite::LISTE,
         ]);
     }
 }
