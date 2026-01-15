@@ -6,6 +6,8 @@ use App\Entity\Utilisateur;
 use App\Repository\HousingRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 #[ORM\Entity(repositoryClass: HousingRepository::class)]
 class Housing
@@ -51,6 +53,9 @@ class Housing
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: true)]
     private ?Utilisateur $owner = null;
+
+    #[ORM\OneToMany(mappedBy: 'housing', targetEntity: HousingPhoto::class, cascade: ['persist', 'remove'])]
+    private Collection $photos;
 
     public function getId(): ?int
     {
@@ -197,6 +202,37 @@ class Housing
     public function setOwner(?Utilisateur $owner): static
     {
         $this->owner = $owner;
+
+        return $this;
+    }
+
+    public function __construct()
+    {
+        $this->photos = new ArrayCollection();
+    }
+
+    public function getPhotos(): Collection
+    {
+        return $this->photos;
+    }
+
+    public function addPhoto(HousingPhoto $photo): static
+    {
+        if (!$this->photos->contains($photo)) {
+            $this->photos->add($photo);
+            $photo->setHousing($this);
+        }
+
+        return $this;
+    }
+
+    public function removePhoto(HousingPhoto $photo): static
+    {
+        if ($this->photos->removeElement($photo)) {
+            if ($photo->getHousing() === $this) {
+                $photo->setHousing(null);
+            }
+        }
 
         return $this;
     }
