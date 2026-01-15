@@ -1,27 +1,27 @@
 <div class="container">
     <div class="row g-5">
 
-        {% for e in espaces %}
+        {% for e in items %}
             <div class="col-lg-4">
-                <a href="{{ path('app_espace', {'id':e.id}) }}" class="text-decoration-none">
+                <a href="{{ e.url }}" class="text-decoration-none">
                     <div class="card">
-                        {% if e.photoEspaces is not empty %}
-                            <img src="{{ e.photoEspaces[0].getBase64Img }}" alt="photo du logement" class="card-img-top">
+                        {% if e.img is not empty %}
+                            <img src="{{ e.img }}" alt="photo du logement" class="card-img-top">
                         {% else %}
                             <img src="{{ asset('images/espace-no-photo.jpg') }}" alt="photo du logement" class="card-img-top">
                         {% endif %}
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h5 class="card-titre">
-                                    {{ e.titreEsp|default('Sans titre') }}
+                                    {{ e.title|default('Sans titre') }}
                                 </h5>
                                 <p class="card-tarif">
-                                    {{ e.tarif.tarif }} €
+                                    {{ e.rent }} €
                                 </p>
                             </div>
 
                             <p class="card-adress text-muted">
-                                <i class=""></i> {{ e.villeEsp }} ({{ e.cpEsp }})
+                                <i class=""></i> {{ e.city }} ({{ e.cp }})
                             </p>
                         </div>
                     </div>
