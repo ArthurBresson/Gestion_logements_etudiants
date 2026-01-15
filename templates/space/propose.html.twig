@@ -74,19 +74,19 @@
                                     <label class="form-label">Commodités</label>
 
                                     <div class="row g-2">
-                                        {% if commodites is defined %}
-                                            {% for c in commodites %}
+                                        {% if commoditesFixed is defined %}
+                                            {% for c in commoditesFixed %}
                                                 <div class="col-12 col-md-6">
                                                     <div class="form-check">
                                                         <input
                                                                 class="form-check-input"
                                                                 type="checkbox"
-                                                                id="commodite_{{ c.id }}"
+                                                                id="commodite_{{ loop.index }}"
                                                                 name="commodites[]"
-                                                                value="{{ c.id }}"
+                                                                value="{{ c }}"
                                                         >
-                                                        <label class="form-check-label" for="commodite_{{ c.id }}">
-                                                            {{ c.nomCom }}
+                                                        <label class="form-check-label" for="commodite_{{ loop.index }}">
+                                                            {{ c }}
                                                         </label>
                                                     </div>
                                                 </div>
