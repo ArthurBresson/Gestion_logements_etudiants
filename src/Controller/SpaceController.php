@@ -107,8 +107,12 @@ class SpaceController extends AbstractController
         ]);
     }
 
-    #[Route('/espace/modifier/{id}', name: 'app_space_edit', methods: ['GET'])]
-    public function edit(Housing $housing): Response
+    #[Route('/espace/modifier/{id}', name: 'app_space_edit', methods: ['GET', 'POST'])]
+    public function edit(
+        Request $request,
+        EntityManagerInterface $em,
+        Housing $housing
+    ): Response
     {
         $user = $this->getUser();
 
@@ -119,6 +123,49 @@ class SpaceController extends AbstractController
 
         if ($housing->getOwner() !== $user) {
             throw $this->createAccessDeniedException('Accès interdit.');
+        }
+
+        if ($request->isMethod('POST')) {
+
+            $user = $this->getUser();
+
+            if (!$user instanceof \App\Entity\Utilisateur) {
+                $this->addFlash('danger', 'Vous devez être connecté pour modifier une annonce.');
+                return $this->redirectToRoute('app_login');
+            }
+
+            if ($housing->getOwner() !== $user) {
+                $this->addFlash('danger', 'Accès refusé.');
+                return $this->redirectToRoute('app_space_manage');
+            }
+
+            $title   = trim((string) $request->request->get('title', ''));
+            $city    = trim((string) $request->request->get('city', ''));
+            $address = trim((string) $request->request->get('address', ''));
+            $rent    = (int) $request->request->get('rent', 0);
+
+            $amenities = $request->request->all('amenities');
+            if (!is_array($amenities) || count($amenities) === 0) {
+                $amenities = $request->request->all('commodites');
+            }
+
+            if (is_array($amenities)) {
+                $amenities = array_values(array_filter(array_map('trim', $amenities)));
+                $amenities = count($amenities) > 0 ? $amenities : null;
+            } else {
+                $amenities = null;
+            }
+
+            $housing->setTitle($title);
+            $housing->setCity($city);
+            $housing->setAddress($address);
+            $housing->setRent($rent);
+            $housing->setAmenities($amenities);
+
+            $em->flush();
+
+            $this->addFlash('success', 'Annonce modifiée avec succès.');
+            return $this->redirectToRoute('app_space_manage');
         }
 
         return $this->render('space/propose.html.twig', [
