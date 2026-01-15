@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Espace;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -16,12 +17,14 @@ class EspaceRepository extends ServiceEntityRepository
         parent::__construct($registry, Espace::class);
     }
 
-    public function search(string $searchText): array
+    public function search(string $searchText, int $limit = 9, int $offset = 0): Paginator
     {
         $qb = $this->createQueryBuilder('e')
-            ->addSelect('t', 'partial p.{id}')
+            ->addSelect('t', 'p')
             ->leftJoin('e.photoEspaces', 'p')
             ->leftJoin('e.tarif', 't')
+            ->setMaxResults($limit)
+            ->setFirstResult($offset)
             ->orderBy('e.cpEsp', 'DESC');
 
         if (!(empty($searchText))) {
@@ -29,8 +32,7 @@ class EspaceRepository extends ServiceEntityRepository
                 ->setParameter('txt', '%'.$searchText.'%');
         }
 
-        return $qb->getQuery()
-            ->getResult();
+        return new Paginator($qb->getQuery(), true);
     }
 
     public function findLatest3(): array
