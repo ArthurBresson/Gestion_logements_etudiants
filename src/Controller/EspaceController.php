@@ -24,7 +24,7 @@ final class EspaceController extends AbstractController
         $offset = ($page - 1) * $limit;
 
         $listEspace = $espaceRepo->search($search, $limit, $offset);
-        $housings = $housingRepo->search($search);
+        $housings = $housingRepo->search($search, $limit, $offset);
 
         return $this->render('espace/index.html.twig', [
             'espaces' => $listEspace,
