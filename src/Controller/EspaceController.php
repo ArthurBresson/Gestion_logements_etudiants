@@ -23,12 +23,48 @@ final class EspaceController extends AbstractController
         $limit = 18;
         $offset = ($page - 1) * $limit;
 
+
         $listEspace = $espaceRepo->search($search, $limit, $offset);
+
+
         $housings = $housingRepo->search($search, $limit, $offset);
 
+
+        $items = [];
+
+        foreach ($housings as $h) {
+            $items[] = [
+                'title' => $h->getTitle(),
+                'rent'  => $h->getRent(),
+                'city'  => $h->getCity(),
+                'cp'    => $h->getCp() ?? '',
+                'img'   => null,
+                'url'   => '#',
+            ];
+        }
+
+        foreach ($listEspace as $e) {
+            $img = null;
+
+            foreach ($e->getPhotoEspaces() as $photo) {
+                if ($photo !== null) {
+                    $img = $photo->getBase64Img();
+                    break;
+                }
+            }
+
+            $items[] = [
+                'title' => $e->getTitreEsp(),
+                'rent'  => $e->getTarif()?->getTarif(),
+                'city'  => $e->getVilleEsp(),
+                'cp'    => $e->getCpEsp(),
+                'img'   => $img,
+                'url'   => '#',
+            ];
+        }
+
         return $this->render('espace/index.html.twig', [
-            'espaces' => $listEspace,
-            'housings' => $housings,
+            'items' => $items,
             'page' => $page
         ]);
     }
