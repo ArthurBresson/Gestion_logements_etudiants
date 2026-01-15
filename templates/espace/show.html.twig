@@ -58,7 +58,23 @@
         <p class="text-muted">Annonce publiée le : {{ espace.datePubliEsp|date("d/m/Y") }}</p>
 
         <div class="text-center">
-            <button class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">Proposer une réservation</button>
+            {% if app.user %}
+                {% set owner = espace.utilisateurs|first %}
+
+                {% if owner %}
+                    <a href="{{ path('app_message_start', {id: owner.id}) }}">
+                        <button class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">Contacter le propriétaire</button>
+                    </a>
+                {% else %}
+                    <p class="text-muted">Aucun contact disponible pour ce logement.</p>
+                {% endif %}
+
+            {% else %}
+                {# Redirection vers la connexion si pas de compte #}
+                <a href="{{ path('app_login') }}">
+                    <button class="btn btn-outline-primary btn-lg px-5 rounded-pill shadow-sm">Connectez-vous pour réserver</button>
+                </a>
+            {% endif %}
         </div>
     </div>
     <br>
