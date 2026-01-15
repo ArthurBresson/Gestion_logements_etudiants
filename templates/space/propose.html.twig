@@ -116,6 +116,26 @@
                                 </div>
 
                                 <div class="col-12">
+                                    <label for="description" class="form-label">Description</label>
+                                    <input
+                                        type="text"
+                                        id="description"
+                                        name="description"
+                                        class="form-control"
+                                        minlength="0"
+                                        maxlength="250"
+                                        placeholder="Max : 250 caractères"
+                                        value="{{ housing.description ?? '' }}"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="photo" class="form-label">Photos</label><br>
+                                    <input type="file" id="photo" name="photo" accept="image/png, image/jpeg"/>
+                                </div>
+
+                                <div class="col-12">
                                     <label class="form-label">Commodités</label>
 
                                     <div class="row g-2">

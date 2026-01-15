@@ -16,14 +16,11 @@ class HousingPhotoController extends AbstractController
     public function add(
         Housing $housing,
         Request $request,
-        EntityManagerInterface $em
-    ): Response
-    {
-
+        EntityManagerInterface $em,
+    ): Response {
         if ($housing->getOwner() !== $this->getUser()) {
             throw $this->createAccessDeniedException();
         }
-
 
         if ($request->isMethod('POST')) {
             $file = $request->files->get('photo');
@@ -32,9 +29,7 @@ class HousingPhotoController extends AbstractController
                 $photo = new HousingPhoto();
                 $photo->setNom($file->getClientOriginalName());
 
-
                 $photo->setImage(base64_encode(file_get_contents($file->getPathname())));
-
 
                 $photo->setHousing($housing);
                 $housing->addPhoto($photo);
@@ -46,14 +41,13 @@ class HousingPhotoController extends AbstractController
                 $this->addFlash('success', 'Photo ajoutée avec succès.');
 
                 return $this->redirectToRoute('app_housing_show', [
-                    'id' => $housing->getId()
+                    'id' => $housing->getId(),
                 ]);
             }
         }
 
-
         return $this->render('housing/photo_add.html.twig', [
-            'housing' => $housing
+            'housing' => $housing,
         ]);
     }
 }

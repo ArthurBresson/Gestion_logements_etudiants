@@ -128,7 +128,7 @@ class SpaceController extends AbstractController
         ]);
     }
 
-    #[Route('/espace/modifier/{id}', name: 'app_space_edit', methods: ['GET', 'POST'])]
+        #[Route('/espace/modifier/{id}', name: 'app_space_edit', methods: ['GET', 'POST'])]
     public function edit(
         Request $request,
         EntityManagerInterface $em,
@@ -157,6 +157,7 @@ class SpaceController extends AbstractController
             $address = trim((string) $request->request->get('address', ''));
             $cp = trim((string) $request->request->get('cp', ''));
             $rent = (int) $request->request->get('rent', 0);
+            $description = trim((string) $request->request->get('description', ''));
 
             // Type: on accepte soit "type" (string), soit "type_espace_id" (select)
             $type = trim((string) $request->request->get('type', ''));
@@ -189,6 +190,7 @@ class SpaceController extends AbstractController
             $housing->setRent($rent);
             $housing->setType($type);
             $housing->setAmenities($amenities);
+            $housing->setDescription($description);
 
             $em->flush();
 
