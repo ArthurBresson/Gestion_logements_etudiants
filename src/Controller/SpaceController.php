@@ -129,6 +129,10 @@ class SpaceController extends AbstractController
     ): Response {
         $user = $this->getUser();
 
+        if ($housing->getOwner() !== $user && !$this->isGranted('ROLE_ADMIN')) {
+            throw $this->createAccessDeniedException('Accès interdit.');
+        }
+
         if (!$user instanceof \App\Entity\Utilisateur) {
             $this->addFlash('danger', 'Vous devez être connecté.');
 
