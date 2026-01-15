@@ -7,7 +7,7 @@
         Colive
     </title>
 
-    <link rel="icon" type="image/x-icon" href="{{ asset('logotype.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
 
     {% block stylesheets %}{% endblock %}
@@ -19,7 +19,12 @@
 <body>
 <nav class="navbar navbar-expand-lg sticky-top" style="background-color: #f8f9f1;">
     <div class="container-fluid">
-        <a class="navbar-brand" href="{{ path('app_home') }}">CoLive</a>
+        <a class="navbar-brand" href="{{ path('app_home') }}">
+            <img src="{{ asset('images/favicon.png') }}"
+                 alt="CoLive"
+                 height="50"
+                 class="d-inline-block align-text-middle">
+        </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
