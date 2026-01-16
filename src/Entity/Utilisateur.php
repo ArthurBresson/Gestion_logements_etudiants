@@ -49,12 +49,6 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $villeUtil = null;
 
     /**
-     * @var Collection<int, Tarif>
-     */
-    #[ORM\OneToMany(targetEntity: Tarif::class, mappedBy: 'utilisateur')]
-    private Collection $tarifs;
-
-    /**
      * @var Collection<int, Espace>
      */
     #[ORM\ManyToMany(targetEntity: Espace::class, inversedBy: 'utilisateurs')]
