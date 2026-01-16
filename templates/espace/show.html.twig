@@ -57,6 +57,30 @@
         </div>
         <p class="text-muted">Annonce publiée le : {{ espace.datePubliEsp|date("d/m/Y") }}</p>
 
+        <h2 class="fw-bold m-0">
+            Commentaires
+        </h2>
+        <div class="container">
+            {% for a in espace.avisEspace %}
+                <div class="fw-bold">
+                    {{ a.userAvis.nomUtil }} {{ a.userAvis.prenomUtil }}
+                </div>
+                <div class="m-2">
+                    {{ a.sujet }}
+                </div>
+                <div>
+                    {{ a.txt }}
+                </div>
+                <div>
+                    {{ a.note }}
+                </div>
+            {% else %}
+            <div class="text-center">
+                <p class="alert alert-light">Aucun avis pour cet espace.</p>
+            </div>
+            {% endfor %}
+        </div>
+
         <div class="text-center">
             {% if app.user %}
                 {% set owner = espace.utilisateurs|first %}
