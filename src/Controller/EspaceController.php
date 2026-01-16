@@ -3,8 +3,11 @@
 namespace App\Controller;
 
 use App\Entity\Espace;
+use App\Form\EspaceType;
 use App\Repository\EspaceRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
@@ -33,5 +36,28 @@ final class EspaceController extends AbstractController
     public function show(Espace $espace): Response
     {
         return $this->render('espace/show.html.twig', ['espace' => $espace]);
+    }
+    #[Route('/espace/ajouter', name: 'app_espace_create')]
+    public function create(Request $request, EntityManagerInterface $em): Response
+    {
+        $espace = new Espace();
+
+        $espace->setDatePubliEsp(new \DateTime());
+
+        $form = $this->createForm(EspaceType::class, $espace);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($espace);
+            $em->flush();
+
+            $this->addFlash('success', 'Votre logement a été ajouté avec succès !');
+
+            return $this->redirectToRoute('espace', ['id' => $espace->getId()]);
+        }
+
+        return $this->render('espace/ajouter.html.twig', [
+            'form' => $form->createView(),
+        ]);
     }
 }
