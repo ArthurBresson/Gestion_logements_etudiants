@@ -45,10 +45,6 @@ class EspaceType extends AbstractType
                 'choice_label' => 'id',
                 'multiple' => true,
             ])
-            ->add('owner', EntityType::class, [
-                'class' => Utilisateur::class,
-                'choice_label' => 'id',
-            ])
         ;
     }
 
