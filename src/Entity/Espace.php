@@ -35,10 +35,6 @@ class Espace
     #[ORM\ManyToMany(targetEntity: Commodite::class, inversedBy: 'espaces')]
     private Collection $commodites;
 
-    #[ORM\ManyToOne(inversedBy: 'espaces')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Tarif $tarif = null;
-
     /**
      * @var Collection<int, Utilisateur>
      */
@@ -75,6 +71,9 @@ class Espace
     #[ORM\ManyToOne(inversedBy: 'espacesOwned')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Utilisateur $owner = null;
+
+    #[ORM\Column]
+    private ?int $tarif = null;
 
     public function __construct()
     {
@@ -156,18 +155,6 @@ class Espace
     public function removeCommodite(Commodite $commodite): static
     {
         $this->commodites->removeElement($commodite);
-
-        return $this;
-    }
-
-    public function getTarif(): ?Tarif
-    {
-        return $this->tarif;
-    }
-
-    public function setTarif(?Tarif $tarif): static
-    {
-        $this->tarif = $tarif;
 
         return $this;
     }
@@ -321,6 +308,18 @@ class Espace
     public function setOwner(?Utilisateur $owner): static
     {
         $this->owner = $owner;
+
+        return $this;
+    }
+
+    public function getTarif(): ?int
+    {
+        return $this->tarif;
+    }
+
+    public function setTarif(int $tarif): static
+    {
+        $this->tarif = $tarif;
 
         return $this;
     }

@@ -49,12 +49,6 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $villeUtil = null;
 
     /**
-     * @var Collection<int, Tarif>
-     */
-    #[ORM\OneToMany(targetEntity: Tarif::class, mappedBy: 'utilisateur')]
-    private Collection $tarifs;
-
-    /**
      * @var Collection<int, Espace>
      */
     #[ORM\ManyToMany(targetEntity: Espace::class, inversedBy: 'utilisateurs')]
@@ -95,7 +89,6 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function __construct()
     {
-        $this->tarifs = new ArrayCollection();
         $this->espaces = new ArrayCollection();
         $this->following = new ArrayCollection();
         $this->followers = new ArrayCollection();
@@ -242,36 +235,6 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     public function setVilleUtil(string $villeUtil): static
     {
         $this->villeUtil = $villeUtil;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Tarif>
-     */
-    public function getTarifs(): Collection
-    {
-        return $this->tarifs;
-    }
-
-    public function addTarif(Tarif $tarif): static
-    {
-        if (!$this->tarifs->contains($tarif)) {
-            $this->tarifs->add($tarif);
-            $tarif->setUtilisateur($this);
-        }
-
-        return $this;
-    }
-
-    public function removeTarif(Tarif $tarif): static
-    {
-        if ($this->tarifs->removeElement($tarif)) {
-            // set the owning side to null (unless already changed)
-            if ($tarif->getUtilisateur() === $this) {
-                $tarif->setUtilisateur(null);
-            }
-        }
 
         return $this;
     }
