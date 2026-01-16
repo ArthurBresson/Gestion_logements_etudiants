@@ -64,8 +64,8 @@ class Espace
     #[ORM\OneToMany(targetEntity: PhotoEspace::class, mappedBy: 'espace')]
     private Collection $photoEspaces;
 
-    #[ORM\Column(type: Types::NUMBER)]
-    private ?Number $nbMaxColocEsp = null;
+    #[ORM\Column]
+    private ?int $nbMaxColocEsp = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $availableFromEsp = null;
