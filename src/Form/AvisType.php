@@ -18,14 +18,6 @@ class AvisType extends AbstractType
             ->add('sujet')
             ->add('txt')
             ->add('note')
-            ->add('userAvis', EntityType::class, [
-                'class' => Utilisateur::class,
-                'choice_label' => 'id',
-            ])
-            ->add('espaceAvis', EntityType::class, [
-                'class' => Espace::class,
-                'choice_label' => 'id',
-            ])
         ;
     }
 
