@@ -4,9 +4,10 @@ namespace App\DataFixtures;
 
 use App\Factory\AvisFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
-class AvisFixtures extends Fixture
+class AvisFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
@@ -15,5 +16,13 @@ class AvisFixtures extends Fixture
         AvisFactory::createMany(20);
 
         $manager->flush();
+    }
+
+    public function getDependencies(): array
+    {
+        return [
+            EspaceFixtures::class,
+            UtilisateurFixtures::class,
+        ];
     }
 }
