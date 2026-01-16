@@ -95,7 +95,12 @@
                     >
                     <button type="submit" class="btn btn-lg colive-btn-search px-4 fw-bold">Rechercher</button>
                 </form>
-                <button class="btn btn-lg colive-btn-propose px-4 fw-bold shadow-sm">Proposer un logement</button>
+                <a
+                    href="{% if is_granted('IS_AUTHENTICATED_FULLY') %}{{ path('app_space_create') }}{% else %}{{ path('app_login') }}{% endif %}"
+                    class="btn btn-lg colive-btn-propose px-4 fw-bold shadow-sm"
+                >
+                    Proposer un logement
+                </a>
             </div>
         </div>
     </section>
