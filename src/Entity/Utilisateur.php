@@ -87,6 +87,12 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Message::class, mappedBy: 'sender')]
     private Collection $messages;
 
+    /**
+     * @var Collection<int, Espace>
+     */
+    #[ORM\OneToMany(targetEntity: Espace::class, mappedBy: 'owner')]
+    private Collection $espacesOwned;
+
     public function __construct()
     {
         $this->tarifs = new ArrayCollection();
@@ -96,6 +102,7 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
         $this->utilisateurs = new ArrayCollection();
         $this->conversations = new ArrayCollection();
         $this->messages = new ArrayCollection();
+        $this->espacesOwned = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -376,6 +383,36 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($message->getSender() === $this) {
                 $message->setSender(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Espace>
+     */
+    public function getEspacesOwned(): Collection
+    {
+        return $this->espacesOwned;
+    }
+
+    public function addEspacesOwned(Espace $espacesOwned): static
+    {
+        if (!$this->espacesOwned->contains($espacesOwned)) {
+            $this->espacesOwned->add($espacesOwned);
+            $espacesOwned->setOwner($this);
+        }
+
+        return $this;
+    }
+
+    public function removeEspacesOwned(Espace $espacesOwned): static
+    {
+        if ($this->espacesOwned->removeElement($espacesOwned)) {
+            // set the owning side to null (unless already changed)
+            if ($espacesOwned->getOwner() === $this) {
+                $espacesOwned->setOwner(null);
             }
         }
 
