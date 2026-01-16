@@ -80,15 +80,23 @@
             </div>
             {% endfor %}
             {% if is_granted('IS_AUTHENTICATED_FULLY') %}
-                {{ form_start(form) }}
+                <div class="container mt-5">
+                    {{ form_start(form) }}
+                    <div class="mb-3">
+                        {{ form_widget(form.sujet, {'attr': {'class': 'form-control', 'placeholder': 'Sujet'}}) }}
+                    </div>
 
-                {{ form_row(form.sujet, {label: 'Sujet'}) }}
-                {{ form_row(form.txt, {label: 'Texte'}) }}
-                {{ form_row(form.note, {label: 'Note'}) }}
+                    <div class="mb-3">
+                        {{ form_widget(form.txt, {'attr': {'class': 'form-control', 'placeholder': 'Votre avis'}}) }}
+                    </div>
 
-                <input type="submit" value="Commenter" class="btn btn-success">
+                    <div class="mb-3">
+                        {{ form_widget(form.note, {'attr': {'class': 'form-control', 'placeholder': 'Note / 5'}}) }}
+                    </div>
 
-                {{ form_end(form) }}
+                    <button type="submit" class="btn btn-success rounded-pill w-100">Envoyer</button>
+                    {{ form_end(form) }}
+                </div>
             {% endif %}
         </div>
 
