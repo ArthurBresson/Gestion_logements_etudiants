@@ -66,6 +66,12 @@ final class EspaceController extends AbstractController
     #[Route('/espace/{id}/modifier', name: 'app_espace_edit', requirements: ['id' => '\d+'])]
     public function edit(Espace $espace, Request $request, EntityManagerInterface $em): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
+        if ($this->getUser() !== $espace->getOwner() || !$this->isGranted('ROLE_ADMIN')) {
+            throw $this->createAccessDeniedException("Vous n'êtes pas le propriétaire de cette annonce.");
+        }
+
         $form = $this->createForm(EspaceType::class, $espace);
         $form->handleRequest($request);
 
