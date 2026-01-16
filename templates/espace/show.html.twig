@@ -79,6 +79,17 @@
                 <p class="alert alert-light">Aucun avis pour cet espace.</p>
             </div>
             {% endfor %}
+            {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+                {{ form_start(form) }}
+
+                {{ form_row(form.sujet, {label: 'Sujet'}) }}
+                {{ form_row(form.txt, {label: 'Texte'}) }}
+                {{ form_row(form.note, {label: 'Note'}) }}
+
+                <input type="submit" value="Commenter" class="btn btn-success">
+
+                {{ form_end(form) }}
+            {% endif %}
         </div>
 
         <div class="text-center">
