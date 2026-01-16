@@ -22,6 +22,14 @@ class Avis
     #[ORM\Column]
     private ?int $note = null;
 
+    #[ORM\ManyToOne(inversedBy: 'avisUtilisateur')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Utilisateur $userAvis = null;
+
+    #[ORM\ManyToOne(inversedBy: 'avisEspace')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Espace $espaceAvis = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -59,6 +67,30 @@ class Avis
     public function setNote(int $note): static
     {
         $this->note = $note;
+
+        return $this;
+    }
+
+    public function getUserAvis(): ?Utilisateur
+    {
+        return $this->userAvis;
+    }
+
+    public function setUserAvis(?Utilisateur $userAvis): static
+    {
+        $this->userAvis = $userAvis;
+
+        return $this;
+    }
+
+    public function getEspaceAvis(): ?Espace
+    {
+        return $this->espaceAvis;
+    }
+
+    public function setEspaceAvis(?Espace $espaceAvis): static
+    {
+        $this->espaceAvis = $espaceAvis;
 
         return $this;
     }

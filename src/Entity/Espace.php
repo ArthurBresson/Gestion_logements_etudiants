@@ -75,11 +75,18 @@ class Espace
     #[ORM\Column]
     private ?int $tarif = null;
 
+    /**
+     * @var Collection<int, Avis>
+     */
+    #[ORM\OneToMany(targetEntity: Avis::class, mappedBy: 'espaceAvis', orphanRemoval: true)]
+    private Collection $avisEspace;
+
     public function __construct()
     {
         $this->commodites = new ArrayCollection();
         $this->utilisateurs = new ArrayCollection();
         $this->photoEspaces = new ArrayCollection();
+        $this->avisEspace = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -320,6 +327,36 @@ class Espace
     public function setTarif(int $tarif): static
     {
         $this->tarif = $tarif;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Avis>
+     */
+    public function getAvisEspace(): Collection
+    {
+        return $this->avisEspace;
+    }
+
+    public function addAvisEspace(Avis $avisEspace): static
+    {
+        if (!$this->avisEspace->contains($avisEspace)) {
+            $this->avisEspace->add($avisEspace);
+            $avisEspace->setEspaceAvis($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAvisEspace(Avis $avisEspace): static
+    {
+        if ($this->avisEspace->removeElement($avisEspace)) {
+            // set the owning side to null (unless already changed)
+            if ($avisEspace->getEspaceAvis() === $this) {
+                $avisEspace->setEspaceAvis(null);
+            }
+        }
 
         return $this;
     }
