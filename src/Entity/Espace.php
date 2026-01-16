@@ -72,6 +72,9 @@ class Espace
     #[ORM\JoinColumn(nullable: false)]
     private ?Utilisateur $owner = null;
 
+    #[ORM\Column]
+    private ?int $tarif = null;
+
     public function __construct()
     {
         $this->commodites = new ArrayCollection();
@@ -305,6 +308,18 @@ class Espace
     public function setOwner(?Utilisateur $owner): static
     {
         $this->owner = $owner;
+
+        return $this;
+    }
+
+    public function getTarif(): ?int
+    {
+        return $this->tarif;
+    }
+
+    public function setTarif(int $tarif): static
+    {
+        $this->tarif = $tarif;
 
         return $this;
     }
