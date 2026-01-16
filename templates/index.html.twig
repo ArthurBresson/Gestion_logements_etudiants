@@ -96,7 +96,7 @@
                     <button type="submit" class="btn btn-lg colive-btn-search px-4 fw-bold">Rechercher</button>
                 </form>
                 <a
-                    href="{% if is_granted('IS_AUTHENTICATED_FULLY') %}{{ path('app_space_create') }}{% else %}{{ path('app_login') }}{% endif %}"
+                    href="{% if is_granted('IS_AUTHENTICATED_FULLY') %}{{ path('app_espace_create') }}{% else %}{{ path('app_login') }}{% endif %}"
                     class="btn btn-lg colive-btn-propose px-4 fw-bold shadow-sm"
                 >
                     Proposer un logement
@@ -118,7 +118,7 @@
                     <a href="espace/{{ e.id }}" class="card h-100 colive-card shadow-sm text-decoration-none text-dark">
                         <div class="position-relative">
                             <img src="{{ asset('images/centre-reims.png') }}" class="card-img-top colive-card-img" alt="Reims">
-                            <span class="colive-price-badge">{{ e.tarif.tarif}} €/mois</span>
+                            <span class="colive-price-badge">{{ e.tarif }} €/mois</span>
                         </div>
                         <div class="card-body p-4">
                             <h5 class="card-title fw-bold text-colive-blue">{{ e.titreEsp }} — {{ e.villeEsp }}</h5>

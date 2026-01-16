@@ -121,7 +121,7 @@
                                        autocomplete="current-password" required>
                             </div>
 
-                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                            <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
 
                             <button class="btn btn-login w-100 rounded-3 mb-3" type="submit">
                                 Se connecter

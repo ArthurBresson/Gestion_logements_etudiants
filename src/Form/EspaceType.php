@@ -20,7 +20,6 @@ class EspaceType extends AbstractType
             ->add('adresseEsp')
             ->add('villeEsp')
             ->add('titreEsp')
-            ->add('datePubliEsp')
             ->add('surface')
             ->add('descEsp')
             ->add('nbMaxColocEsp')
