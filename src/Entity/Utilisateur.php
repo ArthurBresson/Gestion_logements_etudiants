@@ -87,6 +87,12 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Espace::class, mappedBy: 'owner')]
     private Collection $espacesOwned;
 
+    /**
+     * @var Collection<int, Avis>
+     */
+    #[ORM\OneToMany(targetEntity: Avis::class, mappedBy: 'userAvis', orphanRemoval: true)]
+    private Collection $avisUtilisateur;
+
     public function __construct()
     {
         $this->espaces = new ArrayCollection();
@@ -96,6 +102,7 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
         $this->conversations = new ArrayCollection();
         $this->messages = new ArrayCollection();
         $this->espacesOwned = new ArrayCollection();
+        $this->avisUtilisateur = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -376,6 +383,36 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($espacesOwned->getOwner() === $this) {
                 $espacesOwned->setOwner(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Avis>
+     */
+    public function getAvisUtilisateur(): Collection
+    {
+        return $this->avisUtilisateur;
+    }
+
+    public function addAvisUtilisateur(Avis $avisUtilisateur): static
+    {
+        if (!$this->avisUtilisateur->contains($avisUtilisateur)) {
+            $this->avisUtilisateur->add($avisUtilisateur);
+            $avisUtilisateur->setUserAvis($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAvisUtilisateur(Avis $avisUtilisateur): static
+    {
+        if ($this->avisUtilisateur->removeElement($avisUtilisateur)) {
+            // set the owning side to null (unless already changed)
+            if ($avisUtilisateur->getUserAvis() === $this) {
+                $avisUtilisateur->setUserAvis(null);
             }
         }
 

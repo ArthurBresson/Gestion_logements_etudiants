@@ -2,7 +2,9 @@
 
 namespace App\Controller;
 
+use App\Entity\Avis;
 use App\Entity\Espace;
+use App\Form\AvisType;
 use App\Form\EspaceType;
 use App\Repository\EspaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -35,9 +37,32 @@ final class EspaceController extends AbstractController
     }
 
     #[Route('/espace/{id}', name: 'espace', requirements: ['id' => '\d+'])]
-    public function show(Espace $espace): Response
+    public function show(Espace $espace, Request $request, EntityManagerInterface $em): Response
     {
-        return $this->render('espace/show.html.twig', ['espace' => $espace]);
+        // si non connecté, pas de formulaire pour un commentaire
+        if (!$this->getUser()) {
+            return $this->render('espace/show.html.twig', ['espace' => $espace]);
+        }
+
+        $avis = new Avis();
+
+        $avis->setEspaceAvis($espace);
+        $avis->setUserAvis($this->getUser());
+
+        $form = $this->createForm(AvisType::class, $avis);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($avis);
+            $em->flush();
+
+            $this->addFlash('success', 'Votre commentaire a été ajouté avec succès !');
+
+            return $this->redirectToRoute('espace', ['id' => $espace->getId()]);
+        }
+
+        return $this->render('espace/show.html.twig', ['espace' => $espace, 'form' => $form->createView()]);
     }
     #[Route('/espace/ajouter', name: 'app_espace_create')]
     public function create(Request $request, EntityManagerInterface $em): Response
