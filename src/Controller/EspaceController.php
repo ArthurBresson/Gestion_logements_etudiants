@@ -7,6 +7,8 @@ use App\Form\EspaceType;
 use App\Repository\EspaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Form;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
@@ -76,5 +78,31 @@ final class EspaceController extends AbstractController
         }
 
         return $this->render('espace/modifier.html.twig', ['form' => $form->createView(), 'espace' => $espace]);
+    }
+
+    #[Route('/espace/{id}/supprimer', name: 'app_espace_delete', requirements: ['id' => '\d+'])]
+    public function delete(Espace $espace, Request $request, EntityManagerInterface $em): Response
+    {
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class, ['label' => 'Supprimer'])
+            ->add('cancel', SubmitType::class, ['label' => 'Annuler'])
+            ->getForm();
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->get('delete')->isClicked()) {
+                $em->remove($espace);
+                $em->flush();
+
+                $this->addFlash('success', 'Logement supprimé avec succès !');
+
+                return $this->redirectToRoute('app_espace');
+            }
+            if ($form->get('cancel')->isClicked()) {
+                return $this->redirectToRoute('espace', ['id' => $espace->getId()]);
+            }
+        }
+
+        return $this->render('espace/delete.html.twig', ['form' => $form->createView(), 'espace' => $espace]);
     }
 }
