@@ -8,21 +8,20 @@
     <div class="card-body">
         {{ form_start(form) }}
 
-        {{ form_row(form.cpEsp) }}
-        {{ form_row(form.adresseEsp) }}
-        {{ form_row(form.villeEsp) }}
-        {{ form_row(form.titreEsp) }}
-        {{ form_row(form.datePubliEsp) }}
-        {{ form_row(form.surface) }}
-        {{ form_row(form.descEsp) }}
-        {{ form_row(form.nbMaxColocEsp) }}
-        {{ form_row(form.availableFromEsp) }}
-        {{ form_row(form.availableToEsp) }}
-        {{ form_row(form.typeEspace) }}
-        {{ form_row(form.commodites) }}
-        {{ form_row(form.tarif) }}
-        {{ form_row(form.utilisateurs) }}
-        {{ form_row(form.owner) }}
+        {{ form_row(form.cpEsp, {label: 'Code postale'}) }}
+        {{ form_row(form.adresseEsp, {label: 'Adresse'}) }}
+        {{ form_row(form.villeEsp, {label: 'Ville'}) }}
+        {{ form_row(form.titreEsp, {label: "Titre de l'annonce"}) }}
+        {{ form_row(form.datePubliEsp, {label: "Date de publication"}) }}
+        {{ form_row(form.surface, {label: "Surface"}) }}
+        {{ form_row(form.descEsp, {label: "Description"}) }}
+        {{ form_row(form.nbMaxColocEsp, {label: "Nombre maximum de colocataires"}) }}
+        {{ form_row(form.availableFromEsp, {label: "Disponibilité du"}) }}
+        {{ form_row(form.availableToEsp, {label: "Au"}) }}
+        {{ form_row(form.typeEspace, {label: "Type d'espace"}) }}
+        {{ form_row(form.commodites, {label: "Commoditées présentes"}) }}
+        {{ form_row(form.tarif, {label: "Tarif"}) }}
+        {{ form_row(form.utilisateurs, {label: "Utilisateurs présent"}) }}
 
         <input type="submit" value="{{ submit_label ?? 'Envoyer' }}" class="btn btn-success">
 
