@@ -76,9 +76,23 @@
             </p>
 
             <div class="d-flex flex-wrap justify-content-center gap-3">
-                <form class="d-flex gap-2 flex-wrap flex-md-nowrap">
-                    <input type="text" class="form-control form-control-lg colive-input shadow-sm" placeholder="Ville, code postal..." style="min-width: 250px;">
-                    <input type="text" class="form-control form-control-lg colive-input shadow-sm" placeholder="Budget € / mois" style="min-width: 150px;">
+                <form action="{{ path('app_espace') }}" method="get" class="d-flex gap-2 flex-wrap flex-md-nowrap">
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control form-control-lg colive-input shadow-sm"
+                        placeholder="Ville, code postal..."
+                        style="min-width: 250px;"
+                        value="{{ app.request.query.get('search')|default('') }}"
+                    >
+                    <input
+                        type="text"
+                        name="budget"
+                        class="form-control form-control-lg colive-input shadow-sm"
+                        placeholder="Budget € / mois"
+                        style="min-width: 150px;"
+                        value="{{ app.request.query.get('budget')|default('') }}"
+                    >
                     <button type="submit" class="btn btn-lg colive-btn-search px-4 fw-bold">Rechercher</button>
                 </form>
                 <button class="btn btn-lg colive-btn-propose px-4 fw-bold shadow-sm">Proposer un logement</button>
