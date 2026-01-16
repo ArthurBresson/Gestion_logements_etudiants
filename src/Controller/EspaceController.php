@@ -3,9 +3,13 @@
 namespace App\Controller;
 
 use App\Entity\Espace;
+use App\Form\EspaceType;
 use App\Repository\EspaceRepository;
-use App\Repository\HousingRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Form;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
@@ -15,7 +19,6 @@ final class EspaceController extends AbstractController
     #[Route('/espace', name: 'app_espace')]
     public function index(
         EspaceRepository $espaceRepo,
-        HousingRepository $housingRepo,
         #[MapQueryParameter] string $search = '',
         #[MapQueryParameter] int $page = 1
     ): Response
@@ -25,44 +28,9 @@ final class EspaceController extends AbstractController
 
         $listEspace = $espaceRepo->search($search, $limit, $offset);
 
-        $housings = $housingRepo->search($search, $limit, $offset);
-
-        $items = [];
-
-        foreach ($housings as $h) {
-            $items[] = [
-                'title' => $h->getTitle(),
-                'rent'  => $h->getRent(),
-                'city'  => $h->getCity(),
-                'cp'    => $h->getCp() ?? '',
-                'img'   => null,
-                'url'   => $this->generateUrl('app_housing_show', ['id' => $h->getId()]),
-            ];
-        }
-
-        foreach ($listEspace as $e) {
-            $img = null;
-
-            foreach ($e->getPhotoEspaces() as $photo) {
-                if ($photo !== null) {
-                    $img = $photo->getBase64Img();
-                    break;
-                }
-            }
-
-            $items[] = [
-                'title' => $e->getTitreEsp(),
-                'rent'  => $e->getTarif()?->getTarif(),
-                'city'  => $e->getVilleEsp(),
-                'cp'    => $e->getCpEsp(),
-                'img'   => $img,
-                'url'   => $this->generateUrl('espace', ['id' => $e->getId()]),
-            ];
-        }
-
         return $this->render('espace/index.html.twig', [
-            'items' => $items,
-            'page' => $page
+            'espaces' => $listEspace,
+            'page' => $page,
         ]);
     }
 
@@ -70,5 +38,71 @@ final class EspaceController extends AbstractController
     public function show(Espace $espace): Response
     {
         return $this->render('espace/show.html.twig', ['espace' => $espace]);
+    }
+    #[Route('/espace/ajouter', name: 'app_espace_create')]
+    public function create(Request $request, EntityManagerInterface $em): Response
+    {
+        $espace = new Espace();
+
+        $espace->setDatePubliEsp(new \DateTime());
+
+        $form = $this->createForm(EspaceType::class, $espace);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($espace);
+            $em->flush();
+
+            $this->addFlash('success', 'Votre logement a été ajouté avec succès !');
+
+            return $this->redirectToRoute('espace', ['id' => $espace->getId()]);
+        }
+
+        return $this->render('espace/ajouter.html.twig', [
+            'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/espace/{id}/modifier', name: 'app_espace_edit', requirements: ['id' => '\d+'])]
+    public function edit(Espace $espace, Request $request, EntityManagerInterface $em): Response
+    {
+        $form = $this->createForm(EspaceType::class, $espace);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+
+            $this->addFlash('success', 'Logement modifié avec succès !');
+
+            return $this->redirectToRoute('espace', ['id' => $espace->getId()]);
+        }
+
+        return $this->render('espace/modifier.html.twig', ['form' => $form->createView(), 'espace' => $espace]);
+    }
+
+    #[Route('/espace/{id}/supprimer', name: 'app_espace_delete', requirements: ['id' => '\d+'])]
+    public function delete(Espace $espace, Request $request, EntityManagerInterface $em): Response
+    {
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class, ['label' => 'Supprimer'])
+            ->add('cancel', SubmitType::class, ['label' => 'Annuler'])
+            ->getForm();
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->get('delete')->isClicked()) {
+                $em->remove($espace);
+                $em->flush();
+
+                $this->addFlash('success', 'Logement supprimé avec succès !');
+
+                return $this->redirectToRoute('app_espace');
+            }
+            if ($form->get('cancel')->isClicked()) {
+                return $this->redirectToRoute('espace', ['id' => $espace->getId()]);
+            }
+        }
+
+        return $this->render('espace/delete.html.twig', ['form' => $form->createView(), 'espace' => $espace]);
     }
 }

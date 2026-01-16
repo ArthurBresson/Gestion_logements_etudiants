@@ -28,7 +28,13 @@ class EspaceRepository extends ServiceEntityRepository
             ->orderBy('e.cpEsp', 'DESC');
 
         if (!(empty($searchText))) {
-            $qb->andWhere('e.adresseEsp LIKE :txt OR e.villeEsp LIKE :txt')
+            $qb->andWhere('e.adresseEsp LIKE :txt
+                OR e.villeEsp LIKE :txt
+                OR e.cpEsp LIKE :txt
+                OR e.adresseEsp LIKE :txt
+                OR e.descEsp LIKE :txt
+                OR e.titreEsp LIKE :txt
+            ')
                 ->setParameter('txt', '%'.$searchText.'%');
         }
 

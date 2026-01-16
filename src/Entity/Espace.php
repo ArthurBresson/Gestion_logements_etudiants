@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\EspaceRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: EspaceRepository::class)]
@@ -59,8 +60,21 @@ class Espace
     /**
      * @var Collection<int, PhotoEspace>
      */
-    #[ORM\OneToMany(targetEntity: PhotoEspace::class, mappedBy: 'espace')]
+    #[ORM\OneToMany(targetEntity: PhotoEspace::class, mappedBy: 'espace', cascade: ['remove'], orphanRemoval: true)]
     private Collection $photoEspaces;
+
+    #[ORM\Column(type: 'integer')]
+    private ?int $nbMaxColocEsp = null;
+
+    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    private ?\DateTime $availableFromEsp = null;
+
+    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    private ?\DateTime $availableToEsp = null;
+
+    #[ORM\ManyToOne(inversedBy: 'espacesOwned')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Utilisateur $owner = null;
 
     public function __construct()
     {
@@ -259,6 +273,54 @@ class Espace
                 $photoEspace->setEspace(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getNbMaxColocEsp(): ?int
+    {
+        return $this->nbMaxColocEsp;
+    }
+
+    public function setNbMaxColocEsp(int $nbMaxColocEsp): static
+    {
+        $this->nbMaxColocEsp = $nbMaxColocEsp;
+
+        return $this;
+    }
+
+    public function getAvailableFromEsp(): ?\DateTime
+    {
+        return $this->availableFromEsp;
+    }
+
+    public function setAvailableFromEsp(\DateTime $availableFromEsp): static
+    {
+        $this->availableFromEsp = $availableFromEsp;
+
+        return $this;
+    }
+
+    public function getAvailableToEsp(): ?\DateTime
+    {
+        return $this->availableToEsp;
+    }
+
+    public function setAvailableToEsp(\DateTime $availableToEsp): static
+    {
+        $this->availableToEsp = $availableToEsp;
+
+        return $this;
+    }
+
+    public function getOwner(): ?Utilisateur
+    {
+        return $this->owner;
+    }
+
+    public function setOwner(?Utilisateur $owner): static
+    {
+        $this->owner = $owner;
 
         return $this;
     }
