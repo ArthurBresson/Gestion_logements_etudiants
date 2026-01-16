@@ -94,7 +94,10 @@
                         {{ form_widget(form.note, {'attr': {'class': 'form-control', 'placeholder': 'Note / 5'}}) }}
                     </div>
 
-                    <button type="submit" class="btn btn-success rounded-pill w-100">Envoyer</button>
+                    <div class="mb-3">
+                        {{ form_widget(form.envoyer, {'attr': {'class': 'form-control btn btn-success', 'placeholder': 'Note / 5'}}) }}
+                    </div>
+
                     {{ form_end(form) }}
                 </div>
             {% endif %}
