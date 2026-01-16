@@ -71,7 +71,7 @@ final class EspaceController extends AbstractController
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
-        if ($this->getUser() !== $espace->getOwner() || !$this->isGranted('ROLE_ADMIN')) {
+        if ($this->getUser() !== $espace->getOwner() && !$this->isGranted('ROLE_ADMIN')) {
             throw $this->createAccessDeniedException("Vous n'êtes pas le propriétaire de cette annonce.");
         }
 
@@ -94,7 +94,7 @@ final class EspaceController extends AbstractController
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
-        if ($this->getUser() !== $espace->getOwner() || !$this->isGranted('ROLE_ADMIN')) {
+        if ($this->getUser() !== $espace->getOwner() && !$this->isGranted('ROLE_ADMIN')) {
             throw $this->createAccessDeniedException("Vous n'êtes pas le propriétaire de cette annonce.");
         }
 
