@@ -4,7 +4,6 @@ namespace App\Form;
 
 use App\Entity\Commodite;
 use App\Entity\Espace;
-use App\Entity\Tarif;
 use App\Entity\TypeEspace;
 use App\Entity\Utilisateur;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
@@ -27,6 +26,7 @@ class EspaceType extends AbstractType
             ->add('nbMaxColocEsp')
             ->add('availableFromEsp')
             ->add('availableToEsp')
+            ->add('tarif')
             ->add('typeEspace', EntityType::class, [
                 'class' => TypeEspace::class,
                 'choice_label' => 'id',
@@ -35,10 +35,6 @@ class EspaceType extends AbstractType
                 'class' => Commodite::class,
                 'choice_label' => 'id',
                 'multiple' => true,
-            ])
-            ->add('tarif', EntityType::class, [
-                'class' => Tarif::class,
-                'choice_label' => 'id',
             ])
             ->add('utilisateurs', EntityType::class, [
                 'class' => Utilisateur::class,
