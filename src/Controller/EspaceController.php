@@ -42,6 +42,8 @@ final class EspaceController extends AbstractController
     #[Route('/espace/ajouter', name: 'app_espace_create')]
     public function create(Request $request, EntityManagerInterface $em): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
         $espace = new Espace();
 
         $espace->setDatePubliEsp(new \DateTime());
