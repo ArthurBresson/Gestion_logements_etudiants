@@ -20,9 +20,8 @@ class EspaceRepository extends ServiceEntityRepository
     public function search(string $searchText, int $limit = 9, int $offset = 0): Paginator
     {
         $qb = $this->createQueryBuilder('e')
-            ->addSelect('t', 'p')
+            ->addSelect('p')
             ->leftJoin('e.photoEspaces', 'p')
-            ->leftJoin('e.tarif', 't')
             ->setMaxResults($limit)
             ->setFirstResult($offset)
             ->orderBy('e.cpEsp', 'DESC');
