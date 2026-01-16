@@ -60,4 +60,21 @@ final class EspaceController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
+
+    #[Route('/espace/{id}/modifier', name: 'app_espace_edit', requirements: ['id' => '\d+'])]
+    public function edit(Espace $espace, Request $request, EntityManagerInterface $em): Response
+    {
+        $form = $this->createForm(EspaceType::class, $espace);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+
+            $this->addFlash('success', 'Logement modifié avec succès !');
+
+            return $this->redirectToRoute('espace', ['id' => $espace->getId()]);
+        }
+
+        return $this->render('espace/modifier.html.twig', ['form' => $form->createView(), 'espace' => $espace]);
+    }
 }
