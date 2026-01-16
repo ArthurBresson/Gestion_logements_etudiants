@@ -62,17 +62,19 @@
         </h2>
         <div class="container">
             {% for a in espace.avisEspace %}
-                <div class="fw-bold">
-                    {{ a.userAvis.nomUtil }} {{ a.userAvis.prenomUtil }}
-                </div>
-                <div class="m-2">
-                    {{ a.sujet }}
-                </div>
-                <div>
-                    {{ a.txt }}
-                </div>
-                <div>
-                    {{ a.note }}
+                <div class="mt-5 card p-4">
+                    <div class="fw-bold">
+                        Utilisateur : {{ a.userAvis.nomUtil }} {{ a.userAvis.prenomUtil }}
+                    </div>
+                    <div>
+                        Note / 5 : {{ a.note }}
+                    </div>
+                    <div class="m-2">
+                        Sujet : {{ a.sujet }}
+                    </div>
+                    <div>
+                        {{ a.txt }}
+                    </div>
                 </div>
             {% else %}
             <div class="text-center">
