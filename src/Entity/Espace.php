@@ -64,7 +64,7 @@ class Espace
     #[ORM\OneToMany(targetEntity: PhotoEspace::class, mappedBy: 'espace')]
     private Collection $photoEspaces;
 
-    #[ORM\Column]
+    #[ORM\Column(type: 'integer')]
     private ?int $nbMaxColocEsp = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
@@ -278,12 +278,12 @@ class Espace
         return $this;
     }
 
-    public function getNbMaxColocEsp(): ?Number
+    public function getNbMaxColocEsp(): ?int
     {
         return $this->nbMaxColocEsp;
     }
 
-    public function setNbMaxColocEsp(Number $nbMaxColocEsp): static
+    public function setNbMaxColocEsp(int $nbMaxColocEsp): static
     {
         $this->nbMaxColocEsp = $nbMaxColocEsp;
 
