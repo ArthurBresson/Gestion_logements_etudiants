@@ -60,7 +60,7 @@ class Espace
     /**
      * @var Collection<int, PhotoEspace>
      */
-    #[ORM\OneToMany(targetEntity: PhotoEspace::class, mappedBy: 'espace')]
+    #[ORM\OneToMany(targetEntity: PhotoEspace::class, mappedBy: 'espace', cascade: ['remove'], orphanRemoval: true)]
     private Collection $photoEspaces;
 
     #[ORM\Column(type: 'integer')]
