@@ -46,6 +46,7 @@ final class EspaceController extends AbstractController
 
         $espace = new Espace();
 
+        $espace->setOwner($this->getUser());
         $espace->setDatePubliEsp(new \DateTime());
 
         $form = $this->createForm(EspaceType::class, $espace);
