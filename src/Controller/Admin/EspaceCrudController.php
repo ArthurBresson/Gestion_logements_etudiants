@@ -46,7 +46,7 @@ class EspaceCrudController extends AbstractCrudController
             
             // asso typeEspace
             AssociationField::new('typeEspace', 'Type d\'espace')
-                ->setFormTypeOption('choice_label', 'nomType'),
+                ->setFormTypeOption('choice_label', 'tpEspLib'),
 
             // le proprio
             AssociationField::new('owner', 'Propriétaire')
