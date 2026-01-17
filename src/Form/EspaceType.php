@@ -8,6 +8,7 @@ use App\Entity\TypeEspace;
 use App\Entity\Utilisateur;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -25,7 +26,13 @@ class EspaceType extends AbstractType
             ->add('nbMaxColocEsp')
             ->add('availableFromEsp')
             ->add('availableToEsp')
-            ->add('tarif')
+            ->add('tarif', NumberType::class, [
+                'label' => 'Prix du loyer (€)',
+                'attr' => [
+                    'min' => 0,
+                    'placeholder' => 'Ex: 450',
+                ],
+            ])
             ->add('typeEspace', EntityType::class, [
                 'class' => TypeEspace::class,
                 'choice_label' => 'tpEspLib',
