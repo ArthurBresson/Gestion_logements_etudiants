@@ -72,6 +72,14 @@ Et modifiez la ligne 34, en remplacant les infos par votre login et mot de passe
 DATABASE_URL="mysql://LOGIN:MOTDEPASSE@mysql:3306/LOGIN_BDD?serverVersion=10.2.25-MariaDB&charset=utf8mb4"
 ```
 
+Lors de l'exécution des scripts de test, vous devrez également définir le fichier ".env.test.local".
+Copiez le fichier ".env.test" en ".env.test.local", puis ajoutez la même ligne que celle définie au-dessus,
+en utilisant un nom de base de données différent, afin de conserver votre BDD.
+
+```bash
+DATABASE_URL="mysql://LOGIN:MOTDEPASSE@mysql:3306/LOGIN_BDD?serverVersion=10.2.25-MariaDB&charset=utf8mb4"
+```
+
 ## Compte tests
 
 Vous pouvez vous connecter avec un compte utilisateur lambda, et un compte utilisateur admin.
