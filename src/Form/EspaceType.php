@@ -50,7 +50,7 @@ class EspaceType extends AbstractType
             ])
             ->add('utilisateurs', EntityType::class, [
                 'class' => Utilisateur::class,
-                'choice_label' => 'id',
+                'choice_label' => 'prenomUtil',
                 'multiple' => true,
             ])
         ;
