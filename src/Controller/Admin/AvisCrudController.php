@@ -3,9 +3,13 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Avis;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
 class AvisCrudController extends AbstractCrudController
@@ -15,14 +19,30 @@ class AvisCrudController extends AbstractCrudController
         return Avis::class;
     }
 
-    /*
-    public function configureFields(string $pageName): iterable
+        public function configureFields(string $pageName): iterable
     {
-        return [
-            IdField::new('id'),
-            TextField::new('title'),
-            TextEditorField::new('description'),
-        ];
+    return [
+        IdField::new('id')->hideOnForm(),
+        TextField::new('sujet', 'Titre de l\'avis'),
+        TextareaField::new('txt', 'Contenu du commentaire'),
+        IntegerField::new('note', 'Note (sur 5)'),
+
+        // asso avec utilisateur
+        AssociationField::new('user_avis', 'Auteur')
+            ->setFormTypeOption('choice_label', 'nom') // ici on affiche le nom plutot que l'id de l'user
+            ->setQueryBuilder(fn ($queryBuilder) => $queryBuilder->orderBy('entity.nom', 'ASC')),
+
+        // asso avec espace
+        AssociationField::new('espace_avis', 'Espace concerné')
+            ->setFormTypeOption('choice_label', 'nom')
+            ->setQueryBuilder(fn ($queryBuilder) => $queryBuilder->orderBy('entity.nom', 'ASC')),];
     }
-    */
+
+        // pour les traductions, si on suit le 25. du tp
+        public function configureEntity(EntityDto $entityDto): EntityDto
+    {
+        return $entityDto
+            ->setEntityLabelInSingular('Avis')
+            ->setEntityLabelInPlural('Avis');
+    }
 }
