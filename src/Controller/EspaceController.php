@@ -27,7 +27,7 @@ final class EspaceController extends AbstractController
         $limit = 18;
         $offset = ($page - 1) * $limit;
 
-        $listEspace = $espaceRepo->search($search, $limit, $maxPrice, $offset);
+        $listEspace = $espaceRepo->search($search, $maxPrice, $limit, $offset);
 
         return $this->render('espace/index.html.twig', [
             'espaces' => $listEspace,

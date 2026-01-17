@@ -12,7 +12,7 @@
     <div class="d-flex gap-2 mb-4">
         <form action="{{ path('app_espace') }}" role="search" method="get" class="d-flex gap-2">
             <input type="search" class="form-control" placeholder="Rechercher un logement" name="search" aria-label="Search" value="{{ app.request.query.get('search')|default('') }}" />
-            <input type="number" class="form-control" placeholder="Prix max" name="search" aria-label="Search" value="{{ app.request.query.get('maxPrice')|default('') }}" />
+            <input type="number" class="form-control" placeholder="Prix max" name="maxPrice" aria-label="Search" value="{{ app.request.query.get('maxPrice')|default('') }}" />
             <button type="submit" class="btn btn-outline-secondary">
                 Rechercher
             </button>
