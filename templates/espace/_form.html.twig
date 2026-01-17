@@ -10,12 +10,12 @@
 
         <div class="bg-light p-4 rounded-4 border border-2">
 
-            <div class="row g-4 mb-4">
+            <div class="row g-3 mb-4">
                 <label class="form-label fw-bold">Titre de l'annonce</label>
                 {{ form_widget(form.titreEsp) }}
             </div>
 
-            <div class="row g-4 mb-4">
+            <div class="row g-3 mb-3">
                 <div class="col-md-4">
                     <label class="form-label fw-bold">Surface</label>
                     {{ form_widget(form.surface) }}
@@ -24,7 +24,7 @@
                     <label class="form-label fw-bold">Tarif</label>
                     {{ form_widget(form.tarif) }}
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label class="form-label fw-bold">Type d'espace</label>
                     {{ form_widget(form.typeEspace) }}
                 </div>
@@ -32,17 +32,17 @@
         </div>
 
         <div class="bg-light p-4 rounded-4 border border-2">
-            <div class="row g-4 mb-4">
+            <div class="row g-3 mb-4">
                 <label class="form-label fw-bold">Adresse</label>
                 {{ form_widget(form.adresseEsp) }}
             </div>
 
             <div class="row g-4 mb-4">
-                <div class="col-md-4">
+                <div class="col-md-5">
                     <label class="form-label fw-bold">Code postal</label>
                     {{ form_widget(form.cpEsp) }}
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-5">
                     <label class="form-label fw-bold">Ville</label>
                     {{ form_widget(form.villeEsp) }}
                 </div>
@@ -71,7 +71,7 @@
         </div>
 
         <div class="bg-light p-4 rounded-4 border border-2">
-            <div class="row g-4 mb-4">
+            <div class="row g-4 mb-1">
                 <div class="col-md-6">
                     <label class="form-label fw-bold">Disponibilité du</label>
                     {{ form_widget(form.availableFromEsp) }}
