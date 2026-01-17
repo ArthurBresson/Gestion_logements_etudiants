@@ -22,6 +22,7 @@ class EspaceType extends AbstractType
             ->add('cpEsp', TextType::class, [
                 'attr' => [
                     'placeholder' => 'Ex: 75000',
+                    'maxlength' => 5,
                 ],
             ])
             ->add('adresseEsp', TextType::class, [
