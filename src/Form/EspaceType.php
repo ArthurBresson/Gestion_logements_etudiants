@@ -20,10 +20,14 @@ class EspaceType extends AbstractType
     {
         $builder
             ->add('cpEsp', TextType::class)
-            ->add('adresseEsp', TextType::class)
+            ->add('adresseEsp', TextType::class, [
+                'attr' => [
+                    'placeholder' => 'Ex: 17 avenue des Champs-Elysées',
+                ],
+            ])
             ->add('villeEsp', TextType::class, [
                 'attr' => [
-                    'placeholder' => 'Paris',
+                    'placeholder' => 'Ex: Paris',
                 ],
             ])
             ->add('titreEsp', TextType::class, [
