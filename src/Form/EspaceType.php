@@ -53,6 +53,7 @@ class EspaceType extends AbstractType
             ->add('nbMaxColocEsp', NumberType::class, [
                 'label' => 'Nombre maximum de colocataires',
                 'attr' => [
+                    'placeholder' => 'Ex: 3',
                     'min' => 0,
                 ],
             ])
