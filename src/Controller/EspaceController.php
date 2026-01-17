@@ -10,7 +10,6 @@ use App\Repository\EspaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use Symfony\Component\Form\Form;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
@@ -22,13 +21,14 @@ final class EspaceController extends AbstractController
     public function index(
         EspaceRepository $espaceRepo,
         #[MapQueryParameter] string $search = '',
-        #[MapQueryParameter] int $page = 1
-    ): Response
-    {
+        #[MapQueryParameter] ?int $maxPrice = null,
+        #[MapQueryParameter] ?int $minSurface = null,
+        #[MapQueryParameter] int $page = 1,
+    ): Response {
         $limit = 18;
         $offset = ($page - 1) * $limit;
 
-        $listEspace = $espaceRepo->search($search, $limit, $offset);
+        $listEspace = $espaceRepo->search($search, $maxPrice, $minSurface, $limit, $offset);
 
         return $this->render('espace/index.html.twig', [
             'espaces' => $listEspace,
