@@ -22,7 +22,7 @@ class MessageCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         return [
-            IdField::new('id'),
+            IdField::new('id')->hideOnForm(),
             TextareaField::new('content', 'Contenu du message'),
             DateTimeField::new('createdAt', 'Envoyé le'),
 
