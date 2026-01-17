@@ -26,7 +26,7 @@ class ConversationCrudController extends AbstractCrudController
         public function configureEntity(EntityDto $entityDto): EntityDto
     {
         return $entityDto
-            ->setEntityLabelInSingular('Avis')
-            ->setEntityLabelInPlural('Avis');
+            ->setEntityLabelInSingular('Conversation')
+            ->setEntityLabelInPlural('Conversations');
     }
 }
