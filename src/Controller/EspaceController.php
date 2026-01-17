@@ -21,12 +21,13 @@ final class EspaceController extends AbstractController
     public function index(
         EspaceRepository $espaceRepo,
         #[MapQueryParameter] string $search = '',
+        #[MapQueryParameter] ?int $maxPrice = null,
         #[MapQueryParameter] int $page = 1,
     ): Response {
         $limit = 18;
         $offset = ($page - 1) * $limit;
 
-        $listEspace = $espaceRepo->search($search, $limit, $offset);
+        $listEspace = $espaceRepo->search($search, $limit, $maxPrice, $offset);
 
         return $this->render('espace/index.html.twig', [
             'espaces' => $listEspace,
