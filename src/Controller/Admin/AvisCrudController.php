@@ -25,7 +25,7 @@ class AvisCrudController extends AbstractCrudController
         IdField::new('id')->hideOnForm(),
         TextField::new('sujet', 'Titre de l\'avis'),
         TextareaField::new('txt', 'Contenu du commentaire'),
-        IntegerField::new('note', 'Note (sur 5)'),
+        IntegerField::new('note', 'Note (sur 10)'),
 
         // asso avec utilisateur
         AssociationField::new('userAvis', 'Auteur')
