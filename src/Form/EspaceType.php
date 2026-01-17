@@ -5,7 +5,6 @@ namespace App\Form;
 use App\Entity\Commodite;
 use App\Entity\Espace;
 use App\Entity\TypeEspace;
-use App\Entity\Utilisateur;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
@@ -51,15 +50,9 @@ class EspaceType extends AbstractType
                 'multiple' => true,
                 'expanded' => true,
             ])
-            ->add('utilisateurs', EntityType::class, [
-                'class' => Utilisateur::class,
-                'choice_label' => 'prenomUtil',
-                'multiple' => true,
-            ])
             ->add('envoyer', SubmitType::class, [
-                'label' => 'Envoyer'
+                'label' => 'Envoyer',
             ]);
-        ;
     }
 
     public function configureOptions(OptionsResolver $resolver): void
