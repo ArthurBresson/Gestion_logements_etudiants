@@ -7,6 +7,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
 
 class CommoditeCrudController extends AbstractCrudController
 {
@@ -15,14 +16,18 @@ class CommoditeCrudController extends AbstractCrudController
         return Commodite::class;
     }
 
-    /*
     public function configureFields(string $pageName): iterable
     {
         return [
-            IdField::new('id'),
-            TextField::new('title'),
-            TextEditorField::new('description'),
+            IdField::new('id') -> hideOnForm(),
+            TextField::new('nom_com', 'Nom de la commodité'),
         ];
     }
-    */
+
+    public function configureEntity(EntityDto $entityDto): EntityDto
+    {
+        return $entityDto
+            ->setEntityLabelInSingular('Commodité')
+            ->setEntityLabelInPlural('Commodités');
+    }
 }
