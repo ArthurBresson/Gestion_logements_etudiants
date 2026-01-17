@@ -7,7 +7,13 @@
     <a href="{{ path('app_messages_list') }}" class="btn btn-sm btn-outline-secondary mb-3">← Retour</a>
 
     <div class="card">
-        <div class="card-header bg-light">Discussion en cours</div>
+    {% set interlocuteur = null %}
+    {% for participant in conversation.participants %}
+        {% if participant.id != app.user.id %}
+            {% set interlocuteur = participant %}
+        {% endif %}
+    {% endfor %}
+        <div class="card-header bg-light">Discussion avec {{ interlocuteur.prenomUtil }} {{ interlocuteur.nomUtil }}</div>
         <div class="card-body" style="height: 400px; overflow-y: auto; background-color: #f0f2f5;">
             {% for msg in conversation.messages %}
                 <div class="d-flex {{ msg.sender == app.user ? 'justify-content-end' : 'justify-content-start' }} mb-2">
