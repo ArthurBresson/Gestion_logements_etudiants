@@ -40,7 +40,11 @@ class EspaceType extends AbstractType
                     'placeholder' => 'Ex: Colocation en centre ville',
                 ],
             ])
-            ->add('surface', TextType::class)
+            ->add('surface', TextType::class, [
+                'attr' => [
+                    'placeholder' => 'Ex: 9',
+                ],
+            ])
             ->add('descEsp', TextareaType::class)
             ->add('nbMaxColocEsp', NumberType::class, [
                 'label' => 'Nombre maximum de colocataires',
