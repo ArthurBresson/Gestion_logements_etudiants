@@ -51,7 +51,10 @@ class EspaceType extends AbstractType
                 'expanded' => true,
             ])
             ->add('envoyer', SubmitType::class, [
-                'label' => 'Envoyer',
+                'label' => 'Ajouter',
+                'attr' => [
+                    'class' => 'btn btn-success',
+                ],
             ]);
     }
 
