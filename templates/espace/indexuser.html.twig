@@ -15,13 +15,5 @@
 
     {{ include('espace/_espaces.html.twig') }}
 
-    <div class="d-flex justify-content-center mt-4">
-        {% if page > 1 %}
-            <a href="{{ path('app_espace_user', {page: page - 1, search: app.request.query.get('search')}) }}" class="btn btn-outline-primary me-2">Précédent</a>
-        {% endif %}
-
-        {% if espaces|length == limit %}
-            <a href="{{ path('app_espace_user', {page: page + 1, search: app.request.query.get('search')}) }}" class="btn btn-outline-primary">Suivant</a>
-        {% endif %}
-    </div>
+    {{ include('espace/_pagination.html.twig', {path:'app_espace_user'}) }}
 {% endblock %}
