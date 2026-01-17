@@ -33,6 +33,7 @@ final class EspaceController extends AbstractController
         return $this->render('espace/index.html.twig', [
             'espaces' => $listEspace,
             'page' => $page,
+            'limit' => $limit,
         ]);
     }
 
