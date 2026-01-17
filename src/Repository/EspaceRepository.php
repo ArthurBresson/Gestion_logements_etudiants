@@ -6,6 +6,7 @@ use App\Entity\Espace;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * @extends ServiceEntityRepository<Espace>
@@ -36,6 +37,21 @@ class EspaceRepository extends ServiceEntityRepository
             ')
                 ->setParameter('txt', '%'.$searchText.'%');
         }
+
+        return new Paginator($qb->getQuery(), true);
+    }
+
+    public function searchByUser(UserInterface $user, int $limit = 9, int $offset = 0): Paginator
+    {
+        $qb = $this->createQueryBuilder('e')
+            ->addSelect('p')
+            ->leftJoin('e.photoEspaces', 'p')
+            ->leftJoin('e.utilisateurs', 'u')
+            ->where('e.owner = :user')
+            ->setParameter('user', $user)
+            ->setMaxResults($limit)
+            ->setFirstResult($offset)
+            ->orderBy('e.cpEsp', 'DESC');
 
         return new Paginator($qb->getQuery(), true);
     }
