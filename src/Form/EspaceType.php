@@ -23,7 +23,12 @@ class EspaceType extends AbstractType
             ->add('titreEsp')
             ->add('surface')
             ->add('descEsp')
-            ->add('nbMaxColocEsp')
+            ->add('nbMaxColocEsp', NumberType::class, [
+                'label' => 'Nombre maximum de colocataires',
+                'attr' => [
+                    'min' => 0,
+                ],
+            ])
             ->add('availableFromEsp')
             ->add('availableToEsp')
             ->add('tarif', NumberType::class, [
