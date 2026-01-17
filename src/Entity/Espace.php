@@ -368,4 +368,10 @@ class Espace
 
         return $this;
     }
+
+        public function __toString(): string
+    {
+        // On affiche le titre s'il existe, sinon l'adresse et la ville
+        return $this->titreEsp ?? ($this->adresseEsp . ' - ' . $this->villeEsp);
+    }
 }
