@@ -17,8 +17,16 @@ class Espace
     private ?int $id = null;
 
     #[ORM\Column(length: 5)]
+    #[Assert\Length(
+        min: 5,
+        max: 5,
+        exactMessage: 'Le code postal doit faire exactement {{ limit }} caractères.'
+    )]
+    #[Assert\Regex(
+        pattern: '/^[0-9]{5}$/',
+        message: 'Le code postal doit être composé de 5 chiffres.'
+    )]
     private ?string $cpEsp = null;
-
     #[ORM\Column(length: 50)]
     private ?string $adresseEsp = null;
 
