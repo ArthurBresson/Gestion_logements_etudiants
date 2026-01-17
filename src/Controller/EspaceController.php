@@ -64,6 +64,21 @@ final class EspaceController extends AbstractController
 
         return $this->render('espace/show.html.twig', ['espace' => $espace, 'form' => $form->createView()]);
     }
+
+    #[Route('/espace/perso', name: 'app_espace_user', requirements: ['id' => '\d+'])]
+    public function indexUser(EspaceRepository $espaceRepo, #[MapQueryParameter] int $page = 1): Response
+    {
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
+        $limit = 18;
+        $offset = ($page - 1) * $limit;
+        $user = $this->getUser();
+
+        $listEspace = $espaceRepo->searchByUser($user, $limit, $offset);
+
+        return $this->render('espace/index.html.twig', ['espaces' => $listEspace, 'page' => $page]);
+    }
+
     #[Route('/espace/ajouter', name: 'app_espace_create')]
     public function create(Request $request, EntityManagerInterface $em): Response
     {
