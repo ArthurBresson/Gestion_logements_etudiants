@@ -22,7 +22,11 @@ class EspaceType extends AbstractType
             ->add('cpEsp', TextType::class)
             ->add('adresseEsp', TextType::class)
             ->add('villeEsp', TextType::class)
-            ->add('titreEsp', TextType::class)
+            ->add('titreEsp', TextType::class, [
+                'attr' => [
+                    'placeholder' => 'Ex: Colocation en centre ville',
+                ],
+            ])
             ->add('surface', TextType::class)
             ->add('descEsp', TextareaType::class)
             ->add('nbMaxColocEsp', NumberType::class, [
