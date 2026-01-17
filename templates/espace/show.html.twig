@@ -105,20 +105,24 @@
             {% endif %}
         </div>
 
-        <div class="text-center">
+        <div class="text-center mt-5">
             {% if app.user %}
-                {% set owner = espace.utilisateurs|first %}
-
+                {% set owner = espace.owner %}
                 {% if owner %}
-                    <a href="{{ path('app_message_start', {id: owner.id}) }}">
-                        <button class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">Contacter le propriétaire</button>
-                    </a>
+                    {% if owner.id != app.user.id %} {#on checke si c'est notre annonce ou pas ( ca serait bete de s'auto reserver )#}
+                        <a href="{{ path('app_message_start', {id: owner.id}) }}">
+                            <button class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">
+                                Contacter le propriétaire ({{ owner.prenomUtil }})
+                            </button>
+                        </a>
+                    {% else %}
+                        <p class="alert alert-info d-inline-block">C'est votre annonce.</p>
+                    {% endif %}
                 {% else %}
                     <p class="text-muted">Aucun contact disponible pour ce logement.</p>
                 {% endif %}
 
             {% else %}
-                {# Redirection vers la connexion si pas de compte #}
                 <a href="{{ path('app_login') }}">
                     <button class="btn btn-outline-primary btn-lg px-5 rounded-pill shadow-sm">Connectez-vous pour réserver</button>
                 </a>
