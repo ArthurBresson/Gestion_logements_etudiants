@@ -76,7 +76,7 @@ final class EspaceController extends AbstractController
 
         $listEspace = $espaceRepo->searchByUser($user, $limit, $offset);
 
-        return $this->render('espace/indexuser.html.twig', ['espaces' => $listEspace, 'page' => $page]);
+        return $this->render('espace/indexuser.html.twig', ['espaces' => $listEspace, 'page' => $page, 'limit' => $limit]);
     }
 
     #[Route('/espace/ajouter', name: 'app_espace_create')]
