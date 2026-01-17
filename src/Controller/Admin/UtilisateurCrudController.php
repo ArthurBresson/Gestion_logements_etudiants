@@ -59,25 +59,39 @@ class UtilisateurCrudController extends AbstractCrudController
         ];
     }
 
-    //à la création, pour hacher le mot de passe
+    //à la création
     public function persistEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
         $this->hashPassword($entityInstance);
         parent::persistEntity($entityManager, $entityInstance);
     }
 
-    // à la modification, pour hacher le mot de passe si changé
+    // à la modification
     public function updateEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
-        $this->hashPassword($entityInstance);
+        $plainPassword = $entityInstance->getPassword();
+
+        if ($plainPassword === null || $plainPassword === '') {
+            // si vide: on récup ancien mdp hashé
+            $uow = $entityManager->getUnitOfWork();
+            $originalData = $uow->getOriginalEntityData($entityInstance);
+            $entityInstance->setPassword($originalData['password']);
+        } else {
+            // si rempli: on hashe
+            $this->hashPassword($entityInstance);
+        }
+
         parent::updateEntity($entityManager, $entityInstance);
     }
 
     private function hashPassword(Utilisateur $user): void
     {
-        if ($user->getPassword()) {
+        $plainPassword = $user->getPassword();
+        
+        // on hache que si ce n'est pas vide
+        if (!empty($plainPassword)) {
             $user->setPassword(
-                $this->passwordHasher->hashPassword($user, $user->getPassword())
+                $this->passwordHasher->hashPassword($user, $plainPassword)
             );
         }
     }
