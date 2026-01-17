@@ -48,6 +48,7 @@ class EspaceType extends AbstractType
             ->add('descEsp', TextareaType::class, [
                 'attr' => [
                     'placeholder' => 'Ex: Appartement situé dans le centre ville, idéal pour 3 colocataires',
+                    'maxlength' => 250,
                 ],
             ])
             ->add('nbMaxColocEsp', NumberType::class, [
