@@ -19,7 +19,11 @@ class EspaceType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('cpEsp', TextType::class)
+            ->add('cpEsp', TextType::class, [
+                'attr' => [
+                    'placeholder' => 'Ex: 75000',
+                ],
+            ])
             ->add('adresseEsp', TextType::class, [
                 'attr' => [
                     'placeholder' => 'Ex: 17 avenue des Champs-Elysées',
