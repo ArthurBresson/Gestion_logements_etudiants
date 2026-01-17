@@ -106,7 +106,7 @@
         </div>
 
         <div class="text-center mt-5">
-            {% if app.user %}
+            {% if is_granted('IS_AUTHENTICATED_FULLY') %}
                 {% set owner = espace.owner %}
                 {% if owner %}
                     {% if owner.id != app.user.id %} {#on checke si c'est notre annonce ou pas ( ca serait bete de s'auto reserver )#}

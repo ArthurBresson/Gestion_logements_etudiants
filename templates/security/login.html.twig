@@ -98,7 +98,7 @@
                                 </div>
                             {% endif %}
 
-                            {% if app.user %}
+                            {% if is_granted('IS_AUTHENTICATED_FULLY') %}
                                 <div class="alert alert-info py-2 small border-0 mb-4">
                                     Vous êtes connecté en tant que <strong>{{ app.user.userIdentifier }}</strong>.
                                     <br><a href="{{ logout_path() }}" class="alert-link">Se déconnecter</a>
