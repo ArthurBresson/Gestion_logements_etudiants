@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% set searchwords = '' %}
+
+{% if app.request.query.get('search') %}
+    {% set searchwords = 'contenant ' ~ app.request.query.get('search') %}
+{% endif %}
+
+{% block title %}Mes logements{% endblock %}
+
+{% block main %}
+    <h3 class="mb-4 text-center">
+        Liste de mes logements <em class="text-secondary">{{ searchwords }}</em>
+    </h3>
+
+    {{ include('espace/_espaces.html.twig') }}
+
+    <div class="d-flex justify-content-center mt-4">
+        {% if page > 1 %}
+            <a href="{{ path('app_espace_user', {page: page - 1, search: app.request.query.get('search')}) }}" class="btn btn-outline-primary me-2">Précédent</a>
+        {% endif %}
+
+        {% if espaces|length == limit %}
+            <a href="{{ path('app_espace_user', {page: page + 1, search: app.request.query.get('search')}) }}" class="btn btn-outline-primary">Suivant</a>
+        {% endif %}
+    </div>
+{% endblock %}
