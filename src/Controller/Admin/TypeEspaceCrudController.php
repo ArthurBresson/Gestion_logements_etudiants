@@ -7,6 +7,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
 
 class TypeEspaceCrudController extends AbstractCrudController
 {
@@ -15,14 +18,23 @@ class TypeEspaceCrudController extends AbstractCrudController
         return TypeEspace::class;
     }
 
-    /*
     public function configureFields(string $pageName): iterable
     {
         return [
-            IdField::new('id'),
-            TextField::new('title'),
-            TextEditorField::new('description'),
+            IdField::new('id')->hideOnForm(),
+            IntegerField::new('cdTpEspace', 'Code du type d\'espace'),
+            TextField::new('tpEspLib', 'Libellé'),
+
+            // le nb d'espaces qui ont ce type
+            AssociationField::new('espaces', 'Nombre d\'espaces liés')
+                ->onlyOnIndex(),
         ];
     }
-    */
+
+        public function configureEntity(EntityDto $entityDto): EntityDto
+    {
+        return $entityDto
+            ->setEntityLabelInSingular('Type d\'un espace')
+            ->setEntityLabelInPlural('Types d\'un espaces');
+    }
 }
