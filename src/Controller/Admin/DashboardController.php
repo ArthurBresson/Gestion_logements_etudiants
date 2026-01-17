@@ -44,7 +44,7 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::section('Gestion des espaces');
         yield MenuItem::linkToCrud('Espaces', 'fa fa-building', Espace::class);
         yield MenuItem::linkToCrud('Types d\'espace', 'fa fa-layer-group', TypeEspace::class);
-        yield MenuItem::linkToCrud('Commodités', 'fa fa-wifi', Commodite::class);
+        yield MenuItem::linkToCrud('Commodités', 'fa fa-box-open', Commodite::class);
         yield MenuItem::linkToCrud('Photos des espaces', 'fa fa-photo', PhotoEspace::class);
 
         yield MenuItem::section('Gestion des avis');
