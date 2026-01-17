@@ -18,7 +18,7 @@ class EspaceRepository extends ServiceEntityRepository
         parent::__construct($registry, Espace::class);
     }
 
-    public function search(string $searchText, int $maxPrice, int $limit = 9, int $offset = 0): Paginator
+    public function search(string $searchText, ?int $maxPrice, int $limit = 9, int $offset = 0): Paginator
     {
         $qb = $this->createQueryBuilder('e')
             ->addSelect('p')
