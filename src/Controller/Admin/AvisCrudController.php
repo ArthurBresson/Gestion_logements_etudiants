@@ -28,12 +28,12 @@ class AvisCrudController extends AbstractCrudController
         IntegerField::new('note', 'Note (sur 5)'),
 
         // asso avec utilisateur
-        AssociationField::new('user_avis', 'Auteur')
+        AssociationField::new('userAvis', 'Auteur')
             ->setFormTypeOption('choice_label', 'nom') // ici on affiche le nom plutot que l'id de l'user
             ->setQueryBuilder(fn ($queryBuilder) => $queryBuilder->orderBy('entity.nom', 'ASC')),
 
         // asso avec espace
-        AssociationField::new('espace_avis', 'Espace concerné')
+        AssociationField::new('espaceAvis', 'Espace concerné')
             ->setFormTypeOption('choice_label', 'nom')
             ->setQueryBuilder(fn ($queryBuilder) => $queryBuilder->orderBy('entity.nom', 'ASC')),];
     }
