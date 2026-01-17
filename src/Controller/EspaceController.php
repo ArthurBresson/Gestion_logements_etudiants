@@ -22,12 +22,13 @@ final class EspaceController extends AbstractController
         EspaceRepository $espaceRepo,
         #[MapQueryParameter] string $search = '',
         #[MapQueryParameter] ?int $maxPrice = null,
+        #[MapQueryParameter] ?int $minSurface = null,
         #[MapQueryParameter] int $page = 1,
     ): Response {
         $limit = 18;
         $offset = ($page - 1) * $limit;
 
-        $listEspace = $espaceRepo->search($search, $maxPrice, $limit, $offset);
+        $listEspace = $espaceRepo->search($search, $maxPrice, $minSurface, $limit, $offset);
 
         return $this->render('espace/index.html.twig', [
             'espaces' => $listEspace,
