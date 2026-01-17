@@ -34,7 +34,7 @@ final class EspaceFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'titreEsp' => self::faker()->sentence(3),
+            'titreEsp' => self::faker()->realText(15),
             'adresseEsp' => self::faker()->streetAddress(),
             'cpEsp' => self::faker()->postcode(),
             'villeEsp' => self::faker()->city(),
@@ -43,7 +43,7 @@ final class EspaceFactory extends PersistentProxyObjectFactory
             'datePubliEsp' => self::faker()->dateTime(),
             'commodites' => CommoditeFactory::randomRange(2, 5),
             'surface' => self::faker()->numberBetween(9, 500),
-            'descEsp' => self::faker()->text(),
+            'descEsp' => self::faker()->realText(100),
             'nbMaxColocEsp' => self::faker()->numberBetween(1, 3),
             'availableFromEsp' => self::faker()->dateTime(),
             'availableToEsp' => self::faker()->dateTime(),

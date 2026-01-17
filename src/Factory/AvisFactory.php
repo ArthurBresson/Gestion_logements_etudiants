@@ -34,9 +34,9 @@ final class AvisFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'note' => self::faker()->numberBetween(0,10),
-            'sujet' => self::faker()->text(100),
-            'txt' => self::faker()->text(255),
+            'note' => self::faker()->numberBetween(0, 10),
+            'sujet' => self::faker()->realText(20),
+            'txt' => self::faker()->realText(100),
             'userAvis' => UtilisateurFactory::random(),
             'espaceAvis' => EspaceFactory::random(),
         ];
