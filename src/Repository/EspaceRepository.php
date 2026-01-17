@@ -18,7 +18,7 @@ class EspaceRepository extends ServiceEntityRepository
         parent::__construct($registry, Espace::class);
     }
 
-    public function search(string $searchText, ?int $maxPrice, int $limit = 9, int $offset = 0): Paginator
+    public function search(string $searchText, ?int $maxPrice, ?int $minSurface, int $limit = 9, int $offset = 0): Paginator
     {
         $qb = $this->createQueryBuilder('e')
             ->addSelect('p')
@@ -40,6 +40,11 @@ class EspaceRepository extends ServiceEntityRepository
         if ($maxPrice) {
             $qb->andWhere('e.tarif <= :maxPrice')
                 ->setParameter('maxPrice', $maxPrice);
+        }
+
+        if ($minSurface) {
+            $qb->andWhere('e.surface <= :minSurface')
+                ->setParameter('minSurface', $minSurface);
         }
 
         return new Paginator($qb->getQuery(), true);
