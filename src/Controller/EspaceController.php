@@ -8,6 +8,7 @@ use App\Form\AvisType;
 use App\Form\EspaceType;
 use App\Repository\EspaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use phpDocumentor\Reflection\Types\Iterable_;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
@@ -29,6 +30,7 @@ final class EspaceController extends AbstractController
         $offset = ($page - 1) * $limit;
 
         $listEspace = $espaceRepo->search($search, $maxPrice, $minSurface, $limit, $offset);
+        $listEspace = iterator_to_array($listEspace);
 
         return $this->render('espace/index.html.twig', [
             'espaces' => $listEspace,
