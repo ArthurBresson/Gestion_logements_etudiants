@@ -16,6 +16,12 @@ final class PhotoEspaceController extends AbstractController
     #[Route('/espace/{id}/ajouter-photo', name: 'app_photo_add')]
     public function add(Espace $espace, Request $request, EntityManagerInterface $em): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
+        if ($this->getUser() !== $espace->getOwner() && !$this->isGranted('ROLE_ADMIN')) {
+            throw $this->createAccessDeniedException("Vous n'êtes pas le propriétaire de cette annonce.");
+        }
+
         $photo = new PhotoEspace();
         $form = $this->createForm(PhotoEspaceType::class, $photo);
         $form->handleRequest($request);
