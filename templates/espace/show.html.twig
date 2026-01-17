@@ -2,13 +2,16 @@
 
 {% block title %}Logement : {{ espace.adresseEsp }}{% endblock %}
 
+{% set owner = espace.owner %}
+
 {% block main %}
     <div class="container mt-4">
         <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
             <h1 class="fw-bold m-0">{{ espace.titreEsp }}</h1>
             <div>
-                {% if is_granted('ROLE_ADMIN') %}
+                {% if is_granted('ROLE_ADMIN') or owner.id == app.user.id %}
                     <a href="{{ path('app_photo_add', {id: espace.id}) }}" class="btn btn-success btn-sm">Ajouter une photo</a>
+                    <a href="{{ path('app_espace_edit', {id: espace.id}) }}" class="btn btn-primary btn-sm">Modifier l'annonce</a>
                 {% endif %}
                 <a href="{{ path('app_espace') }}" class="btn btn-outline-secondary btn-sm">Retour</a>
             </div>
@@ -107,7 +110,6 @@
 
         <div class="text-center mt-5">
             {% if is_granted('IS_AUTHENTICATED_FULLY') %}
-                {% set owner = espace.owner %}
                 {% if owner %}
                     {% if owner.id != app.user.id %} {#on checke si c'est notre annonce ou pas ( ca serait bete de s'auto reserver )#}
                         <a href="{{ path('app_message_start', {id: owner.id}) }}">
