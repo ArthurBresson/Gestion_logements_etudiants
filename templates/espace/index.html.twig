@@ -9,7 +9,7 @@
 {% block title %}Trouver un logement{% endblock %}
 
 {% block main %}
-    <div class="d-flex gap-2 mb-4">
+    <div class="d-flex gap-2 m-4 justify-content-center">
         <form action="{{ path('app_espace') }}" role="search" method="get" class="d-flex gap-2">
             <input type="search" class="form-control" placeholder="Rechercher un logement" name="search" aria-label="Search" value="{{ app.request.query.get('search')|default('') }}" />
             <input type="number" class="form-control" placeholder="Prix max" name="maxPrice" aria-label="Search" value="{{ app.request.query.get('maxPrice')|default('') }}" />
@@ -24,7 +24,7 @@
         </a>
     </div>
 
-    <h3 class="mb-4">
+    <h3 class="mb-4 text-center">
         Liste des logements <em class="text-secondary">{{ searchwords }}</em>
     </h3>
 
