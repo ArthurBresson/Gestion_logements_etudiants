@@ -50,8 +50,17 @@
         </div>
 
         <div class="bg-light p-4 rounded-4 border border-2">
-            <label class="form-label fw-bold">Commoditées présentes</label>
-            {{ form_widget(form.commodites) }}
+            <label class="form-label fw-bold">Commodités présentes</label>
+            <div class="row row-cols-2 row-cols-md-3 g-3">
+                {% for child in form.commodites %}
+                    <div class="col">
+                        <div class="form-check m-0">
+                            {{ form_widget(child) }}
+                            {{ form_label(child, null) }}
+                        </div>
+                    </div>
+                {% endfor %}
+        </div>
         </div>
 
         <div class="row g-4 mb-4">
