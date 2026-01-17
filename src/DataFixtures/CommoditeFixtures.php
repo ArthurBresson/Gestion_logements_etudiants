@@ -10,9 +10,13 @@ class CommoditeFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        // $product = new Product();
-        // $manager->persist($product);
-        CommoditeFactory::createMany(15);
+        $w = json_decode(file_get_contents(__DIR__ . '/data/Commodite.json'), true);
+        foreach ($w as $i => $v) {
+            CommoditeFactory::createOne([
+                'id' => $i + 1,
+                'nomCom' => $v['name'],
+            ]);
+        }
 
         $manager->flush();
     }
