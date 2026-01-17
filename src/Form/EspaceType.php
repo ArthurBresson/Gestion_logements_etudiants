@@ -28,7 +28,7 @@ class EspaceType extends AbstractType
             ->add('tarif')
             ->add('typeEspace', EntityType::class, [
                 'class' => TypeEspace::class,
-                'choice_label' => 'id',
+                'choice_label' => 'tpEspLib',
             ])
             ->add('commodites', EntityType::class, [
                 'class' => Commodite::class,
