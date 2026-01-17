@@ -32,7 +32,7 @@ class EspaceType extends AbstractType
             ])
             ->add('commodites', EntityType::class, [
                 'class' => Commodite::class,
-                'choice_label' => 'id',
+                'choice_label' => 'nomCom',
                 'multiple' => true,
                 'expanded' => true,
             ])
