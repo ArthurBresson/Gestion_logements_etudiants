@@ -2,20 +2,19 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\Avis;
+use App\Entity\Commodite;
+use App\Entity\Conversation;
+use App\Entity\Espace;
+use App\Entity\Message;
+use App\Entity\PhotoEspace;
+use App\Entity\TypeEspace;
+use App\Entity\Utilisateur;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
 use Symfony\Component\HttpFoundation\Response;
-
-use App\Entity\Utilisateur;
-use App\Entity\Conversation;
-use App\Entity\Message;
-use App\Entity\Espace;
-use App\Entity\TypeEspace;
-use App\Entity\Commodite;
-use App\Entity\PhotoEspace;
-use App\Entity\Avis;
 
 #[AdminDashboard(routePath: '/admin', routeName: 'admin')]
 class DashboardController extends AbstractDashboardController
@@ -49,7 +48,5 @@ class DashboardController extends AbstractDashboardController
 
         yield MenuItem::section('Gestion des avis');
         yield MenuItem::linkToCrud('Avis', 'fa fa-star', Avis::class);
-
-
     }
 }

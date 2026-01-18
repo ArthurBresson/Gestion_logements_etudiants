@@ -10,7 +10,7 @@ class TypeEspaceFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        $w = json_decode(file_get_contents(__DIR__ . '/data/TypeEspace.json'), true);
+        $w = json_decode(file_get_contents(__DIR__.'/data/TypeEspace.json'), true);
         foreach ($w as $i => $v) {
             TypeEspaceFactory::createOne([
                 'cdTpEspace' => $i + 1,

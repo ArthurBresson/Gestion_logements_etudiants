@@ -12,8 +12,8 @@ class PhotoEspaceFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
-        foreach(EspaceFactory::all() as $espace) {
-            PhotoEspaceFactory::createMany(rand(1,3), ['espace' => $espace]);
+        foreach (EspaceFactory::all() as $espace) {
+            PhotoEspaceFactory::createMany(rand(1, 3), ['espace' => $espace]);
         }
 
         $manager->flush();
@@ -25,5 +25,4 @@ class PhotoEspaceFixtures extends Fixture implements DependentFixtureInterface
             EspaceFixtures::class,
         ];
     }
-
 }

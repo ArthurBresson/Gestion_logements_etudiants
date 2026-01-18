@@ -3,9 +3,6 @@
 namespace App\Form;
 
 use App\Entity\Avis;
-use App\Entity\Espace;
-use App\Entity\Utilisateur;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -25,10 +22,10 @@ class AvisType extends AbstractType
                 'attr' => [
                     'min' => 1,
                     'max' => 5,
-                ]
+                ],
             ])
             ->add('envoyer', SubmitType::class, [
-                'label' => 'Envoyer'
+                'label' => 'Envoyer',
             ])
         ;
     }

@@ -1,11 +1,11 @@
 <?php
+
 namespace App\Controller;
 
 use App\Entity\Conversation;
 use App\Entity\Message;
-use App\Form\MessageType;
 use App\Entity\Utilisateur;
-use App\Repository\ConversationRepository;
+use App\Form\MessageType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -19,7 +19,9 @@ class MessageController extends AbstractController
     public function index(): Response
     {
         $user = $this->getUser();
-        if (!$user) return $this->redirectToRoute('app_login');
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
 
         return $this->render('message/index.html.twig', [
             'conversations' => $user->getConversations(),
@@ -53,6 +55,7 @@ class MessageController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
+
     #[Route('/start/{id}', name: 'app_message_start')]
     public function start(Utilisateur $targetUser, EntityManagerInterface $em): Response
     {

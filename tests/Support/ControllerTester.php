@@ -25,6 +25,7 @@ use App\Entity\Utilisateur;
 class ControllerTester extends \Codeception\Actor
 {
     use _generated\ControllerTesterActions;
+
     public function login(string $email): void
     {
         $em = $this->grabService('doctrine.orm.entity_manager');

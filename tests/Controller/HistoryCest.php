@@ -29,6 +29,5 @@ final class HistoryCest
         $I->see('Confiance', 'h3');
         $I->see('Convivialité', 'h3');
         $I->see('Et demain ?', 'h2');
-
     }
 }

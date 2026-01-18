@@ -4,10 +4,8 @@ namespace App\Controller\Admin;
 
 use App\Entity\Conversation;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 
 class ConversationCrudController extends AbstractCrudController
 {
@@ -19,11 +17,11 @@ class ConversationCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         return [
-            IdField::new('id') -> hideOnForm(),
+            IdField::new('id')->hideOnForm(),
         ];
     }
 
-        public function configureEntity(EntityDto $entityDto): EntityDto
+    public function configureEntity(EntityDto $entityDto): EntityDto
     {
         return $entityDto
             ->setEntityLabelInSingular('Conversation')

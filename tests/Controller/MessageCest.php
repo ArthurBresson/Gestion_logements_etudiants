@@ -12,7 +12,7 @@ final class MessageCest
     private string $emailRoot = 'root@example.com';
 
     /**
-     * Vérifie que root peut accéder à la liste des utilisateurs
+     * Vérifie que root peut accéder à la liste des utilisateurs.
      */
     public function showUserList(ControllerTester $I): void
     {
@@ -26,7 +26,7 @@ final class MessageCest
     }
 
     /**
-     * Vérifie l'ouverture d'une conversation
+     * Vérifie l'ouverture d'une conversation.
      */
     public function checkConversationDisplay(ControllerTester $I): void
     {
@@ -43,7 +43,7 @@ final class MessageCest
     }
 
     /**
-     * Simule l'envoi d'un message par root
+     * Simule l'envoi d'un message par root.
      */
     public function sendMessage(ControllerTester $I): void
     {
@@ -53,7 +53,7 @@ final class MessageCest
         // On engage la conversation avec le premier utilisateur de la liste
         $I->click('a[href*="/messages/start/"]');
 
-        $payload = 'Ceci est un message de test généré par le compte Root ' . uniqid();
+        $payload = 'Ceci est un message de test généré par le compte Root '.uniqid();
 
         // On remplit le champ message. 'textarea' cible la balise HTML.
         $I->fillField('textarea', $payload);
