@@ -18,6 +18,10 @@ Lancer `composer install` pour installer [PHP Coding Standards Fixer](https://cs
 
 Configurer l'intégration de PHP Coding Standards Fixer dans PhpStorm en fixant le jeu de règles sur `Custom` et en désignant `.php-cs-fixer.php` comme fichier de configuration de règles de codage.
 
+## Serveur Web VM de l'IUT
+
+Lancez le VPN de l'IUT ou allez sur une machine de l'IUT et rentrez `http://10.31.33.92:8000/accueil`
+
 ## Serveur Web local
 
 ### Lancement du serveur Web
