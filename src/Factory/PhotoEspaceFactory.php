@@ -33,8 +33,8 @@ final class PhotoEspaceFactory extends PersistentProxyObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
-        $path = __DIR__ . '/../../assets/images/espace_default_images';
-        $files = glob($path . '/*.{jpg,jpeg,png}', GLOB_BRACE);
+        $path = __DIR__.'/../../assets/images/espace_default_images';
+        $files = glob($path.'/*.{jpg,jpeg,png}', GLOB_BRACE);
         $image = file_get_contents($files[array_rand($files)]);
 
         return [

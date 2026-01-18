@@ -58,7 +58,7 @@
                 </div>
             </div>
         </div>
-        <p class="text-muted">Annonce publiée le : {{ espace.datePubliEsp|date("d/m/Y") }}</p>
+        <p class="text-muted">Annonce publiée le : {{ espace.datePubliEsp|date('d/m/Y') }}</p>
 
         <h2 class="fw-bold m-0">
             Commentaires
@@ -88,19 +88,19 @@
                 <div class="container mt-5">
                     {{ form_start(form) }}
                     <div class="mb-3">
-                        {{ form_widget(form.sujet, {'attr': {'class': 'form-control', 'placeholder': 'Sujet'}}) }}
+                        {{ form_widget(form.sujet, {attr: {class: 'form-control', placeholder: 'Sujet'}}) }}
                     </div>
 
                     <div class="mb-3">
-                        {{ form_widget(form.txt, {'attr': {'class': 'form-control', 'placeholder': 'Votre avis'}}) }}
+                        {{ form_widget(form.txt, {attr: {class: 'form-control', placeholder: 'Votre avis'}}) }}
                     </div>
 
                     <div class="mb-3">
-                        {{ form_widget(form.note, {'attr': {'class': 'form-control', 'placeholder': 'Note / 5'}}) }}
+                        {{ form_widget(form.note, {attr: {class: 'form-control', placeholder: 'Note / 5'}}) }}
                     </div>
 
                     <div class="mb-3">
-                        {{ form_widget(form.envoyer, {'attr': {'class': 'form-control btn btn-success', 'placeholder': 'Note / 5'}}) }}
+                        {{ form_widget(form.envoyer, {attr: {class: 'form-control btn btn-success', placeholder: 'Note / 5'}}) }}
                     </div>
 
                     {{ form_end(form) }}
@@ -111,7 +111,7 @@
         <div class="text-center mt-5">
             {% if is_granted('IS_AUTHENTICATED_FULLY') %}
                 {% if owner %}
-                    {% if owner.id != app.user.id %} {#on checke si c'est notre annonce ou pas ( ca serait bete de s'auto reserver )#}
+                    {% if owner.id != app.user.id %} {# on checke si c'est notre annonce ou pas ( ca serait bete de s'auto reserver ) #}
                         <a href="{{ path('app_message_start', {id: owner.id}) }}">
                             <button class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">
                                 Contacter le propriétaire ({{ owner.prenomUtil }})

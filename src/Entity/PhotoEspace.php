@@ -60,6 +60,7 @@ class PhotoEspace
         if (is_resource($this->img)) {
             return stream_get_contents($this->img);
         }
+
         return $this->img;
     }
 
@@ -84,6 +85,6 @@ class PhotoEspace
 
     public function getBase64Img(): string
     {
-        return 'data:' . $this->getImgType() . ';base64,' . base64_encode($this->getImg());
+        return 'data:'.$this->getImgType().';base64,'.base64_encode($this->getImg());
     }
 }

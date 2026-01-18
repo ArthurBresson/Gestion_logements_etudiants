@@ -4,12 +4,11 @@ namespace App\Controller\Admin;
 
 use App\Entity\TypeEspace;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
 class TypeEspaceCrudController extends AbstractCrudController
 {
@@ -31,7 +30,7 @@ class TypeEspaceCrudController extends AbstractCrudController
         ];
     }
 
-        public function configureEntity(EntityDto $entityDto): EntityDto
+    public function configureEntity(EntityDto $entityDto): EntityDto
     {
         return $entityDto
             ->setEntityLabelInSingular('Type d\'un espace')

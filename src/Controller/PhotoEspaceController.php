@@ -26,7 +26,6 @@ final class PhotoEspaceController extends AbstractController
         $form = $this->createForm(PhotoEspaceType::class, $photo);
         $form->handleRequest($request);
 
-
         if ($form->isSubmitted() && $form->isValid()) {
             $file = $form->get('img')->getData();
 
@@ -40,6 +39,7 @@ final class PhotoEspaceController extends AbstractController
                 $em->flush();
 
                 $this->addFlash('success', 'La photo a été ajoutée avec succès !');
+
                 return $this->redirectToRoute('app_espace');
             }
         }

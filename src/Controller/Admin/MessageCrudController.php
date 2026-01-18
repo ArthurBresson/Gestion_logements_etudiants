@@ -4,13 +4,11 @@ namespace App\Controller\Admin;
 
 use App\Entity\Message;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 
 class MessageCrudController extends AbstractCrudController
 {
@@ -29,10 +27,10 @@ class MessageCrudController extends AbstractCrudController
             // asso avec conversation
             AssociationField::new('conversation', 'Conversation')
                 ->setFormTypeOption('choice_label', 'id')
-                ->setQueryBuilder(fn ($queryBuilder) => $queryBuilder->orderBy('entity.id', 'ASC')),];
+                ->setQueryBuilder(fn ($queryBuilder) => $queryBuilder->orderBy('entity.id', 'ASC')), ];
     }
 
-        public function configureEntity(EntityDto $entityDto): EntityDto
+    public function configureEntity(EntityDto $entityDto): EntityDto
     {
         return $entityDto
             ->setEntityLabelInSingular('Message')

@@ -5,14 +5,14 @@ namespace App\Controller\Admin;
 use App\Entity\Espace;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\NumberField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
 class EspaceCrudController extends AbstractCrudController
 {
@@ -43,7 +43,7 @@ class EspaceCrudController extends AbstractCrudController
             DateTimeField::new('datePubliEsp', 'Date de publication')->hideOnForm(),
             DateField::new('availableFromEsp', 'Disponible du'),
             DateField::new('availableToEsp', 'au'),
-            
+
             // asso typeEspace
             AssociationField::new('typeEspace', 'Type d\'espace')
                 ->setFormTypeOption('choice_label', 'tpEspLib'),
@@ -55,7 +55,7 @@ class EspaceCrudController extends AbstractCrudController
             // asso commodite
             AssociationField::new('commodites', 'Équipements inclus')
                 ->setFormTypeOption('choice_label', 'nom_com'),
-                
+
             // asso photoEspace (on affiche juste le compte)
             AssociationField::new('photoEspaces', 'Nombre de photos')->hideOnForm(),
         ];
